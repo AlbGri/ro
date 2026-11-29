@@ -13,9 +13,23 @@
     <script src="gate.js"></script>
     <style>
       /* Colori, caratteri, barra, file e riquadri vengono dal foglio comune. */
-      /* auto-fill: la fila delle guide, con un solo riquadro, ha le colonne di quella degli strumenti */
+      /* Senza la mappa del sito i riquadri a tutta larghezza restano a sinistra: la home sta
+         nei 960 px di livelli, party e lgp, con la barra allineata ai bordi dei riquadri. */
+      .barra {
+        min-height: 64px;
+        align-items: center;
+        padding-inline: max(16px, calc((100% - 960px) / 2 + 16px));
+      }
+
+      .pagina.unica {
+        max-width: 960px;
+        margin-inline: auto;
+      }
+
+      /* Tre per riga nei 960 px. auto-fill: la fila delle guide, con un solo riquadro, ha le
+         colonne di quella degli strumenti. */
       .riquadri.larghi {
-        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       }
 
       .header-actions {
