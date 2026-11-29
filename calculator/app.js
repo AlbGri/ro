@@ -97,7 +97,7 @@ function scegli(v, valore) {
 }
 
 const erroreBox = document.createElement("p");
-erroreBox.className = "errore";
+erroreBox.className = "avviso errore";
 erroreBox.hidden = true;
 function mostraErrore(e) {
   console.error(e);
@@ -777,7 +777,9 @@ function aggiornaConfronto() {
   confronto.querySelector('[data-azione="scambia-ab"]').hidden = !a;
   confronto.querySelector('[data-azione="togli-a"]').hidden = !a;
   document.getElementById("confronto-stato").textContent = a
-    ? tr("A fissata il ", "A pinned on ") + new Date(a.quando).toLocaleString(tr("it-IT", "en-GB"), { dateStyle: "short", timeStyle: "short" }) + "."
+    ? tr("A fissata il ", "A pinned on ") +
+      new Date(a.quando).toLocaleString(tr("it-IT", "en-GB"), { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Rome" }) +
+      tr(" (Roma).", " (Rome).")
     : tr("Nessuna build A.", "No Build A pinned.");
   document.getElementById("confronto-risultati").hidden = !a;
   if (!a) return;
