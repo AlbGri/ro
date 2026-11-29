@@ -1,4 +1,4 @@
-/* Stile comune AlbGri - versione 2026-11-25.1
+/* Stile comune AlbGri - versione 2026-11-29.1
    Regole e motivi: progetto albgri-stile (_local/STILE_COMUNE.md, sezione 10, con il registro delle versioni)
    Questo file si copia nei progetti senza modificarlo: le modifiche si fanno nell'originale, che aumenta la versione.
    Una copia si aggiorna solo quando al progetto serve; una versione vecchia non e' un errore.
@@ -46,6 +46,8 @@
 
 /* ---- Base ---- */
 * { box-sizing: border-box; }
+/* ogni regola con display (.btn, .azioni...) batterebbe quella del browser e mostrerebbe l'elemento nascosto */
+[hidden] { display: none !important; }
 /* il salto a un'ancora non deve finire sotto la barra fissa: altezza della barra piu' un margine */
 html { scroll-padding-top: 60px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 var(--sans); }
@@ -230,7 +232,6 @@ dialog.finestra h2 { font: 700 1.25rem/1.2 var(--serif); margin: 0 0 8px; }
 /* messaggio a colori invertiti: deve leggersi anche sopra una mappa */
 .toast { position: fixed; left: 50%; bottom: 16px; z-index: 30; transform: translateX(-50%); display: flex; gap: 12px; align-items: center;
   max-width: min(92vw, 30rem); padding: 8px 8px 8px 14px; background: var(--ink); color: var(--bg); border-radius: 6px; font-size: .95rem; }
-.toast[hidden] { display: none; }
 .toast .btn { padding: 4px 10px; }
 .btn.icona { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; }
 .btn.icona svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }

@@ -149,10 +149,7 @@
     "<path d='M0 0h1v2H0z' fill='#009246'/><path d='M1 0h1v2H1z' fill='#fff'/>" + // stile:consentito, i colori della bandiera
     "<path d='M2 0h1v2H2z' fill='#CE2B37'/></svg>"; // stile:consentito, i colori della bandiera
   const flagStyle = document.createElement("style");
-  // `[hidden]` e' qui per tutte le pagine: il `display` di `.btn` del foglio comune
-  // vincerebbe sull'attributo, e un pulsante nascosto resterebbe a schermo.
   flagStyle.textContent = `
-    [hidden] { display: none !important; }
     [data-lang] { white-space: nowrap; }
     [data-lang]::before {
       content: ""; display: inline-block; width: 1.4em; height: 0.93em; margin-right: 0.4em; vertical-align: -0.14em;
