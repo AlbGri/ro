@@ -50,11 +50,11 @@ Gli strumenti della guida leggono la cartella `guide/fonti` (copie di script e d
 ### Aggiungere un servizio
 
 1. Una cartella sua, con una pagina che include il codice di accesso nell'`<head>`: `<script src="../gate.js"></script>`.
-2. Lo stile delle altre pagine (colori e caratteri della guida Nuovo Mondo), un pulsante Home verso la scelta dei servizi e uno per il tema, che chiama `toggleTheme()`. I due `<meta name="theme-color">`, per il sistema chiaro e per quello scuro, vanno prima di `gate.js`, che li allinea al tema scelto.
-3. Una scheda nella home, in `index.html`.
+2. I fogli `caratteri/caratteri.css` e `stile-comune.css`, collegati prima dello stile della pagina, un pulsante Home verso la scelta dei servizi e uno per il tema, che chiama `toggleTheme()`. I due `<meta name="theme-color">`, per il sistema chiaro e per quello scuro, vanno prima di `gate.js`, che li allinea al tema scelto.
+3. Un riquadro nella home, in `index.html`.
 4. Le scritte in italiano e in inglese (vedi sotto) e un pulsante per la lingua, che chiama `toggleLang()`.
 
-Il tema scelto vale per tutto il sito. `gate.js` lo ricorda e lo applica a ogni pagina con l'attributo `data-theme`; senza una scelta decide il sistema.
+Il tema scelto vale per tutto il sito. `gate.js` lo ricorda e lo applica a ogni pagina con l'attributo `data-tema` (`chiaro` o `scuro`); senza una scelta decide il sistema.
 
 ### Lingua
 
