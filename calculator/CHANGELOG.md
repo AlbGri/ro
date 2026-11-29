@@ -2,6 +2,12 @@
 
 Le versioni della pagina `calculator/`.
 
+## [1.31] - 2026-11-29
+
+- Aspetto nuovo, lo stesso di tutto il sito, con i colori blu-lavanda
+- Nel confronto il valore migliore e' in grassetto e il peggiore in grigio, al posto del verde e del rosso
+- "A fissata il" dice l'ora di Roma, con "(Roma)" accanto
+
 ## [1.30] - 2026-11-28
 
 - In italiano anche i numeri da 1.000 a 9.999 hanno il punto delle migliaia (1.250, non 1250)

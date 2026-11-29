@@ -5,59 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title data-en="uaRO – Halloween 2026">uaRO – Halloween 2026</title>
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F7F1">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1B2420">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fa">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#232025">
 <link rel="icon" href="../../icon.svg" type="image/svg+xml">
 <script src="../../gate.js"></script>
 <link rel="stylesheet" href="../../caratteri/caratteri.css">
+<link rel="stylesheet" href="../../stile-comune.css">
 <style>
-/* Colori e caratteri sono quelli della guida Nuovo Mondo. */
-:root {
-  --bg: #E6EBE2;
-  --surface: #F5F7F1;
-  --surface-2: #EDF1E8;
-  --ink: #1D2821;
-  --muted: #56655B;
-  --line: #C6D0C1;
-  --common: #3C7C4C;
-  --bradium: #6A4C9C;
-  --verify: #9A5C00;
-  --warn: #A3402C;
-  --tip: #4E6B3A;
-  --focus: #6A4C9C;
-  --serif: "Alegreya", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: "Atkinson Hyperlegible Next", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #131A16; --surface: #1B2420; --surface-2: #212C27; --ink: #E3EAE2; --muted: #9DAA9F; --line: #33413A;
-    --common: #63A471; --bradium: #B79CEB; --verify: #E8A93C; --warn: #F08A72; --tip: #8DB36F; --focus: #B79CEB;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #131A16; --surface: #1B2420; --surface-2: #212C27; --ink: #E3EAE2; --muted: #9DAA9F; --line: #33413A;
-  --common: #63A471; --bradium: #B79CEB; --verify: #E8A93C; --warn: #F08A72; --tip: #8DB36F; --focus: #B79CEB;
-  color-scheme: dark;
-}
+/* Colori, caratteri, pulsanti e messaggi vengono dal foglio comune. */
 :root { box-sizing: border-box; }
 *, *::before, *::after { box-sizing: inherit; }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--sans); font-size: 16px; line-height: 1.5;
-}
 a { color: inherit; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 
 /* Intestazione, come nella guida */
 .topbar {
   position: sticky; top: 0; z-index: 20;
   padding-top: env(safe-area-inset-top, 0px);
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: blur(6px);
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 .topbar-inner {
@@ -65,12 +30,6 @@ button { font: inherit; color: inherit; }
   display: flex; align-items: center; gap: 16px; padding: 8px 20px; flex-wrap: wrap;
 }
 .brand { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; white-space: nowrap; flex: 1; }
-.btn {
-  border: 1px solid var(--line); background: var(--surface); border-radius: 8px;
-  padding: 7px 12px; cursor: pointer; font-size: .92rem; line-height: 1.2;
-}
-.btn:hover { border-color: var(--muted); }
-a.btn { text-decoration: none; }
 /* Menu ⚙, copiato dalla guida */
 .more { position: relative; }
 .more > summary { list-style: none; }
@@ -79,19 +38,18 @@ a.btn { text-decoration: none; }
 .more > summary.gear svg { vertical-align: -3px; }
 .more-menu {
   position: absolute; right: 0; top: calc(100% + 6px); background: var(--surface);
-  border: 1px solid var(--line); border-radius: 10px; padding: 6px; display: grid; gap: 4px; min-width: 220px;
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 18%, transparent);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px; display: grid; gap: 4px; min-width: 220px;
 }
 .more-menu .btn { text-align: left; border-color: transparent; }
 .more-menu .btn:hover { background: var(--surface-2); }
 
 main { max-width: 960px; margin: 0 auto; padding: 28px 20px 80px; }
 .hero { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-.hero h1 { font-family: var(--serif); font-size: clamp(2.1rem, 4.5vw, 3.2rem); line-height: 1.05; margin: 0 0 12px; font-weight: 700; letter-spacing: -.01em; }
+.hero h1 { margin: 0 0 12px; }
 .lead { font-size: 1.12rem; margin: 0 0 16px; color: var(--muted); }
 .hero ul { margin: 0; padding-left: 1.1em; }
 .hero li { margin-bottom: 6px; }
-h2 { font-family: var(--serif); font-size: 1.55rem; line-height: 1.15; margin: 36px 0 12px; font-weight: 700; }
+h2 { margin: 36px 0 12px; }
 p { margin: 0 0 10px; }
 ol.route { margin: 0; padding-left: 1.4em; }
 ol.route li { margin-bottom: 8px; }
@@ -100,7 +58,7 @@ main > ul li { margin-bottom: 8px; }
 
 /* Un capitolo o una caccia per riga, come le tappe dei livelli */
 .stage { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.stage-num { font-family: var(--serif); font-size: 2.2rem; line-height: .9; font-weight: 700; color: var(--common); min-width: 1.4ch; }
+.stage-num { font-family: var(--serif); font-size: 2.2rem; line-height: .9; font-weight: 700; min-width: 1.4ch; }
 .stage-title { font-weight: 700; font-size: 1.08rem; margin: 0; }
 .stage-sub { font-size: .9rem; color: var(--muted); }
 .stage p { margin: 6px 0 0; }
@@ -109,16 +67,16 @@ main > ul li { margin-bottom: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .chip {
   font-family: var(--mono); font-size: .86rem; cursor: pointer; line-height: 1.3;
-  border: 1px solid color-mix(in srgb, var(--bradium) 45%, transparent);
-  background: color-mix(in srgb, var(--bradium) 10%, var(--surface));
+  border: 1px solid var(--line); background: var(--surface);
   color: var(--ink); border-radius: 6px; padding: 5px 9px;
 }
-.chip:hover { background: color-mix(in srgb, var(--bradium) 20%, var(--surface)); border-color: var(--bradium); }
-.chip-label { font-size: .82rem; color: var(--muted); margin-right: 2px; align-self: center; }
-.note-line { margin: 10px 0 0; padding: 7px 12px; border-left: 3px solid; border-radius: 0 6px 6px 0; font-size: .95rem; background: var(--surface); }
-.note-line.tip { border-color: var(--tip); }
-.note-line.warn { border-color: var(--warn); }
-.note-line.verify { border-color: var(--verify); }
+.chip:hover { border-color: var(--muted); }
+.chip-label { font-size: .85rem; color: var(--muted); margin-right: 2px; align-self: center; }
+/* Consigli, avvisi e dubbi: riquadri senza striscia, come nella guida */
+.note-line { margin: 10px 0 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; font-size: .95rem; background: var(--surface-2); }
+.note-line.warn { border-color: var(--pericolo); }
+.note-line.warn strong { color: var(--pericolo); }
+.note-line.verify { border-color: var(--s7); }
 
 /* Copia per Discord: con il mouse compare passando sul titolo, con il dito si vede sempre. */
 .copy-md {
@@ -134,7 +92,7 @@ main > ul li { margin-bottom: 8px; }
 
 .toast {
   position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px);
-  background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 8px; font-size: .92rem;
+  background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 6px; font-size: .92rem;
   opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 50; max-width: calc(100vw - 32px);
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -402,7 +360,7 @@ document.addEventListener("DOMContentLoaded", () => {
   for (const titolo of titoli) {
     const bottone = document.createElement("button");
     bottone.type = "button";
-    bottone.className = "copy-md";
+    bottone.className = "btn copy-md";
     bottone.title = tr("Copia per Discord", "Copy for Discord");
     bottone.setAttribute("aria-label", bottone.title);
     bottone.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';

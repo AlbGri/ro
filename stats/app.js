@@ -110,7 +110,7 @@ function barre(id, voci, totale) {
       const binario = document.createElement("div");
       binario.className = "binario";
       const barra = document.createElement("div");
-      barra.className = "barra";
+      barra.className = "barretta";
       barra.style.width = `${(100 * v.valore) / massimo}%`;
       binario.append(barra);
       li.append(nome, valore, binario);
@@ -314,9 +314,12 @@ try {
   if (!risposta.ok) throw new Error(String(risposta.status));
   statistiche = await risposta.json();
   const quando = new Date(statistiche.aggiornato);
+  // nell'ora di Roma, per tutti: chi apre dall'estero sa di che ora si tratta
+  const giorno = quando.toLocaleDateString(locale, { timeZone: "Europe/Rome" });
+  const ora = quando.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
   $("aggiornato").textContent = tr(
-    `Aggiornate ogni ora; l'ultima volta il ${quando.toLocaleDateString(locale)} alle ${quando.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })}.`,
-    `Updated every hour; last on ${quando.toLocaleDateString(locale)} at ${quando.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })}.`,
+    `Aggiornate ogni ora; l'ultima volta il ${giorno} alle ${ora} (Roma).`,
+    `Updated every hour; last on ${giorno} at ${ora} (Rome).`,
   );
   $("contenuto").classList.remove("carica");
   disegna();

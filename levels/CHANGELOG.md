@@ -2,6 +2,10 @@
 
 Le versioni della pagina `levels/`.
 
+## [1.25] - 2026-11-29
+
+- Aspetto nuovo, lo stesso di tutto il sito, con i colori blu-lavanda. Consigli e avvisi stanno in riquadri
+
 ## [1.24] - 2026-11-28
 
 - In italiano anche i numeri da 1.000 a 9.999 hanno il punto delle migliaia (1.250, non 1250)

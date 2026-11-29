@@ -2,6 +2,10 @@
 
 Le versioni della pagina `party/`.
 
+## [1.31] - 2026-11-29
+
+- Aspetto nuovo, lo stesso di tutto il sito, con i colori blu-lavanda. I pulsanti che tolgono giocatori e account hanno la scritta rossa
+
 ## [1.30] - 2026-11-28
 
 - «Per la run N» usa il singolare quando l'account e' uno solo ("Lo ha un solo account", "ne conta 1")

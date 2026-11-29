@@ -5,54 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Promemoria pet</title>
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F7F1">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1B2420">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fa">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#232025">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <script src="../gate.js"></script>
 <link rel="stylesheet" href="../caratteri/caratteri.css">
+<link rel="stylesheet" href="../stile-comune.css">
 <style>
-/* Colori e caratteri sono quelli della guida Nuovo Mondo. */
-:root {
-  --bg: #E6EBE2;
-  --surface: #F5F7F1;
-  --surface-2: #EDF1E8;
-  --ink: #1D2821;
-  --muted: #56655B;
-  --line: #C6D0C1;
-  --accent: #6A4C9C;
-  --warn: #A3402C;
-  --focus: #6A4C9C;
-  --serif: "Alegreya", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: "Atkinson Hyperlegible Next", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #131A16; --surface: #1B2420; --surface-2: #212C27; --ink: #E3EAE2; --muted: #9DAA9F; --line: #33413A;
-    --accent: #B79CEB; --warn: #F08A72; --focus: #B79CEB;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #131A16; --surface: #1B2420; --surface-2: #212C27; --ink: #E3EAE2; --muted: #9DAA9F; --line: #33413A;
-  --accent: #B79CEB; --warn: #F08A72; --focus: #B79CEB;
-  color-scheme: dark;
-}
+/* Colori, caratteri, pulsanti e messaggi vengono dal foglio comune. */
 :root { box-sizing: border-box; }
 *, *::before, *::after { box-sizing: inherit; }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--sans); font-size: 16px; line-height: 1.5;
-}
 button, input { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 
 /* Intestazione, come nella guida */
 .topbar {
   position: sticky; top: 0; z-index: 20;
   padding-top: env(safe-area-inset-top, 0px);
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: blur(6px);
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 .topbar-inner {
@@ -60,13 +29,6 @@ button, input { font: inherit; color: inherit; }
   display: flex; align-items: center; gap: 16px; padding: 8px 20px; flex-wrap: wrap;
 }
 .brand { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; white-space: nowrap; flex: 1; }
-.btn {
-  border: 1px solid var(--line); background: var(--surface); border-radius: 8px;
-  padding: 7px 12px; cursor: pointer; font-size: .92rem; line-height: 1.2;
-}
-.btn:hover { border-color: var(--muted); }
-a.btn { color: inherit; text-decoration: none; }
-.btn[hidden] { display: none; }
 /* Menu ⚙, copiato dalla guida */
 .more { position: relative; }
 .more > summary { list-style: none; }
@@ -75,8 +37,7 @@ a.btn { color: inherit; text-decoration: none; }
 .more > summary.gear svg { vertical-align: -3px; }
 .more-menu {
   position: absolute; right: 0; top: calc(100% + 6px); background: var(--surface);
-  border: 1px solid var(--line); border-radius: 10px; padding: 6px; display: grid; gap: 4px; min-width: 220px;
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 18%, transparent);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px; display: grid; gap: 4px; min-width: 220px;
 }
 .more-menu .btn { text-align: left; border-color: transparent; }
 .more-menu .btn:hover { background: var(--surface-2); }
@@ -84,31 +45,28 @@ a.btn { color: inherit; text-decoration: none; }
 main { max-width: 560px; margin: 0 auto; padding: 28px 20px 40px; }
 .conto {
   text-align: center; padding: 28px 16px; background: var(--surface);
-  border: 1px solid var(--line); border-radius: 12px;
+  border: 1px solid var(--line); border-radius: 6px;
 }
 #tempo {
   font-size: clamp(4.5rem, 22vw, 7rem); font-weight: 700; line-height: 1;
   font-variant-numeric: tabular-nums; letter-spacing: -.02em;
 }
 #stato { margin: 10px 0 0; color: var(--muted); min-height: 1.5em; }
-.conto.suona { border-color: var(--warn); }
-.conto.suona #tempo, .conto.suona #stato { color: var(--warn); font-weight: 700; }
+.conto.suona { border-color: var(--pericolo); }
+.conto.suona #tempo, .conto.suona #stato { color: var(--pericolo); font-weight: 700; }
 .azioni { display: flex; justify-content: center; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
 .azioni .btn { font-size: 1.05rem; padding: 10px 22px; }
-#nutrito {
-  border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); font-weight: 700;
+/* .regola e non .campo, che nel foglio comune e' il campo stesso */
+.regola { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 20px; }
+.regola + .regola { margin-top: 12px; }
+.regola input[type="number"] {
+  width: 4.5em; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); text-align: center;
 }
-.campo { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 20px; }
-.campo + .campo { margin-top: 12px; }
-.campo input[type="number"] {
-  width: 4.5em; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); text-align: center;
-}
-.campo > span { white-space: nowrap; }
-.campo input[type="range"] { accent-color: var(--accent); min-width: 0; }
-.campo output { min-width: 2.5ch; text-align: right; font-variant-numeric: tabular-nums; }
+.regola > span { white-space: nowrap; }
+.regola input[type="range"] { accent-color: var(--ink); min-width: 0; }
+.regola output { min-width: 2.5ch; text-align: right; font-variant-numeric: tabular-nums; }
 .hint { font-size: .9rem; color: var(--muted); margin: 16px 0 0; }
-.hint[hidden] { display: none; }
-#avviso-suono { color: var(--warn); }
+#avviso-suono { margin: 16px 0 0; }
 
 @media (max-width: 640px) {
   .topbar-inner { gap: 10px; padding: 8px 16px; }
@@ -139,21 +97,21 @@ main { max-width: 560px; margin: 0 auto; padding: 28px 20px 40px; }
     <div id="tempo" role="timer" aria-live="off">9:00</div>
     <p id="stato" aria-live="polite"></p>
     <div class="azioni">
-      <button class="btn" type="button" id="nutrito" data-en="Fed">Nutrito</button>
+      <button class="btn primario" type="button" id="nutrito" data-en="Fed">Nutrito</button>
       <button class="btn" type="button" id="ferma" hidden data-en="Stop">Ferma</button>
     </div>
-    <label class="campo">
+    <label class="regola">
       <span data-en="Minutes">Minuti</span>
       <input id="minuti" type="number" min="1" max="120" step="1" value="9" inputmode="numeric">
     </label>
-    <label class="campo">
+    <label class="regola">
       <span data-en="Alarm volume">Volume dell'allarme</span>
       <input id="volume" type="range" min="0" max="100" step="5" value="60">
       <output id="volume-valore">60</output>
     </label>
   </section>
   <p class="hint" data-en="Press <strong>Fed</strong> when you feed the pet, and the countdown starts over. At zero it beeps until you press it again. The page must stay open, even in another tab.">Premi <strong>Nutrito</strong> quando dai da mangiare al pet, e il conto riparte da capo. A zero suona finché non lo premi di nuovo. La pagina deve restare aperta, anche in un'altra scheda.</p>
-  <p class="hint" id="avviso-suono" hidden data-en="The page has reloaded. Click anywhere to turn the sound back on.">La pagina si è ricaricata. Clicca in un punto qualsiasi per riattivare il suono.</p>
+  <p class="avviso" id="avviso-suono" hidden data-en="The page has reloaded. Click anywhere to turn the sound back on.">La pagina si è ricaricata. Clicca in un punto qualsiasi per riattivare il suono.</p>
 </main>
 <script type="module">
 await window.accessGranted;

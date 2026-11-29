@@ -212,7 +212,7 @@ function disegnaGiocatori() {
         return `<button class="btn small" type="button" data-g="${gi}" data-r="${k + 1}" data-azione="run" aria-pressed="${g.run.includes(k + 1)}" title="${titolo}" aria-label="${titolo}">${k + 1}</button>`;
       }).join("")}</span>
       ${[...Array(n)].map((_, ai) => campoClassi(g.account[ai] ?? "", `data-g="${gi}" data-a="${ai}" data-campo="account"`, `Account ${ai + 1}`)).join("")}
-      <button class="btn small danger" type="button" data-g="${gi}" data-azione="togli-giocatore" title="${tr("Togli il giocatore", "Remove the player")}" aria-label="${tr("Togli il giocatore", "Remove the player")}">${ICONA_CHIUDI}</button>
+      <button class="btn small pericolo" type="button" data-g="${gi}" data-azione="togli-giocatore" title="${tr("Togli il giocatore", "Remove the player")}" aria-label="${tr("Togli il giocatore", "Remove the player")}">${ICONA_CHIUDI}</button>
     </div>`,
   );
   giocatoriEl.innerHTML = stato.giocatori.length ? intestazione + righe.join("") : `<p class="hint">${tr("Nessun giocatore.", "No players.")}</p>`;
@@ -225,7 +225,7 @@ function disegnaJolly() {
       <input type="checkbox" data-j="${ji}" data-campo="disponibile"${j.disponibile ? " checked" : ""} aria-label="${tr("Disponibile", "Available")}">
       <input type="text" class="nome" value="${escape(j.nome)}" placeholder="${NOME_JOLLY} ${ji + 1}" data-j="${ji}" data-campo="nome" aria-label="${tr("Nome dell'Account Gilda", "Guild Account name")}">
       ${campoClassi(j.classi, `data-j="${ji}" data-campo="classi"`, tr("Classi", "Classes"))}
-      <button class="btn small danger" type="button" data-j="${ji}" data-azione="togli-jolly" title="${tr("Togli l'Account Gilda", "Remove the Guild Account")}" aria-label="${tr("Togli l'Account Gilda", "Remove the Guild Account")}">${ICONA_CHIUDI}</button>
+      <button class="btn small pericolo" type="button" data-j="${ji}" data-azione="togli-jolly" title="${tr("Togli l'Account Gilda", "Remove the Guild Account")}" aria-label="${tr("Togli l'Account Gilda", "Remove the Guild Account")}">${ICONA_CHIUDI}</button>
     </div>`,
   );
   jollyEl.innerHTML = stato.jolly.length ? intestazione + righe.join("") : `<p class="hint">${tr("Nessun Account Gilda.", "No Guild Accounts.")}</p>`;
@@ -259,7 +259,7 @@ function disegnaDubbi() {
   const imparati = Object.entries(stato.soprannomi);
   if (imparati.length) {
     const voci = imparati.map(
-      ([k, c]) => `<li>"${escape(k)}" ${tr("è", "is")} ${escape(nomeClasse(c))} <button class="btn small danger" type="button" data-azione="dimentica" data-chiave="${escape(k)}">${tr("Dimentica", "Forget")}</button></li>`,
+      ([k, c]) => `<li>"${escape(k)}" ${tr("è", "is")} ${escape(nomeClasse(c))} <button class="btn small pericolo" type="button" data-azione="dimentica" data-chiave="${escape(k)}">${tr("Dimentica", "Forget")}</button></li>`,
     );
     html.push(`<details class="imparati"><summary>${tr("Soprannomi imparati", "Learned nicknames")} (${imparati.length})</summary><ul>${voci.join("")}</ul></details>`);
   }

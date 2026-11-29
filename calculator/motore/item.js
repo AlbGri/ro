@@ -19783,7 +19783,7 @@ const itemData = [
     requiredLevel: 50,
     name: "Southern Cross",
     extraInfo: 0,
-    description: "<b style='color:#F00;'>[missing item data/effects]</b>",
+    description: "<b style='color:#F00;'>[missing item data/effects]</b>", // stile:consentito, testo colorato del motore di Thrice
     bonuses: [
       { id: BONUSID.INT, value: 1 },
       { id: 297, value: 5 },
@@ -30900,8 +30900,8 @@ function Item_Setumei(e, a) {
         a > 0
           ? "Decrease damage from [" + v_Size[e - 190] + "] size monsters by " + a + "%<BR>"
           : "Increase damage from [" + v_Size[e - 190] + "] size monsters by " + -1 * a + "%<BR>"),
-    e == 193 && (CBIstr += "<Font color='#FF00FF'>Unrefinable</Font><BR>"),
-    e == 194 && (CBIstr += "<Font color='#0000FF'>Unbreakable (except when upgrading)</Font><BR>"),
+    e == 193 && (CBIstr += "<Font color='#FF00FF'>Unrefinable</Font><BR>"), // stile:consentito, testo colorato del motore di Thrice
+    e == 194 && (CBIstr += "<Font color='#0000FF'>Unbreakable (except when upgrading)</Font><BR>"), // stile:consentito, testo colorato del motore di Thrice
     e == 195 && (CBIstr += "<B>Two-Handed Staff</B><BR>"),
     e == 196 &&
       (a == 1 && (CBIstr += "<b style='color:red;'>Enchanteable</b><BR>"),

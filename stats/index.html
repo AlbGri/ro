@@ -5,55 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>ro-tools – Statistiche</title>
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F7F1">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1B2420">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fa">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#232025">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <script src="../gate.js"></script>
 <link rel="stylesheet" href="../caratteri/caratteri.css">
+<link rel="stylesheet" href="../stile-comune.css">
 <style>
-/* Colori e caratteri sono quelli della guida Nuovo Mondo. */
-:root {
-  --bg: #E6EBE2;
-  --surface: #F5F7F1;
-  --surface-2: #EDF1E8;
-  --ink: #1D2821;
-  --muted: #56655B;
-  --line: #C6D0C1;
-  --accent: #6A4C9C;
-  --warn: #A3402C;
-  --focus: #6A4C9C;
-  --serif: "Alegreya", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: "Atkinson Hyperlegible Next", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #131A16; --surface: #1B2420; --surface-2: #212C27; --ink: #E3EAE2; --muted: #9DAA9F; --line: #33413A;
-    --accent: #B79CEB; --warn: #F08A72; --focus: #B79CEB;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #131A16; --surface: #1B2420; --surface-2: #212C27; --ink: #E3EAE2; --muted: #9DAA9F; --line: #33413A;
-  --accent: #B79CEB; --warn: #F08A72; --focus: #B79CEB;
-  color-scheme: dark;
-}
+/* Colori, caratteri, pulsanti e messaggi vengono dal foglio comune. */
 :root { box-sizing: border-box; }
 *, *::before, *::after { box-sizing: inherit; }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--sans); font-size: 16px; line-height: 1.5;
-}
 a { color: inherit; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 
 /* Intestazione, come nella guida */
 .topbar {
   position: sticky; top: 0; z-index: 20;
   padding-top: env(safe-area-inset-top, 0px);
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: blur(6px);
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 .topbar-inner {
@@ -61,12 +30,6 @@ button { font: inherit; color: inherit; }
   display: flex; align-items: center; gap: 16px; padding: 8px 20px; flex-wrap: wrap;
 }
 .brand { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; white-space: nowrap; flex: 1; }
-.btn {
-  border: 1px solid var(--line); background: var(--surface); border-radius: 8px;
-  padding: 7px 12px; cursor: pointer; font-size: .92rem; line-height: 1.2;
-}
-.btn:hover { border-color: var(--muted); }
-a.btn { text-decoration: none; }
 /* Menu ⚙, copiato dalla guida */
 .more { position: relative; }
 .more > summary { list-style: none; }
@@ -75,31 +38,29 @@ a.btn { text-decoration: none; }
 .more > summary.gear svg { vertical-align: -3px; }
 .more-menu {
   position: absolute; right: 0; top: calc(100% + 6px); background: var(--surface);
-  border: 1px solid var(--line); border-radius: 10px; padding: 6px; display: grid; gap: 4px; min-width: 220px;
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 18%, transparent);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px; display: grid; gap: 4px; min-width: 220px;
 }
 .more-menu .btn { text-align: left; border-color: transparent; }
 .more-menu .btn:hover { background: var(--surface-2); }
 
 main { max-width: 960px; margin: 0 auto; padding: 28px 20px 40px; }
 .hero { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-.hero h1 { font-family: var(--serif); font-size: clamp(2.1rem, 4.5vw, 3.2rem); line-height: 1.05; margin: 0 0 12px; font-weight: 700; letter-spacing: -.01em; }
+.hero h1 { margin: 0 0 12px; }
 .lead { font-size: 1.12rem; margin: 0 0 8px; color: var(--muted); }
 .hint { font-size: .88rem; color: var(--muted); margin: 0; }
-h2 { font-family: var(--serif); font-size: 1.4rem; line-height: 1.15; margin: 0 0 12px; font-weight: 700; }
+h2 { margin: 0 0 12px; }
 
 /* Il periodo vale per tutto cio' che sta sotto */
 .periodi { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
-.periodi .btn[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); font-weight: 700; }
+.periodi .btn[aria-pressed="true"] { font-weight: 700; }
 #contenuto.carica { opacity: .5; }
-.errore { margin: 0 0 16px; padding: 12px 16px; border-left: 4px solid var(--warn); background: var(--surface); border-radius: 0 8px 8px 0; }
-.errore[hidden] { display: none; }
+p.avviso { margin: 0 0 16px; }
 
-.card { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 16px 18px; min-width: 0; }
-.numeri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
-.numero .etichetta { color: var(--muted); font-size: .9rem; }
-.numero .valore { font-size: 2rem; font-weight: 700; line-height: 1.15; }
-.numero.principale .valore { font-size: 3rem; }
+.card { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 16px 18px; min-width: 0; }
+/* i numeri dei riquadri comuni; .etichetta ha il nome di quella dei campi, che e' in grassetto */
+.totali { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.numero .etichetta { margin: 0; color: var(--muted); font-size: .9rem; font-weight: 400; }
+.numero .valore { font-size: 1.3rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .sezioni { display: grid; gap: 12px; }
 .griglia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 
@@ -109,18 +70,17 @@ h2 { font-family: var(--serif); font-size: 1.4rem; line-height: 1.15; margin: 0 
 .grafico svg:focus-visible { outline-offset: 4px; }
 .grafico .griglia-y { stroke: var(--line); stroke-width: 1; }
 .grafico .testo-asse { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.grafico .area { fill: var(--accent); fill-opacity: .1; }
-.grafico .linea { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.grafico .punto { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+/* una serie sola: il colore della serie 1 */
+.grafico .area { fill: var(--dato); fill-opacity: .1; }
+.grafico .linea { fill: none; stroke: var(--dato); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.grafico .punto { fill: var(--dato); stroke: var(--surface); stroke-width: 2; }
 .grafico .mirino { stroke: var(--muted); stroke-width: 1; }
 .suggerimento {
-  position: absolute; top: 0; pointer-events: none; background: var(--surface); border: 1px solid var(--line);
-  border-radius: 8px; padding: 6px 10px; font-size: .88rem; line-height: 1.3; white-space: nowrap;
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 14%, transparent);
+  position: absolute; top: 0; pointer-events: none; background: var(--surface); border: 1px solid var(--ink);
+  border-radius: 4px; padding: 6px 10px; font-size: .88rem; line-height: 1.3; white-space: nowrap;
 }
 .suggerimento strong { display: block; font-size: 1rem; }
 .suggerimento span { color: var(--muted); }
-.suggerimento[hidden] { display: none; }
 .numeri-giorni { margin-top: 10px; font-size: .9rem; }
 .numeri-giorni summary { cursor: pointer; color: var(--muted); }
 .numeri-giorni table { border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
@@ -134,7 +94,8 @@ h2 { font-family: var(--serif); font-size: 1.4rem; line-height: 1.15; margin: 0 
 .barre .valore { font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; }
 .barre .valore span { color: var(--muted); font-weight: 400; margin-left: 6px; }
 .barre .binario { grid-column: 1 / -1; height: 10px; }
-.barre .barra { height: 100%; min-width: 2px; background: var(--accent); border-radius: 0 4px 4px 0; }
+/* barre delle classifiche sempre nel colore della serie 1 */
+.barre .barretta { height: 100%; min-width: 2px; background: var(--dato); border-radius: 0 4px 4px 0; }
 .vuoto { color: var(--muted); margin: 0; }
 .nota { margin: -4px 0 12px; }
 
@@ -144,7 +105,7 @@ h2 { font-family: var(--serif); font-size: 1.4rem; line-height: 1.15; margin: 0 
   .btn { padding: 6px 10px; font-size: .86rem; }
   .brand { font-size: 1rem; }
   .card { padding: 14px; }
-  .numeri { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .totali { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .numero.principale { grid-column: 1 / -1; }
   .griglia { grid-template-columns: minmax(0, 1fr); }
 }
@@ -178,10 +139,10 @@ h2 { font-family: var(--serif); font-size: 1.4rem; line-height: 1.15; margin: 0 
     <button class="btn" type="button" data-periodo="30" data-en="Last 30 days">Ultimi 30 giorni</button>
     <button class="btn" type="button" data-periodo="tutto" data-en="All time">Da sempre</button>
   </div>
-  <p class="errore" id="errore" hidden></p>
+  <p class="avviso errore" id="errore" hidden></p>
 
   <div id="contenuto" class="carica">
-    <div class="numeri">
+    <div class="totali">
       <div class="card numero principale"><div class="etichetta" data-en="Visits">Visite</div><div class="valore" id="visite">–</div></div>
       <div class="card numero"><div class="etichetta" data-en="Visits per day">Visite al giorno</div><div class="valore" id="media">–</div></div>
       <div class="card numero"><div class="etichetta" data-en="Actions">Azioni</div><div class="valore" id="azioni-totale">–</div></div>

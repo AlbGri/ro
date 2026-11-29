@@ -985,9 +985,9 @@ function soulDestroyer() {
 function grandCross() {
   var lv = n_A_ActiveSkillLV;
   n_PerHIT_DMG = 0;
-  scrivi("CRIATKname", '<Font color="#FF0000">Health drain</Font>');
-  scrivi("CRIATK", '<Font color="#FF0000">' + Math.floor(n_A_MaxHP / 5) + "</Font>");
-  scrivi("bSUB3name", '<Font color="#FF0000">Damage backlash</Font>');
+  scrivi("CRIATKname", '<Font color="#FF0000">Health drain</Font>'); // stile:consentito, testo colorato del motore di Thrice
+  scrivi("CRIATK", '<Font color="#FF0000">' + Math.floor(n_A_MaxHP / 5) + "</Font>"); // stile:consentito, testo colorato del motore di Thrice
+  scrivi("bSUB3name", '<Font color="#FF0000">Damage backlash</Font>'); // stile:consentito, testo colorato del motore di Thrice
   var contraccolpo = [0, 0, 0];
   var vitDEF = [n_A_VITDEF[2], n_A_VITDEF[1], n_A_VITDEF[0]];
   // MDEF da INT senza le riduzioni di StAllCalc (l'originale la scriveva in n_A_softMDEF, e
@@ -1009,7 +1009,7 @@ function grandCross() {
   }
   scrivi(
     "bSUB3",
-    '<Font color="#FF0000">3(hits) x ' + contraccolpo[0] + "~" + contraccolpo[2] + " damage</Font>",
+    '<Font color="#FF0000">3(hits) x ' + contraccolpo[0] + "~" + contraccolpo[2] + " damage</Font>", // stile:consentito, testo colorato del motore di Thrice
   );
   n_rangedAtk = 2;
   n_A_Weapon_element = 6;
@@ -1933,7 +1933,7 @@ function BattleHiDam() {
   scrivi(
     "B_WeaponElement",
     senzaElemento
-      ? "<span class=name><b style='color:#A89682'>None</b><span class=nametext>Monster's basic attacks are non-elemental, not Neutral; they bypass armor-property modifiers such as Ghostring, but are still reduced by Neutral-resistance gear/cards.</span></span> (100% vs any element)"
+      ? "<span class=name><b style='color:#A89682'>None</b><span class=nametext>Monster's basic attacks are non-elemental, not Neutral; they bypass armor-property modifiers such as Ghostring, but are still reduced by Neutral-resistance gear/cards.</span></span> (100% vs any element)" // stile:consentito, testo colorato del motore di Thrice
       : v_Element[s.elemento] +
           " (" +
           100 * element[10 * n_A_Bodyelement + 1][s.elemento] +
@@ -2695,7 +2695,7 @@ function calc() {
         : n_A_CriATK[0] + "~" + n_A_CriATK[2] + " + " + wLeft[1] + "~" + wLeft[2],
     );
   if (n_A_ActiveSkill == SKILLID.COIN_FLING)
-    scrivi("A_WeaponElement", "<b style='color:#A89682'>None</b> (100% vs any element)");
+    scrivi("A_WeaponElement", "<b style='color:#A89682'>None</b> (100% vs any element)"); // stile:consentito, testo colorato del motore di Thrice
   else
     scrivi(
       "A_WeaponElement",

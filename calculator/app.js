@@ -247,7 +247,7 @@ const ricercaLista = document.getElementById("ricerca-lista");
 let ricercaPer = null;
 
 function sceltaConRicerca(v) {
-  const el = document.createElement("button");
+  const el = document.createElement("button"); // stile:consentito, ha l'aspetto di una tendina o di una voce di elenco, non di un pulsante
   el.type = "button";
   el.className = "scelta";
   el.appendChild(document.createElement("span"));
@@ -348,7 +348,7 @@ function disegnaRicerca() {
     gruppo = g;
     if (mostrate++ > 400) return;
     const li = document.createElement("li");
-    const b = document.createElement("button");
+    const b = document.createElement("button"); // stile:consentito, ha l'aspetto di una tendina o di una voce di elenco, non di un pulsante
     b.type = "button";
     b.className = "opz";
     b.textContent = testo;

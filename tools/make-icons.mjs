@@ -21,7 +21,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const BACKGROUND = "#e6ebe2";
+const BACKGROUND = "#e6ebe2"; // stile:consentito, lo sfondo dell'icona, che resta del progetto
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 const svg = readFileSync(join(root, "icon.svg"), "utf-8");
