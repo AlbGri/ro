@@ -1,4 +1,4 @@
-// Statistiche del sito: legge il file che l'azione di GitHub scrive ogni ora nel ramo
+// Statistiche del sito: legge il file che l'azione di GitHub scrive piu' volte al giorno nel ramo
 // "statistiche" (tools/statistiche.mjs) e lo disegna. Il token di GoatCounter non passa di qui.
 const DATI = "https://raw.githubusercontent.com/AlbGri/ro/statistiche/statistiche.json";
 const SVG = "http://www.w3.org/2000/svg";
@@ -318,8 +318,8 @@ try {
   const giorno = quando.toLocaleDateString(locale, { timeZone: "Europe/Rome" });
   const ora = quando.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
   $("aggiornato").textContent = tr(
-    `Aggiornate ogni ora; l'ultima volta il ${giorno} alle ${ora} (Roma).`,
-    `Updated every hour; last on ${giorno} at ${ora} (Rome).`,
+    `Aggiornate più volte al giorno; l'ultima volta il ${giorno} alle ${ora} (Roma).`,
+    `Updated several times a day; last on ${giorno} at ${ora} (Rome).`,
   );
   $("contenuto").classList.remove("carica");
   disegna();
