@@ -12,14 +12,15 @@
       content="Timer delle finestre di respawn per MVP e quest di Ragnarok Online."
       data-en-content="Respawn window timers for Ragnarok Online MVPs and quests."
     />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f7f1" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b2420" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fa" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#232025" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="../icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="stylesheet" href="../caratteri/caratteri.css" />
+    <link rel="stylesheet" href="../stile-comune.css" />
     <link rel="stylesheet" href="style.css" />
     <script src="../gate.js"></script>
   </head>
@@ -28,7 +29,7 @@
       <div class="topbar-inner">
         <div class="topbar-start">
           <a
-            class="ghost compact home"
+            class="btn compact home"
             href="../"
             title="Torna alla scelta dei servizi"
             data-en-title="Back to the list of services"
@@ -38,7 +39,7 @@
         </div>
         <button
           id="clock"
-          class="clock"
+          class="btn clock"
           aria-label="Cambia fuso orario"
           title="Cambia fuso orario"
           data-en-aria-label="Change time zone"
@@ -48,25 +49,25 @@
           <span id="clock-zone" class="clock-zone"></span>
         </button>
         <div class="topbar-actions">
-          <button id="btn-alerts" class="ghost warn compact" hidden>
+          <button id="btn-alerts" class="btn warn compact" hidden>
             <span class="short" data-en="Alerts">Avvisi</span
             ><span class="long" data-en="Enable alerts">Attiva avvisi</span>
           </button>
-          <button id="btn-install" class="ghost compact" hidden>
+          <button id="btn-install" class="btn compact" hidden>
             <span class="short" data-en="Install">Installa</span
             ><span class="long" data-en="Install app">Installa app</span>
           </button>
           <!-- Lingua prima del menu ⚙, come in ogni pagina: la bandiera la disegna gate.js. -->
-          <button type="button" class="ghost compact" id="btn-lang" data-lang><span data-en="IT">EN</span></button>
+          <button type="button" class="btn compact" id="btn-lang" data-lang><span data-en="IT">EN</span></button>
           <!-- Menu ⚙, uguale in ogni pagina: voci della pagina, backup, tema. Lo chiude gate.js. -->
           <details class="more">
-            <summary class="gear" title="Menu" aria-label="Menu"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M6.77 3.05L6.96 1.08h2.08l.19 1.97 1.4.58 1.53-1.26 1.47 1.47-1.26 1.53.58 1.4 1.97.19v2.08l-1.97.19-.58 1.4 1.26 1.53-1.47 1.47-1.53-1.26-1.4.58-.19 1.97H6.96l-.19-1.97-1.4-.58-1.53 1.26-1.47-1.47 1.26-1.53-.58-1.4-1.97-.19V6.96l1.97-.19.58-1.4-1.26-1.53 1.47-1.47 1.53 1.26z"/><circle cx="8" cy="8" r="2"/></svg></summary>
+            <summary class="btn gear" title="Menu" aria-label="Menu"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M6.77 3.05L6.96 1.08h2.08l.19 1.97 1.4.58 1.53-1.26 1.47 1.47-1.26 1.53.58 1.4 1.97.19v2.08l-1.97.19-.58 1.4 1.26 1.53-1.47 1.47-1.53-1.26-1.4.58-.19 1.97H6.96l-.19-1.97-1.4-.58-1.53 1.26-1.47-1.47 1.26-1.53-.58-1.4-1.97-.19V6.96l1.97-.19.58-1.4-1.26-1.53 1.47-1.47 1.53 1.26z"/><circle cx="8" cy="8" r="2"/></svg></summary>
             <div class="more-menu">
-              <button type="button" class="ghost" id="btn-settings" data-en="Settings">Impostazioni</button>
-              <button type="button" class="ghost" id="btn-clear" data-en="Clear expired">Togli gli scaduti</button>
-              <button type="button" class="ghost" id="btn-export" data-en="Data backup">Backup dei dati</button>
-              <button type="button" class="ghost" id="btn-import" data-en="Restore from backup">Ripristina da backup</button>
-              <button type="button" class="ghost" id="btn-theme" data-en="Switch light/dark theme">
+              <button type="button" class="btn" id="btn-settings" data-en="Settings">Impostazioni</button>
+              <button type="button" class="btn" id="btn-clear" data-en="Clear expired">Togli gli scaduti</button>
+              <button type="button" class="btn" id="btn-export" data-en="Data backup">Backup dei dati</button>
+              <button type="button" class="btn" id="btn-import" data-en="Restore from backup">Ripristina da backup</button>
+              <button type="button" class="btn" id="btn-theme" data-en="Switch light/dark theme">
                 Cambia tema chiaro/scuro
               </button>
             </div>
@@ -99,13 +100,13 @@
       </p>
     </main>
 
-    <button id="btn-add" class="fab" aria-label="Aggiungi timer" data-en-aria-label="Add timer">
+    <button id="btn-add" class="btn primario aggiungi" aria-label="Aggiungi timer" data-en-aria-label="Add timer">
       <span aria-hidden="true">+</span><span class="fab-label" data-en="Add">Aggiungi</span>
     </button>
 
     <div id="toast" class="toast" role="status" aria-live="polite" hidden>
       <span id="toast-text"></span>
-      <button id="toast-action" class="ghost" hidden></button>
+      <button id="toast-action" class="btn" hidden></button>
     </div>
 
     <dialog id="editor" class="sheet">
@@ -162,8 +163,8 @@
         <p id="editor-error" class="error" hidden></p>
 
         <menu>
-          <button type="button" class="ghost" data-close data-en="Cancel">Annulla</button>
-          <button type="submit" class="primary" id="editor-submit"></button>
+          <button type="button" class="btn" data-close data-en="Cancel">Annulla</button>
+          <button type="submit" class="btn primario" id="editor-submit"></button>
         </menu>
       </form>
 
@@ -175,17 +176,17 @@
     <dialog id="actions" class="sheet">
       <h2 id="actions-title">Timer</h2>
       <div class="stack">
-        <button type="button" class="ghost" data-action="edit" data-en="Edit">Modifica</button>
-        <button type="button" class="ghost" data-action="duplicate" data-en="+1 (duplicate from now)">
+        <button type="button" class="btn" data-action="edit" data-en="Edit">Modifica</button>
+        <button type="button" class="btn" data-action="duplicate" data-en="+1 (duplicate from now)">
           +1 (duplica da adesso)
         </button>
-        <button type="button" class="ghost" data-action="refresh" data-en="Restart from now">
+        <button type="button" class="btn" data-action="refresh" data-en="Restart from now">
           Riparti da adesso
         </button>
-        <button type="button" class="ghost danger" data-action="remove" data-en="Remove">Rimuovi</button>
+        <button type="button" class="btn pericolo" data-action="remove" data-en="Remove">Rimuovi</button>
       </div>
       <menu>
-        <button type="button" class="ghost" data-close data-en="Close">Chiudi</button>
+        <button type="button" class="btn" data-close data-en="Close">Chiudi</button>
       </menu>
     </dialog>
 
@@ -214,7 +215,7 @@
       </p>
 
       <menu>
-        <button type="button" class="ghost" data-close data-en="Close">Chiudi</button>
+        <button type="button" class="btn" data-close data-en="Close">Chiudi</button>
       </menu>
     </dialog>
 
@@ -222,7 +223,7 @@
       <h2 data-en="Install on this device">Installa su questo dispositivo</h2>
       <div id="install-steps"></div>
       <menu>
-        <button type="button" class="ghost" data-close data-en="Close">Chiudi</button>
+        <button type="button" class="btn" data-close data-en="Close">Chiudi</button>
       </menu>
     </dialog>
 
@@ -242,7 +243,7 @@
       </label>
 
       <div class="stack">
-        <button type="button" class="ghost" id="btn-notifications"></button>
+        <button type="button" class="btn" id="btn-notifications"></button>
       </div>
 
       <p
@@ -266,7 +267,7 @@
         <span data-en="Alarms only ring while this page is open. With"
           >Gli allarmi suonano solo con questa pagina aperta. Con</span
         >
-        <a href="https://github.com/AlbGri/ro/releases/download/timers-v1.6.0/RagnarokTimers-v1.6.0-windows.zip"
+        <a class="rimando" href="https://github.com/AlbGri/ro/releases/download/timers-v1.6.0/RagnarokTimers-v1.6.0-windows.zip"
           ><span data-en="Respawn timers for Windows">Timer di respawn per Windows</span> (v1.6.0)</a
         ><span data-en=", they ring even with the browser closed."
           >, suonano anche con il browser chiuso.</span
@@ -275,7 +276,7 @@
       <p class="hint" id="version"></p>
 
       <menu>
-        <button type="button" class="ghost" data-close data-en="Close">Chiudi</button>
+        <button type="button" class="btn" data-close data-en="Close">Chiudi</button>
       </menu>
     </dialog>
 

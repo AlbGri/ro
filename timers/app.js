@@ -158,7 +158,7 @@ function createRow(timerId) {
     <div class="meta"><span class="map"></span><span class="category"></span></div>
     <div class="times"><span class="time"></span><span class="spawn"></span><span class="maxspawn"></span></div>
     <span class="left"></span>
-    <button class="menu" type="button" aria-label="${tr("Azioni", "Actions")}">&#8942;</button>`;
+    <button class="btn icona menu" type="button" aria-label="${tr("Azioni", "Actions")}"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3" r="1"/><circle cx="8" cy="8" r="1"/><circle cx="8" cy="13" r="1"/></svg></button>`;
   list.append(el);
   return el;
 }

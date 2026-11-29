@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.7.0] - 2026-11-29
+
+- Aspetto nuovo, lo stesso di tutto il sito, con i colori blu-lavanda e il pulsante Aggiungi giallo. Le righe non alternano piu' il fondo, e quella selezionata ha un bordo. Solo nella versione web
+
 ## [1.6.4] - 2026-11-28
 
 - Spiegazioni della pagina piu' semplici, nelle due lingue, e "l'MVP" al posto di "il MVP". Solo nella versione web

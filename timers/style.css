@@ -4,86 +4,47 @@
  * `display: contents` sui raggruppamenti.
  */
 
-/* Colori e caratteri sono quelli della guida Nuovo Mondo, chiari o scuri come il sistema. */
+/* Colori, caratteri, pulsanti e messaggio a comparsa vengono dal foglio comune
+   (stile-comune.css); qui solo gli stati delle righe, chiari o scuri come il resto. */
 :root {
-  --bg: #e6ebe2;
-  --bg-alt: #f5f7f1;
-  --bg-head: #edf1e8;
-  --fg: #1d2821;
-  --fg-muted: #56655b;
-  --line: #c6d0c1;
-  --accent: #6a4c9c;
-  --on-accent: #fff;
   --open: #9a5c00;
   --open-bg: color-mix(in srgb, #e8a93c 30%, transparent);
   --closed: #a3402c;
   --closed-bg: color-mix(in srgb, #a3402c 12%, transparent);
-  --danger: #a3402c;
   /* Quanto del colore di categoria entra nel testo della riga: sul fondo
      chiaro va scurito, altrimenti giallo e verde non si leggono. */
   --cat-strength: 60%;
-  --serif: "Alegreya", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: "Atkinson Hyperlegible Next", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --radius: 10px;
-  color-scheme: light;
 }
 
 /* Scuro se lo chiede il sistema, a meno che l'utente abbia scelto il chiaro
-   (`data-theme`, messo da gate.js); oppure se l'utente ha scelto lo scuro. */
+   (`data-tema`, messo da gate.js); oppure se l'utente ha scelto lo scuro. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #131a16;
-    --bg-alt: #1b2420;
-    --bg-head: #212c27;
-    --fg: #e3eae2;
-    --fg-muted: #9daa9f;
-    --line: #33413a;
-    --accent: #b79ceb;
-    --on-accent: #1b1530;
+  :root:not([data-tema="chiaro"]) {
     --open: #e8a93c;
     --open-bg: color-mix(in srgb, #e8a93c 16%, transparent);
     --closed: #f08a72;
     --closed-bg: color-mix(in srgb, #f08a72 12%, transparent);
-    --danger: #f08a72;
     --cat-strength: 100%;
-    color-scheme: dark;
   }
 }
 
-:root[data-theme="dark"] {
-  --bg: #131a16;
-  --bg-alt: #1b2420;
-  --bg-head: #212c27;
-  --fg: #e3eae2;
-  --fg-muted: #9daa9f;
-  --line: #33413a;
-  --accent: #b79ceb;
-  --on-accent: #1b1530;
+:root[data-tema="scuro"] {
   --open: #e8a93c;
   --open-bg: color-mix(in srgb, #e8a93c 16%, transparent);
   --closed: #f08a72;
   --closed-bg: color-mix(in srgb, #f08a72 12%, transparent);
-  --danger: #f08a72;
   --cat-strength: 100%;
-  color-scheme: dark;
 }
 
 * {
   box-sizing: border-box;
 }
 
+/* 15px: le colonne della tabella sono misurate su questo corpo */
 body {
-  margin: 0;
   padding: 0 0 calc(96px + env(safe-area-inset-bottom));
-  background: var(--bg);
-  color: var(--fg);
   font: 15px/1.4 var(--sans);
   -webkit-text-size-adjust: 100%;
-}
-
-:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
 }
 
 /* ------------------------------------------------------------- topbar --- */
@@ -93,8 +54,7 @@ body {
   top: 0;
   z-index: 5;
   padding: calc(10px + env(safe-area-inset-top)) 0 10px;
-  background: color-mix(in srgb, var(--bg-alt) 92%, transparent);
-  backdrop-filter: blur(6px);
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 
@@ -127,9 +87,7 @@ body {
 
 /* Torna alla scelta del servizio, con la stessa scritta della guida. */
 .home {
-  border-radius: 8px;
   color: inherit;
-  text-decoration: none;
 }
 
 /* Il nome della pagina accanto a Home, come nella guida. Sul telefono Home,
@@ -165,10 +123,6 @@ body {
   text-align: center;
 }
 
-.clock:hover {
-  border-color: var(--line);
-}
-
 #clock-time {
   font-size: 22px;
   font-weight: 600;
@@ -180,8 +134,9 @@ body {
 .clock-zone {
   overflow: hidden;
   max-width: 100%;
-  color: var(--fg-muted);
-  font-size: 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -229,7 +184,7 @@ body {
   }
 
   /* Home, orologio e tre pulsanti devono stare in 360px. Il selettore con
-     `.topbar` serve a vincere su `.ghost` e `.more > .gear`, dichiarati piu' sotto. */
+     `.topbar` serve a vincere su `.btn` e `.more > .gear`, dichiarati piu' sotto. */
   .clock {
     padding: 2px 4px;
   }
@@ -291,8 +246,6 @@ body {
 .more > summary {
   display: block;
   list-style: none;
-  border-radius: 8px;
-  cursor: pointer;
 }
 
 .more > summary::-webkit-details-marker {
@@ -303,9 +256,9 @@ body {
 .more > .gear {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--line);
+  width: 34px;
+  height: 34px;
+  padding: 0;
   font-size: 17px;
 }
 
@@ -317,19 +270,18 @@ body {
   gap: 4px;
   min-width: 220px;
   padding: 6px;
-  background: var(--bg-alt);
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--fg) 18%, transparent);
+  border-radius: 6px;
 }
 
-.more-menu .ghost {
+.more-menu .btn {
   text-align: left;
   border-color: transparent;
 }
 
-.more-menu .ghost:hover {
-  background: var(--bg-head);
+.more-menu .btn:hover {
+  background: var(--surface-2);
 }
 
 /* ------------------------------------------------------------- pulsanti -- */
@@ -337,59 +289,34 @@ body {
 button {
   font: inherit;
   color: inherit;
-  border-radius: 8px;
   cursor: pointer;
 }
 
-.ghost {
-  padding: 10px 14px;
-  background: var(--bg-alt);
-  border: 1px solid var(--line);
-}
-
-.ghost:hover {
-  border-color: var(--fg-muted);
-}
-
-.ghost:disabled {
-  color: var(--fg-muted);
-  cursor: default;
-}
-
-.primary {
-  padding: 10px 18px;
-  background: var(--accent);
-  border: 1px solid var(--accent);
-  color: var(--on-accent);
-  font-weight: 700;
-}
-
-.danger {
-  color: var(--danger);
-}
-
+/* Il pulsante Attiva avvisi, finche' gli avvisi sono spenti. */
 .warn {
   border-color: var(--open);
   color: var(--open);
 }
 
-/* Con il mouse i pulsanti hanno la misura di quelli della guida. Le misure
-   qui sopra, piu' alte, restano dove si usa il dito. */
-@media (pointer: fine) {
-  .ghost,
-  .primary {
-    padding: 7px 12px;
-    font-size: 0.92rem;
-    line-height: 1.2;
+/* Col mouse i pulsanti hanno la misura comune, come nella guida; col dito
+   sono piu' alti. */
+@media (pointer: coarse) {
+  .btn {
+    padding: 10px 14px;
+  }
+
+  .btn.primario {
+    padding: 10px 18px;
   }
 
   .more > .gear {
-    width: 34px;
-    height: 34px;
+    width: 40px;
+    height: 40px;
   }
 }
 
-.fab {
+/* Aggiungi: la cosa da fare, quindi l'unico pulsante giallo della pagina. */
+.btn.aggiungi {
   position: fixed;
   right: 16px;
   bottom: calc(16px + env(safe-area-inset-bottom));
@@ -398,13 +325,7 @@ button {
   align-items: center;
   gap: 8px;
   padding: 16px 20px;
-  background: var(--accent);
-  border: none;
-  border-radius: 28px;
-  box-shadow: 0 6px 18px rgb(0 0 0 / 0.3);
-  color: var(--on-accent);
   font-size: 18px;
-  font-weight: 700;
 }
 
 .fab-label {
@@ -424,7 +345,7 @@ button {
 }
 
 .timer {
-  --row: color-mix(in srgb, var(--cat, var(--fg)) var(--cat-strength), var(--fg));
+  --row: color-mix(in srgb, var(--cat, var(--ink)) var(--cat-strength), var(--ink));
   display: grid;
   /* `minmax(0, 1fr)`: la colonna del nome cede spazio invece di allargare la
      riga oltre lo schermo quando mappa e categoria sono lunghe. */
@@ -437,10 +358,6 @@ button {
   padding: 10px 12px;
   border-bottom: 1px solid var(--line);
   color: var(--row);
-}
-
-.timer:nth-child(even) {
-  background: color-mix(in srgb, var(--bg-alt) 55%, transparent);
 }
 
 /* Lo stato colora anche il fondo: il solo testo ambra si confonderebbe con
@@ -457,7 +374,9 @@ button {
 
 /* Dopo gli stati, perche' la selezione si deve vedere anche su una riga aperta. */
 .timer.selected {
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  background: var(--surface-2);
+  outline: 1px solid var(--ink);
+  outline-offset: -1px;
 }
 
 .sound {
@@ -469,13 +388,11 @@ button {
   cursor: pointer;
 }
 
-/* Una casella vera, come quelle degli step della guida: li' prende il colore
-   della fase, qui quello della riga. */
+/* Una casella vera, come quelle degli step della guida, nel colore del testo. */
 .sound input {
   width: 20px;
   height: 20px;
   margin: 0;
-  accent-color: var(--row);
   cursor: pointer;
 }
 
@@ -486,7 +403,7 @@ button {
   justify-self: center;
   width: 40px;
   padding: 2px 0;
-  background: var(--bg-alt);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 6px;
   color: inherit;
@@ -518,7 +435,7 @@ button {
   gap: 8px;
   min-width: 0;
   overflow: hidden;
-  color: var(--fg-muted);
+  color: var(--muted);
   font-size: 13px;
   white-space: nowrap;
 }
@@ -553,7 +470,7 @@ button {
   display: flex;
   gap: 6px;
   justify-content: flex-end;
-  color: var(--fg-muted);
+  color: var(--muted);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
@@ -569,7 +486,7 @@ button {
   width: 5px;
   height: 5px;
   margin: 0 3px 0 6px;
-  border: solid var(--fg-muted);
+  border: solid var(--muted);
   border-width: 0 1.5px 1.5px 0;
   transform: translateY(-1px) rotate(-45deg);
 }
@@ -587,57 +504,29 @@ button {
   text-align: right;
 }
 
+/* La posizione con un solo selettore: sul computer `.timer > *` la riporta nella sua colonna. */
 .menu {
   grid-area: menu;
-  min-width: 40px;
-  padding: 8px 4px;
+  justify-self: center;
+}
+
+.btn.menu {
   background: none;
-  border: none;
-  color: var(--fg-muted);
-  font-size: 18px;
+  border-color: transparent;
+  color: var(--muted);
 }
 
 .empty {
   padding: 40px 24px;
-  color: var(--fg-muted);
+  color: var(--muted);
   text-align: center;
 }
 
 /* --------------------------------------------------------------- toast --- */
 
+/* Il messaggio comune, alzato sopra il pulsante Aggiungi. */
 .toast {
-  position: fixed;
-  left: 50%;
   bottom: calc(90px + env(safe-area-inset-bottom));
-  z-index: 7;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  max-width: min(92vw, 460px);
-  padding: 10px 16px;
-  transform: translateX(-50%);
-  /* Colori invertiti, come il messaggio a comparsa della guida. */
-  background: var(--fg);
-  border-radius: 8px;
-  color: var(--bg);
-  font-size: 14px;
-}
-
-/* `display: flex` qui sopra vince sull'attributo `hidden`: senza questa regola
-   il riquadro resta a schermo anche quando il messaggio e' scaduto. */
-.toast[hidden] {
-  display: none;
-}
-
-.toast .ghost {
-  padding: 6px 12px;
-  background: transparent;
-  border-color: color-mix(in srgb, var(--bg) 50%, transparent);
-  font-weight: 700;
-}
-
-.toast .ghost:hover {
-  border-color: var(--bg);
 }
 
 /* -------------------------------------------------------------- dialog --- */
@@ -647,14 +536,15 @@ button {
   max-width: 460px;
   margin: auto auto 0;
   padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
-  background: var(--bg-alt);
-  border: 1px solid var(--line);
-  border-radius: 12px 12px 0 0;
-  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 6px 6px 0 0;
+  color: var(--ink);
 }
 
+/* il velo della finestra comune */
 .sheet::backdrop {
-  background: rgb(0 0 0 / 0.45);
+  background: rgb(25 23 28 / 0.5);
 }
 
 .sheet h2 {
@@ -664,11 +554,12 @@ button {
   line-height: 1.2;
 }
 
-.sheet label {
+/* Etichetta sopra il campo, in grassetto, come nel foglio comune. */
+.sheet label:not(.check) {
   display: block;
   margin: 12px 0 4px;
-  color: var(--fg-muted);
-  font-size: 13px;
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
 .sheet input[type="text"],
@@ -681,8 +572,8 @@ button {
   padding: 12px;
   background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--fg);
+  border-radius: 6px;
+  color: var(--ink);
   font-size: 16px;
 }
 
@@ -691,15 +582,15 @@ button {
   padding: 12px;
   background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--fg);
+  border-radius: 6px;
+  color: var(--ink);
   /* Sotto i 16px iOS ingrandisce la pagina quando il campo prende il fuoco. */
   font-size: 16px;
 }
 
 .sheet input[type="range"] {
   padding: 0;
-  accent-color: var(--accent);
+  accent-color: var(--ink);
 }
 
 .row {
@@ -718,18 +609,15 @@ button {
 }
 
 .check {
-  display: flex !important;
+  display: flex;
   align-items: center;
   gap: 10px;
-  margin: 16px 0 !important;
-  color: var(--fg) !important;
-  font-size: 15px !important;
+  margin: 16px 0;
 }
 
 .check input {
   width: 18px;
   height: 18px;
-  accent-color: var(--accent);
 }
 
 .stack {
@@ -739,7 +627,7 @@ button {
   margin-top: 16px;
 }
 
-.stack .ghost {
+.stack .btn {
   text-align: left;
 }
 
@@ -756,26 +644,19 @@ button {
 /* Con `.sheet` davanti, altrimenti la regola qui sopra azzera il margine. */
 .sheet .hint {
   margin: 12px 0 0;
-  color: var(--fg-muted);
-  font-size: 13px;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
-.hint a {
-  color: var(--accent);
-  font-weight: 700;
-  text-underline-offset: 2px;
-}
-
+/* dentro la finestra il codice prende il fondo della pagina, come nel foglio comune */
 .hint code {
-  padding: 1px 4px;
-  background: var(--bg-head);
-  border-radius: 4px;
+  background: var(--bg);
 }
 
 .sheet .error {
   margin: 12px 0 0;
-  color: var(--danger);
-  font-size: 13px;
+  color: var(--pericolo);
+  font-size: 0.85rem;
 }
 
 .sheet menu {
@@ -815,14 +696,13 @@ button {
     gap: 0 8px;
   }
 
+  /* Intestazione delle tabelle comuni: colore secondario, filetto sotto. */
   .list-head {
-    padding: 8px 12px;
-    background: var(--bg-head);
-    border-radius: var(--radius) var(--radius) 0 0;
-    color: var(--fg-muted);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    align-items: end;
+    padding: 8px 12px 4px;
+    border-bottom: 1px solid var(--muted);
+    color: var(--muted);
+    font-size: 0.88rem;
   }
 
   .list-head span,
@@ -851,7 +731,7 @@ button {
   .time,
   .spawn,
   .maxspawn {
-    color: var(--fg-muted);
+    color: var(--muted);
     font-size: 14px;
     font-variant-numeric: tabular-nums;
     overflow: hidden;
@@ -876,12 +756,12 @@ button {
 
   .sheet {
     margin: auto;
-    border-radius: 12px;
+    border-radius: 6px;
   }
 
   /* Allineato al bordo della tabella; `max` lo tiene dentro lo schermo quando
      la finestra e' piu' stretta dei 1000px della tabella. */
-  .fab {
+  .btn.aggiungi {
     right: max(16px, calc(50% - 500px + 16px));
   }
 }

@@ -9,7 +9,7 @@
  * epoch, le durate `dmin` e `dmax` sono minuti.
  */
 
-export const VERSION = "1.6.4";
+export const VERSION = "1.7.0";
 export const DATA_VERSION = 5;
 
 export const DEFAULT_CATEGORIES = ["MVP", "Quest"];
@@ -398,14 +398,14 @@ export function formatLeft(timer, now) {
   return elapsed > LEFT_HIDE_AFTER / 1000 ? NO_TIME : `-${formatDuration(elapsed)}`;
 }
 
-// Colori delle categorie, gli stessi dell'applicazione desktop.
+// Colori delle categorie, gli stessi dell'applicazione desktop (stile:consentito sulle righe).
 export const COLOR_PALETTE = [
-  "#e07b39",
-  "#3b82c4",
-  "#4caf82",
-  "#c9a227",
-  "#a15fcb",
-  "#d1495b",
+  "#e07b39", // stile:consentito
+  "#3b82c4", // stile:consentito
+  "#4caf82", // stile:consentito
+  "#c9a227", // stile:consentito
+  "#a15fcb", // stile:consentito
+  "#d1495b", // stile:consentito
 ];
 
 /**

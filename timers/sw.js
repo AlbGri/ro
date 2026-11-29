@@ -6,7 +6,7 @@
  * disallineati fra loro. Va tenuta uguale a `VERSION` di `core.js`.
  */
 
-const VERSION = "1.6.4";
+const VERSION = "1.7.0";
 const CACHE_PREFIX = "ragnarok-timers-";
 const CACHE = `${CACHE_PREFIX}${VERSION}`;
 
@@ -17,6 +17,7 @@ const ASSETS = [
   "app.js",
   "core.js",
   "../gate.js",
+  "../stile-comune.css",
   "storage.js",
   "alerts.js",
   "manifest.webmanifest",
