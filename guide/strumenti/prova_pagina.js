@@ -44,6 +44,9 @@ html = html.replace('const THEME_KEY = "ragnarok/theme";', 'const THEME_KEY = "r
 // E la lingua (--lingua en), per la stessa ragione.
 if (!html.includes('const LANG_KEY = "ragnarok/lang";')) throw new Error("LANG_KEY non trovato nella guida");
 html = html.replace('const LANG_KEY = "ragnarok/lang";', 'const LANG_KEY = "ragnarok/lang-PROVA";');
+// La copia sta in una cartella temporanea: i fogli del sito (caratteri e stile comune) restano quelli del repository.
+const radice = "file:///" + path.resolve(path.dirname(GUIDA), "../..").replace(/\\/g, "/") + "/";
+html = html.replace(/<link rel="stylesheet" href="\.\.\/\.\.\//g, '<link rel="stylesheet" href="' + radice);
 // Le sostituzioni vanno prima del codice della pagina, la prova dopo.
 html = html.replace("<body>", function () { return "<body><script>" + prima + "</script>"; });
 const prova = fs.readFileSync(args[0], "utf8");

@@ -5,77 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>ro-tools</title>
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e6ebe2" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131a16" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fa" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#232025" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="caratteri/caratteri.css" />
+    <link rel="stylesheet" href="stile-comune.css" />
     <script src="gate.js"></script>
     <style>
-      /* Colori e caratteri sono quelli della guida Nuovo Mondo. */
-      :root {
-        --bg: #e6ebe2;
-        --surface: #f5f7f1;
-        --ink: #1d2821;
-        --muted: #56655b;
-        --line: #c6d0c1;
-        --focus: #6a4c9c;
-        --serif: "Alegreya", "Palatino Linotype", Palatino, Georgia, serif;
-        --sans: "Atkinson Hyperlegible Next", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        color-scheme: light;
-      }
-
-      /* Scuro se lo chiede il sistema, a meno che l'utente abbia scelto il chiaro
-         (data-theme, messo da gate.js); oppure se l'utente ha scelto lo scuro. */
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-          --bg: #131a16;
-          --surface: #1b2420;
-          --ink: #e3eae2;
-          --muted: #9daa9f;
-          --line: #33413a;
-          --focus: #b79ceb;
-          color-scheme: dark;
-        }
-      }
-
-      :root[data-theme="dark"] {
-        --bg: #131a16;
-        --surface: #1b2420;
-        --ink: #e3eae2;
-        --muted: #9daa9f;
-        --line: #33413a;
-        --focus: #b79ceb;
-        color-scheme: dark;
-      }
-
-      body {
-        margin: 0;
-        padding: 56px 20px;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: var(--sans);
-        font-size: 16px;
-        line-height: 1.5;
-      }
-
-      main {
-        max-width: 520px;
-        margin: 0 auto;
-      }
-
-      header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 16px;
-        margin-bottom: 28px;
+      /* Colori, caratteri, barra, file e riquadri vengono dal foglio comune. */
+      /* auto-fill: la fila delle guide, con un solo riquadro, ha le colonne di quella degli strumenti */
+      .riquadri.larghi {
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       }
 
       .header-actions {
         display: flex;
         align-items: center;
         gap: 8px;
+        margin-left: auto;
       }
 
       /* Menu ⚙, come nella guida e in ogni pagina del sito. */
@@ -105,252 +52,136 @@
         position: absolute;
         right: 0;
         top: calc(100% + 6px);
-        z-index: 1;
+        z-index: 6;
         display: grid;
         gap: 4px;
         min-width: 220px;
         padding: 6px;
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 10px;
-        box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 18%, transparent);
+        border-radius: 6px;
       }
 
-      .more-menu button {
+      .more-menu .btn {
         text-align: left;
         border-color: transparent;
       }
 
-      /* Gli eventi passati sono link, con l'aspetto delle voci del menu. */
-      .more-menu a {
-        padding: 7px 12px;
-        border: 1px solid transparent;
-        border-radius: 8px;
-        color: inherit;
-        font-size: 0.92rem;
-        line-height: 1.2;
-        text-decoration: none;
+      .more-menu .btn:hover {
+        background: var(--surface-2);
       }
 
-      .more-menu button:hover,
-      .more-menu a:hover {
-        background: var(--bg);
-      }
-
-      h1 {
-        margin: 0;
-        font-family: var(--serif);
-        font-size: clamp(2.1rem, 6vw, 2.8rem);
-        font-weight: 700;
-        line-height: 1.05;
-        letter-spacing: -0.01em;
-      }
-
-      button,
-      .more > summary {
-        padding: 7px 12px;
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        color: inherit;
-        font: inherit;
-        font-size: 0.92rem;
-        line-height: 1.2;
-        cursor: pointer;
-      }
-
-      button:hover,
-      .more > summary:hover {
-        border-color: var(--muted);
-      }
-
-      button:focus-visible,
-      .more > summary:focus-visible,
-      .more-menu a:focus-visible {
-        outline: 3px solid var(--focus);
-        outline-offset: 2px;
-      }
-
-      h2 {
-        margin: 28px 0 10px;
-        color: var(--muted);
-        font-family: var(--serif);
-        font-size: 1rem;
-        font-weight: 500;
-      }
-
-      .card {
-        display: block;
-        margin-bottom: 10px;
-        padding: 14px 16px;
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .card:hover {
-        border-color: var(--muted);
-      }
-
-      .card:focus-visible {
-        outline: 3px solid var(--focus);
-        outline-offset: 2px;
-      }
-
-      /* Scheda con due link: il primo si allarga su tutta la scheda. */
-      div.card {
+      /* La scheda dei timer ha due link: il titolo si allarga su tutto il riquadro,
+         quello del download gli sta sopra. */
+      .riquadro.doppio {
         position: relative;
       }
 
-      .card-link {
+      .riquadro.doppio:hover {
+        border-color: var(--ink);
+      }
+
+      .doppio .r-titolo {
         color: inherit;
         text-decoration: none;
       }
 
-      .card-link::after {
+      .doppio:hover .r-titolo,
+      .doppio .r-titolo:focus-visible {
+        text-decoration: underline 3px var(--accent);
+        text-underline-offset: 3px;
+      }
+
+      .doppio .r-titolo::after {
         content: "";
         position: absolute;
         inset: 0;
-        border-radius: 12px;
+        border-radius: 6px;
       }
 
-      .card-link:focus-visible {
+      .doppio .r-titolo:focus-visible {
         outline: none;
       }
 
-      .card-link:focus-visible::after {
-        outline: 3px solid var(--focus);
+      .doppio .r-titolo:focus-visible::after {
+        outline: 3px solid var(--segno);
         outline-offset: 2px;
       }
 
-      .card-download {
+      .doppio .rimando {
         position: relative;
-        display: block;
         width: fit-content;
-        margin-top: 6px;
-        font-size: 0.92rem;
-        font-weight: 700;
-        color: inherit;
+        margin-top: 4px;
+        font-size: 0.88rem;
       }
 
-      .card-download:focus-visible {
-        outline: 3px solid var(--focus);
-        outline-offset: 2px;
-        border-radius: 4px;
-      }
-
-      .card strong {
-        display: block;
-        font-family: var(--serif);
-        font-size: 1.25rem;
-        line-height: 1.15;
-      }
-
-      .card > span,
-      .card .version {
+      .r-titolo .version {
+        font: 400 0.88rem var(--sans);
         color: var(--muted);
-        font-size: 0.95rem;
-      }
-
-      .card .version {
-        font-family: var(--sans);
-        font-weight: 400;
       }
     </style>
   </head>
   <body>
-    <main>
-      <header>
-        <h1>ro-tools</h1>
-        <div class="header-actions">
-          <!-- Lingua prima del menu ⚙, come in ogni pagina: la bandiera la disegna gate.js. -->
-          <button type="button" onclick="toggleLang()" data-lang><span data-en="IT">EN</span></button>
-          <!-- Menu ⚙, uguale in ogni pagina: voci della pagina, backup, tema. Lo chiude gate.js. -->
-          <details class="more">
-            <summary class="gear" title="Menu" aria-label="Menu"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M6.77 3.05L6.96 1.08h2.08l.19 1.97 1.4.58 1.53-1.26 1.47 1.47-1.26 1.53.58 1.4 1.97.19v2.08l-1.97.19-.58 1.4 1.26 1.53-1.47 1.47-1.53-1.26-1.4.58-.19 1.97H6.96l-.19-1.97-1.4-.58-1.53 1.26-1.47-1.47 1.26-1.53-.58-1.4-1.97-.19V6.96l1.97-.19.58-1.4-1.26-1.53 1.47-1.47 1.53 1.26z"/><circle cx="8" cy="8" r="2"/></svg></summary>
-            <div class="more-menu">
-              <button type="button" onclick="toggleTheme()" data-en="Switch light/dark theme">
-                Cambia tema chiaro/scuro
-              </button>
-              <!-- Eventi passati, dopo il tema per scelta: un link per ogni pagina di un evento finito. -->
-              <a href="guide/halloween-2026/">Halloween 2026</a>
-            </div>
-          </details>
-        </div>
-      </header>
+    <header class="barra">
+      <h1 class="marchio">ro-tools</h1>
+      <div class="header-actions">
+        <!-- Lingua prima del menu ⚙, come in ogni pagina: la bandiera la disegna gate.js. -->
+        <button class="btn" type="button" onclick="toggleLang()" data-lang><span data-en="IT">EN</span></button>
+        <!-- Menu ⚙, uguale in ogni pagina: voci della pagina, backup, tema. Lo chiude gate.js. -->
+        <details class="more">
+          <summary class="btn gear" title="Menu" aria-label="Menu"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M6.77 3.05L6.96 1.08h2.08l.19 1.97 1.4.58 1.53-1.26 1.47 1.47-1.26 1.53.58 1.4 1.97.19v2.08l-1.97.19-.58 1.4 1.26 1.53-1.47 1.47-1.53-1.26-1.4.58-.19 1.97H6.96l-.19-1.97-1.4-.58-1.53 1.26-1.47-1.47 1.26-1.53-.58-1.4-1.97-.19V6.96l1.97-.19.58-1.4-1.26-1.53 1.47-1.47 1.53 1.26z"/><circle cx="8" cy="8" r="2"/></svg></summary>
+          <div class="more-menu">
+            <button class="btn" type="button" onclick="toggleTheme()" data-en="Switch light/dark theme">Cambia tema chiaro/scuro</button>
+            <!-- Eventi passati, dopo il tema per scelta: un link per ogni pagina di un evento finito. -->
+            <a class="btn" href="guide/halloween-2026/">Halloween 2026</a>
+          </div>
+        </details>
+      </div>
+    </header>
 
-      <!-- Un servizio nuovo: una cartella sua, gate.js nel suo <head>, una scheda qui.
-           Ogni scritta ha l'inglese accanto, in data-en: lo applica gate.js. -->
-      <section>
+    <!-- Un servizio nuovo: una cartella sua, gate.js nel suo <head>, un riquadro qui.
+         Ogni scritta ha l'inglese accanto, in data-en: lo applica gate.js. -->
+    <main class="pagina unica">
+      <section class="fila">
         <h2 data-en="Guides">Guide</h2>
-        <a class="card" href="guide/new-world/">
-          <strong data-en="New World">Nuovo Mondo</strong>
-          <span
-            data-en="The uaRO quests step by step, from Onward to the New World to El Dicastes and access to the Nidhoggur's Nest."
-          >
-            Le quest di uaRO passo per passo, da Onward to the New World a El Dicastes e all'accesso al Nidhoggur's Nest.
-          </span>
-        </a>
+        <div class="riquadri larghi">
+          <a class="riquadro" href="guide/new-world/">
+            <span class="r-titolo" data-en="New World">Nuovo Mondo</span>
+            <span class="r-nota" data-en="The quests step by step up to El Dicastes and the Nidhoggur's Nest">Le quest passo per passo fino a El Dicastes e al Nidhoggur's Nest</span>
+          </a>
+        </div>
       </section>
 
-      <section>
+      <section class="fila">
         <h2 data-en="Tools">Strumenti</h2>
-        <!-- Una scheda con due link: il primo copre la scheda, quello del download gli sta sopra. -->
-        <div class="card">
-          <a class="card-link" href="timers/">
-            <strong>
-              <span data-en="Respawn timers">Timer di respawn</span>
-              <span class="version" id="timers-version"></span>
-            </strong>
+        <div class="riquadri larghi">
+          <div class="riquadro doppio">
+            <a class="r-titolo" href="timers/"><span data-en="Respawn timers">Timer di respawn</span> <span class="version" id="timers-version"></span></a>
+            <span class="r-nota" data-en="Respawn windows for MVPs and quests, also as a Windows app">Finestre di respawn di MVP e quest, anche come app per Windows</span>
+            <!-- A ogni nuova release dell'eseguibile vanno aggiornati l'indirizzo e la versione, qui e nelle impostazioni dei timer. -->
+            <a class="rimando" href="https://github.com/AlbGri/ro/releases/download/timers-v1.6.0/RagnarokTimers-v1.6.0-windows.zip"><span data-en="Download for Windows">Scarica per Windows</span> (v1.6.0)</a>
+          </div>
+          <a class="riquadro" href="pet/">
+            <span class="r-titolo" data-en="Pet reminder">Promemoria pet</span>
+            <span class="r-nota" data-en="Beeps when it's time to feed your pet, every 9 minutes">Suona quando è ora di dare da mangiare al pet, ogni 9 minuti</span>
           </a>
-          <span data-en="Respawn windows for MVPs and quests. The Windows app rings even with the browser closed.">
-            Finestre di respawn di MVP e quest. L'applicazione per Windows suona anche con il browser chiuso.
-          </span>
-          <!-- A ogni nuova release dell'eseguibile vanno aggiornati l'indirizzo e la versione, qui e nelle impostazioni dei timer. -->
-          <a
-            class="card-download"
-            href="https://github.com/AlbGri/ro/releases/download/timers-v1.6.0/RagnarokTimers-v1.6.0-windows.zip"
-            ><span data-en="Download for Windows">Scarica per Windows</span> (v1.6.0)</a
-          >
+          <a class="riquadro" href="levels/">
+            <span class="r-titolo" data-en="Levels up to 84">Livelli fino all'84</span>
+            <span class="r-nota" data-en="The cheapest plan with uaRO's repeatable quests">Il piano più economico con le quest ripetibili di uaRO</span>
+          </a>
+          <a class="riquadro" href="party/">
+            <span class="r-titolo" data-en="Party">Party</span>
+            <span class="r-nota" data-en="The best runs of an instance, such as the Horror Toy Factory">Le run migliori di un'istanza, come la Horror Toy Factory</span>
+          </a>
+          <a class="riquadro" href="calculator/">
+            <span class="r-titolo" data-en="Calculator">Calcolatore</span>
+            <span class="r-nota" data-en="A character's stats and the damage it deals and takes">Le statistiche di un personaggio e i danni che fa e che subisce</span>
+          </a>
+          <a class="riquadro" href="lgp/">
+            <span class="r-titolo">lgp</span>
+            <span class="r-nota" data-en="Ground skills with their own icon, in the client's LGP plugin">Le skill a terra con la loro icona, nel plugin LGP del client</span>
+          </a>
         </div>
-        <a class="card" href="pet/">
-          <strong data-en="Pet reminder">Promemoria pet</strong>
-          <span data-en="A 9-minute countdown, or as long as you choose, that beeps when it's time to feed your pet.">
-            Un conto alla rovescia di 9 minuti, o di quanti ne scegli, che suona quando è ora di dare da mangiare al pet.
-          </span>
-        </a>
-        <a class="card" href="levels/">
-          <strong data-en="Levels up to 84">Livelli fino all'84</strong>
-          <span
-            data-en="The cheapest route to level 84 with uaRO's repeatable quests, Transcendent or not."
-          >
-            Il piano più economico fino al livello 84 con le quest ripetibili di uaRO, da non rinato o da rinato.
-          </span>
-        </a>
-        <a class="card" href="party/">
-          <strong data-en="Party">Party</strong>
-          <span
-            data-en="The best runs of a uaRO instance, such as the Horror Toy Factory and the Endless Cellar, from the players with their accounts and from the Guild Accounts."
-          >
-            Le run migliori di un'istanza di uaRO, come la Horror Toy Factory e l'Endless Cellar, dai giocatori con i loro account e dagli Account Gilda.
-          </span>
-        </a>
-        <a class="card" href="calculator/">
-          <strong data-en="Calculator">Calcolatore</strong>
-          <span
-            data-en="A uaRO character's stats and the damage it deals and takes, with equipment, buffs and monsters."
-          >
-            Le statistiche di un personaggio di uaRO e i danni che fa e che subisce, con equipaggiamento, buff e mostri.
-          </span>
-        </a>
-        <a class="card" href="lgp/">
-          <strong>lgp</strong>
-          <span data-en="A kit to download for the LGP plugin of the uaRO client, which shows ground skills with their own icon.">
-            Un kit da scaricare per il plugin LGP del client di uaRO, che mostra le skill a terra con la loro icona.
-          </span>
-        </a>
       </section>
     </main>
 

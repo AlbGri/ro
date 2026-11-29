@@ -2,6 +2,10 @@
 
 Le versioni della guida `new-world/index.html`. Il numero e' quello scritto in testa a ogni export delle note.
 
+## [10.5] - 2026-11-29
+
+- Aspetto nuovo, lo stesso di tutto il sito, con i colori blu-lavanda e il pulsante principale giallo. Il passo raggiunto ha un pallino giallo, e consigli e avvisi stanno in riquadri
+
 ## [10.4] - 2026-11-28
 
 - Testi in cima alla pagina piu' semplici, nelle due lingue

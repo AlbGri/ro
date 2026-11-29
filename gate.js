@@ -3,8 +3,8 @@
  *
  * Ogni pagina lo include nell'<head> con `<script src="../gate.js"></script>`:
  * finche' il codice non viene inserito il contenuto resta coperto dalla
- * schermata di accesso. Lo stile e' qui dentro perche' le pagine del sito non
- * condividono un foglio di stile.
+ * schermata di accesso. Lo stile della schermata e' qui dentro e usa le
+ * variabili di `stile-comune.css`, che ogni pagina collega.
  *
  * Girando prima che la pagina venga disegnata, e' anche il posto dove si
  * applica il tema chiaro o scuro scelto dall'utente, uguale per tutto il sito.
@@ -30,27 +30,28 @@
 
   // ----------------------------------------------------------------- tema ---
 
-  // La scelta vale per tutto il sito e sta in una chiave sua. Le pagine la
-  // leggono dall'attributo `data-theme`; senza una scelta decide il sistema,
-  // tramite i fogli di stile. La guida scrive la stessa chiave per conto suo,
-  // perche' deve funzionare anche senza questo script.
+  // La scelta vale per tutto il sito e sta in una chiave sua, con i valori di
+  // sempre ("light", "dark"). I fogli di stile la leggono dall'attributo
+  // `data-tema` del foglio comune ("chiaro", "scuro"); senza una scelta decide
+  // il sistema. La guida fa lo stesso per conto suo, perche' deve funzionare
+  // anche senza questo script.
   const THEME_KEY = "ragnarok/theme";
 
   try {
     const theme = localStorage.getItem(THEME_KEY);
-    if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+    if (theme === "light" || theme === "dark") root.dataset.tema = theme === "dark" ? "scuro" : "chiaro";
   } catch {
     // Senza localStorage resta il tema del sistema.
   }
 
   /** Passa dal tema chiaro allo scuro e viceversa, e ricorda la scelta. */
   window.toggleTheme = () => {
-    const dark = root.dataset.theme
-      ? root.dataset.theme === "dark"
+    const dark = root.dataset.tema
+      ? root.dataset.tema === "scuro"
       : matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = dark ? "light" : "dark";
+    root.dataset.tema = dark ? "chiaro" : "scuro";
     try {
-      localStorage.setItem(THEME_KEY, root.dataset.theme);
+      localStorage.setItem(THEME_KEY, dark ? "light" : "dark");
     } catch {
       // Senza localStorage la scelta vale per questa sola apertura.
     }
@@ -63,13 +64,13 @@
   const syncThemeColor = () => {
     const metas = [...document.querySelectorAll('meta[name="theme-color"][media]')];
     for (const meta of metas) meta.dataset.color ??= meta.content;
-    const theme = root.dataset.theme;
-    const chosen = theme && metas.find((meta) => meta.getAttribute("media").includes(theme));
+    const tema = root.dataset.tema;
+    const chosen = tema && metas.find((meta) => meta.getAttribute("media").includes(tema === "scuro" ? "dark" : "light"));
     for (const meta of metas) meta.content = (chosen || meta).dataset.color;
   };
 
   syncThemeColor();
-  new MutationObserver(syncThemeColor).observe(root, { attributeFilter: ["data-theme"] });
+  new MutationObserver(syncThemeColor).observe(root, { attributeFilter: ["data-tema"] });
 
   // --------------------------------------------------------------- lingua ---
 
@@ -138,22 +139,22 @@
   const FLAG_UK =
     "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'>" +
     "<clipPath id='c'><path d='M30 15h30v15zv15H0zH0V0zV0h30z'/></clipPath>" +
-    "<path d='M0 0v30h60V0z' fill='#012169'/>" +
-    "<path d='M0 0l60 30m0-30L0 30' stroke='#fff' stroke-width='6'/>" +
-    "<path d='M0 0l60 30m0-30L0 30' clip-path='url(#c)' stroke='#C8102E' stroke-width='4'/>" +
-    "<path d='M30 0v30M0 15h60' stroke='#fff' stroke-width='10'/>" +
-    "<path d='M30 0v30M0 15h60' stroke='#C8102E' stroke-width='6'/></svg>";
+    "<path d='M0 0v30h60V0z' fill='#012169'/>" + // stile:consentito, i colori della bandiera
+    "<path d='M0 0l60 30m0-30L0 30' stroke='#fff' stroke-width='6'/>" + // stile:consentito, i colori della bandiera
+    "<path d='M0 0l60 30m0-30L0 30' clip-path='url(#c)' stroke='#C8102E' stroke-width='4'/>" + // stile:consentito, i colori della bandiera
+    "<path d='M30 0v30M0 15h60' stroke='#fff' stroke-width='10'/>" + // stile:consentito, i colori della bandiera
+    "<path d='M30 0v30M0 15h60' stroke='#C8102E' stroke-width='6'/></svg>"; // stile:consentito, i colori della bandiera
   const FLAG_IT =
     "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'>" +
-    "<path d='M0 0h1v2H0z' fill='#009246'/><path d='M1 0h1v2H1z' fill='#fff'/>" +
-    "<path d='M2 0h1v2H2z' fill='#CE2B37'/></svg>";
+    "<path d='M0 0h1v2H0z' fill='#009246'/><path d='M1 0h1v2H1z' fill='#fff'/>" + // stile:consentito, i colori della bandiera
+    "<path d='M2 0h1v2H2z' fill='#CE2B37'/></svg>"; // stile:consentito, i colori della bandiera
   const flagStyle = document.createElement("style");
   flagStyle.textContent = `
     [data-lang] { white-space: nowrap; }
     [data-lang]::before {
       content: ""; display: inline-block; width: 1.4em; height: 0.93em; margin-right: 0.4em; vertical-align: -0.14em;
       background: url("data:image/svg+xml,${encodeURIComponent(english ? FLAG_IT : FLAG_UK)}") center / cover;
-      border-radius: 2px; box-shadow: 0 0 0 1px rgb(128 128 128 / 0.45);
+      border-radius: 2px; outline: 1px solid var(--line);
     }
     @media (max-width: 430px) {
       header [data-lang] > span { display: none; }
@@ -176,8 +177,8 @@
       const style = document.createElement("style");
       style.textContent = `
         .solo-italiano {
-          margin: 0; padding: 8px 16px; text-align: center; font: 0.9rem/1.4 "Atkinson Hyperlegible Next", "Segoe UI", sans-serif;
-          background: #6a4c9c; color: #fff;
+          margin: 0; padding: 8px 16px; text-align: center; font: 0.9rem/1.4 var(--sans);
+          background: var(--surface-2); color: var(--ink); border-bottom: 1px solid var(--line);
         }`;
       document.head.append(style);
       document.body.prepend(notice);
@@ -203,22 +204,13 @@
   // nuovo il codice a chi lo ha gia' inserito.
   const ACCESS_KEY = "ragnarok-timers/access";
 
-  // Colori e caratteri sono quelli della guida Nuovo Mondo, chiari o scuri come
-  // la pagina coperta, che lo dice con `data-theme` o lascia decidere al sistema.
-  const DARK = `
-      --gate-bg: #131a16; --gate-surface: #1b2420; --gate-ink: #e3eae2; --gate-muted: #9daa9f;
-      --gate-line: #33413a; --gate-accent: #b79ceb; --gate-on-accent: #1b1530; --gate-error: #f08a72;
-      color-scheme: dark;`;
-
   // Il contenuto si nasconde con `visibility` e non con `display`: le pagine
   // che misurano i propri elementi al caricamento troverebbero altezze nulle.
+  // Colori, caratteri, campo e pulsanti vengono dal foglio comune.
   const STYLE = `
     html.locked { overflow: hidden; }
     html.locked body > *:not(.gate) { visibility: hidden; }
     .gate {
-      --gate-bg: #e6ebe2; --gate-surface: #f5f7f1; --gate-ink: #1d2821; --gate-muted: #56655b;
-      --gate-line: #c6d0c1; --gate-accent: #6a4c9c; --gate-on-accent: #fff; --gate-error: #a3402c;
-      color-scheme: light;
       position: fixed;
       inset: 0;
       z-index: 1000;
@@ -226,64 +218,18 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background: var(--gate-bg);
-      color: var(--gate-ink);
-      font: 16px/1.5 "Atkinson Hyperlegible Next", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) .gate {${DARK}
-      }
-    }
-    :root[data-theme="dark"] .gate {${DARK}
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.5 var(--sans);
     }
     .gate-box { width: 100%; max-width: 320px; margin: 0; text-align: center; }
-    .gate-box h1 {
-      margin: 0 0 20px;
-      color: inherit;
-      font: 700 2.1rem/1.05 "Alegreya", "Palatino Linotype", Palatino, Georgia, serif;
-      letter-spacing: -0.01em;
-    }
-    .gate-box label { display: block; margin: 0 0 8px; color: var(--gate-muted); font: inherit; font-size: 0.9rem; }
-    .gate-box input {
-      box-sizing: border-box;
-      width: 100%;
-      margin: 0;
-      padding: 11px 12px;
-      background: var(--gate-surface);
-      border: 1px solid var(--gate-line);
-      border-radius: 8px;
-      color: var(--gate-ink);
-      font: inherit;
-      text-align: center;
-    }
-    .gate-box input:focus-visible,
-    .gate-box button:focus-visible { outline: 3px solid var(--gate-accent); outline-offset: 2px; }
-    .gate-box p { margin: 12px 0 0; color: var(--gate-error); font: inherit; font-size: 0.9rem; }
+    .gate-box h1 { margin: 0 0 20px; font: 700 2.1rem/1.05 var(--serif); letter-spacing: -0.01em; }
+    .gate-box label { display: block; margin: 0 0 8px; color: var(--muted); font-size: 0.9rem; }
+    .gate-box .campo { padding: 11px 12px; text-align: center; }
+    .gate-box p { margin: 12px 0 0; color: var(--pericolo); font-size: 0.9rem; }
     .gate-box p[hidden] { display: none; }
-    .gate-box button {
-      box-sizing: border-box;
-      width: 100%;
-      margin: 16px 0 0;
-      padding: 11px 12px;
-      background: var(--gate-accent);
-      border: 1px solid var(--gate-accent);
-      border-radius: 8px;
-      color: var(--gate-on-accent);
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .gate-box .gate-lang {
-      width: auto;
-      margin: 24px 0 0;
-      padding: 7px 12px;
-      background: var(--gate-surface);
-      border-color: var(--gate-line);
-      color: var(--gate-ink);
-      font-size: 0.92rem;
-      font-weight: 400;
-      line-height: 1.2;
-    }`;
+    .gate-box .btn { width: 100%; margin: 16px 0 0; padding: 11px 12px; font-size: 1rem; }
+    .gate-box .gate-lang { width: auto; margin-top: 24px; padding: 7px 12px; font-size: 0.92rem; }`;
 
   /**
    * Calcola l'impronta SHA-256 di un testo.
@@ -342,10 +288,10 @@
           <form class="gate-box">
             <h1>ro-tools</h1>
             <label for="gate-code">${tr("Codice di accesso", "Access code")}</label>
-            <input id="gate-code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" />
+            <input id="gate-code" class="campo" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" />
             <p id="gate-error" hidden>${tr("Codice sbagliato.", "Wrong code.")}</p>
-            <button type="submit">${tr("Entra", "Enter")}</button>
-            <button type="button" class="gate-lang" data-lang title="${tr("English", "Italiano")}"
+            <button type="submit" class="btn primario">${tr("Entra", "Enter")}</button>
+            <button type="button" class="btn gate-lang" data-lang title="${tr("English", "Italiano")}"
               aria-label="${tr("English", "Italiano")}">${tr("EN", "IT")}</button>
           </form>`;
         document.body.append(gate);
