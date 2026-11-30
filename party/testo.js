@@ -314,7 +314,6 @@ export function leggiElenco(testo, imparati = {}) {
   });
   esito.giocatori = esito.giocatori.map(({ tanker, ...g }) => g);
 
-  for (const g of esito.giocatori) if (g.account.length === 0) esito.errori.push(tr(`${g.nome} non ha account`, `${g.nome} has no accounts`));
   // Il testo diventa la tabella: un nome doppio e' quasi sempre un giocatore gia' nell'elenco, incollato di nuovo in fondo.
   for (const lista of [esito.giocatori, esito.jolly]) {
     const visti = new Set();
@@ -336,7 +335,8 @@ export function scriviElenco(stato, intestazione = true) {
     const account = g.account.filter((a) => a.trim());
     const parentesi = [...(g.presente === false ? [ASSENTE] : []), ...(g.run && g.run.length < MAX_RUN ? [scriviRun(g.run)] : [])];
     const nome = (g.nome || `${tr("Giocatore", "Player")} ${i + 1}`) + (parentesi.length ? ` (${parentesi.join(", ")})` : "");
-    if (account.length > 0) blocchi.push([nome, ...account.map((a, k) => `${k + 1}) ${a}`)].join("\n"));
+    // Senza account si scrive solo chi ha un nome: gioca gli Account Gilda.
+    if (account.length > 0 || g.nome.trim()) blocchi.push([nome, ...account.map((a, k) => `${k + 1}) ${a}`)].join("\n"));
   });
   const jolly = stato.jolly
     .filter((j) => j.classi.trim())

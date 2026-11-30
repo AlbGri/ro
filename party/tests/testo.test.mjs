@@ -88,13 +88,13 @@ describe("elenco della gilda", () => {
     assert.deepEqual(leggiClassi("Other/Prof").classi, ["Altro", "Professor"]);
   });
 
-  it("account senza giocatore, classi al posto del nome, giocatore senza account", () => {
+  it("account senza giocatore, classi al posto del nome; il giocatore senza account va bene", () => {
     const letto = leggiElenco("1) HP\nHP/Sniper\nVuoto\nPieno\n1) Sniper\n");
     assert.deepEqual(letto.errori, [
       "riga 1: un account prima del nome del giocatore",
       'riga 2: "HP/Sniper" sembra un account e va scritto con un numero davanti, come 1) HP/Sniper',
-      "Vuoto non ha account",
     ]);
+    assert.deepEqual(letto.giocatori.map((g) => [g.nome, g.account]), [["Vuoto", []], ["Pieno", ["Sniper"]]]);
   });
 
   it("fra parentesi dopo il nome le run in cui c'e', anche in inglese; la vecchia spunta HP Tanker va negli High Priest", () => {
@@ -120,6 +120,7 @@ describe("elenco della gilda", () => {
         { nome: "Efreeet", presente: true, run: [1, 2], account: ["HP Tanker/Paladin/Clown/Sniper", "", "Bard"] },
         { nome: "", presente: true, run: [1, 2, 3], account: ["Stalker"] },
         { nome: "Senza", presente: true, run: [1, 2, 3], account: [""] },
+        { nome: "", presente: true, run: [1, 2, 3], account: [] },
         { nome: "Tardi", presente: false, run: [1, 3], account: ["HP"] },
       ],
       jolly: [{ nome: "Gilda 1", classi: "Gypsy/Altro" }, { nome: "Vuoto", classi: "" }, { nome: "Usato", disponibile: false, classi: "HP" }],
@@ -133,6 +134,7 @@ describe("elenco della gilda", () => {
       giocatori: [
         { nome: "Efreeet", presente: true, run: [1, 2], account: ["HP Tanker/Paladin/Clown/Sniper", "Bard"] },
         { nome: "Giocatore 2", presente: true, run: null, account: ["Stalker"] },
+        { nome: "Senza", presente: true, run: null, account: [] },
         { nome: "Tardi", presente: false, run: [1, 3], account: ["HP"] },
       ],
       jolly: [{ nome: "Gilda 1", disponibile: true, classi: "Gypsy/Altro" }, { nome: "Usato", disponibile: false, classi: "HP" }],

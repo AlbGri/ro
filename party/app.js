@@ -599,7 +599,7 @@ document.addEventListener("click", (event) => {
   const d = el.dataset;
   switch (d.azione) {
     case "nuovo-giocatore":
-      stato.giocatori.push({ nome: "", presente: true, account: [] });
+      stato.giocatori.push({ nome: "", presente: true, run: TUTTE_LE_RUN, account: [] });
       cambiato(true);
       giocatoriEl.querySelector(".riga:last-child .nome").focus();
       return;
@@ -758,9 +758,8 @@ function cambiamenti(letto) {
     }
     esito.tolti.push(...[...vecchi.values()].map((x) => x.nome));
   }
-  // Le righe senza account (o un Account Gilda senza classi) non sono nell'elenco: si tolgono anche loro.
-  const vuoti = [...stato.giocatori.filter((g) => !g.account.some((a) => a.trim())), ...stato.jolly.filter((j) => !j.classi.trim())];
-  esito.tolti.push(...vuoti.map((x) => x.nome.trim()).filter(Boolean));
+  // Gli Account Gilda senza classi non sono nell'elenco: si tolgono anche loro.
+  esito.tolti.push(...stato.jolly.filter((j) => !j.classi.trim()).map((j) => j.nome.trim()).filter(Boolean));
   return esito;
 }
 

@@ -2,6 +2,11 @@
 
 Le versioni della pagina `party/`.
 
+## [1.32] - 2026-11-30
+
+- "Aggiungi giocatore" funziona di nuovo: dalla 1.15 il giocatore nuovo compariva solo ricaricando la pagina
+- Un giocatore senza personaggi si scrive nell'elenco con il solo nome e gioca gli Account Gilda. Prima l'elenco lo segnava come errore
+
 ## [1.31] - 2026-11-29
 
 - Aspetto nuovo, lo stesso di tutto il sito, con i colori blu-lavanda. I pulsanti che tolgono giocatori e account hanno la scritta rossa
