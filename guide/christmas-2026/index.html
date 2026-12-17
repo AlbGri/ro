@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="it" data-bilingual>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title data-en="uaRO – Christmas 2026">uaRO – Natale 2026</title>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fa">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#232025">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script src="../../gate.js"></script>
+<link rel="stylesheet" href="../../caratteri/caratteri.css">
+<link rel="stylesheet" href="../../stile-comune.css">
+<style>
+/* Colori, caratteri, pulsanti, schede, tabelle e messaggi vengono dal foglio comune. */
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+/* Intestazione e menu ⚙, come in Halloween 2026 e nella guida */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 960px; margin: 0 auto; min-height: 64px;
+  display: flex; align-items: center; gap: 16px; padding: 8px 20px; flex-wrap: wrap;
+}
+.brand { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; white-space: nowrap; flex: 1; }
+.more { position: relative; }
+.more > summary { list-style: none; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary.gear { padding-left: 9px; padding-right: 9px; font-size: 1.05rem; }
+.more > summary.gear svg { vertical-align: -3px; }
+.more-menu {
+  position: absolute; right: 0; top: calc(100% + 6px); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px; display: grid; gap: 4px; min-width: 220px;
+}
+.more-menu .btn { text-align: left; border-color: transparent; }
+.more-menu .btn:hover { background: var(--surface-2); }
+
+main { max-width: 960px; margin: 0 auto; padding: 28px 20px 80px; }
+.hero { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.hero h1 { margin: 0 0 12px; }
+.lead { font-size: 1.12rem; margin: 0 0 16px; color: var(--muted); }
+.hero ul { margin: 0; padding-left: 1.1em; }
+.hero li { margin-bottom: 6px; }
+h2 { margin: 36px 0 12px; }
+p { margin: 0 0 10px; }
+main ol, main ul { margin: 8px 0 12px; padding-left: 1.3em; }
+main li { margin-bottom: 8px; }
+
+/* Dopo Per cominciare ogni sezione si chiude dal titolo; solo la storia parte aperta, perche' chi apre la pagina veda subito cosa fare */
+details.sezione { border-top: 1px solid var(--line); margin-top: 28px; }
+details.sezione + details.sezione { margin-top: 0; }
+details.sezione > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; cursor: pointer; }
+details.sezione > summary::-webkit-details-marker { display: none; }
+details.sezione > summary h2 { margin: 14px 0; }
+details.sezione > summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--muted); }
+details.sezione[open] > summary::after { content: "\2212"; }
+details.sezione > summary:hover h2 { text-decoration: underline 3px var(--accent); text-underline-offset: 3px; }
+details.sezione[open] { padding-bottom: 12px; }
+
+/* Prossimo capitolo e prossima invasione */
+.cruscotto { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin-top: 18px; }
+.cruscotto .scheda { padding: 12px 14px; }
+.cruscotto .etichetta { font-weight: 400; color: var(--muted); }
+.grande { display: block; font: 700 1.2rem/1.25 var(--serif); margin-bottom: 4px; }
+a.grande { text-decoration: none; }
+a.grande:hover { text-decoration: underline 3px var(--accent); text-underline-offset: 3px; }
+/* I 12 capitoli: fatti pieni, il prossimo con il giallo del "sei qui" */
+.hero .pallini { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; padding: 0; list-style: none; }
+.pallini li { width: 14px; height: 14px; margin: 0; border-radius: 50%; border: 1.5px solid var(--line); }
+.pallini li.fatto { background: var(--ink); border-color: var(--ink); }
+.pallini li.prossimo { background: var(--accent); border-color: var(--segno); }
+
+/* Un capitolo o un'attivita' per riga, come in Halloween 2026, con la spunta a destra */
+.stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.stage.senza-num { grid-template-columns: minmax(0, 1fr) auto; }
+/* Cifre allineate: con quelle all'antica di Alegreya lo 0 del prologo sembra una o. Larga per 12. */
+.stage-num { font-family: var(--serif); font-size: 2.2rem; line-height: .9; font-weight: 700; min-width: 2.2ch;
+  font-variant-numeric: lining-nums tabular-nums; }
+.stage-title { font-weight: 700; font-size: 1.08rem; margin: 0; }
+.stage-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: .9rem; color: var(--muted); }
+.stage p { margin: 6px 0 0; }
+.stage ol { margin: 6px 0 0; }
+.stage.fatto .corpo { opacity: .6; }
+.spunta { display: grid; justify-items: center; align-content: start; gap: 2px; min-width: 44px; font-size: .8rem; color: var(--muted); cursor: pointer; }
+.spunta input { width: 22px; height: 22px; margin: 0; cursor: pointer; }
+.now-label { display: none; font-size: .85rem; font-weight: 700; color: var(--ink); }
+.now-label::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px; border-radius: 50%;
+  background: var(--accent); border: 1.5px solid var(--segno); }
+.stage.prossimo .now-label { display: inline; }
+
+/* Quanto e' affidabile un capitolo */
+.badge { font-size: .82rem; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--line); color: var(--ink); }
+.badge.verificato { border-color: var(--ink); }
+.badge.indizio { border-color: var(--s7); }
+.badge.ignoto { border-style: dashed; color: var(--muted); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; }
+.coppia { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.chip {
+  font-family: var(--mono); font-size: .86rem; cursor: pointer; line-height: 1.3;
+  border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); border-radius: 6px; padding: 5px 9px;
+}
+.chip:hover { border-color: var(--muted); }
+.chip-label { font-size: .85rem; color: var(--muted); }
+/* Nome e /navi interi: se non stanno nella riga va a capo la coppia, non il comando */
+.chip, .chip-label { white-space: nowrap; }
+
+.password { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 10px; }
+.password label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.password input { width: 22px; height: 22px; margin: 0; }
+.password label:has(input:checked) .chip { opacity: .6; }
+
+/* Opzione di dialogo da scegliere, scritta tra «virgolette basse»: come nella guida del Nuovo Mondo */
+.pick { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.avviso { margin: 12px 0 0; }
+.set { margin-top: 6px; }
+.tabella.set :is(th, td) { text-align: left; vertical-align: top; padding-top: 5px; padding-bottom: 5px; }
+.tabella.set td:first-child { white-space: nowrap; font-weight: 700; }
+h3 small { font: .9rem var(--sans); color: var(--muted); margin-left: 6px; }
+
+.toast { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 640px) {
+  .topbar-inner { gap: 10px; padding: 8px 16px; }
+  main { padding-left: 16px; padding-right: 16px; }
+  .btn { padding: 6px 10px; font-size: .86rem; }
+  .brand { font-size: 1rem; }
+  .stage { gap: 4px 10px; }
+  .tabella.set td:first-child { white-space: normal; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="btn" href="../../" title="Torna alla scelta dei servizi" data-en-title="Back to the list of services">Home</a>
+    <span class="brand" data-en="Christmas 2026">Natale 2026</span>
+    <!-- Lingua prima del menu ⚙, come in ogni pagina: la bandiera la disegna gate.js. -->
+    <button class="btn" type="button" onclick="toggleLang()" data-lang><span data-en="IT">EN</span></button>
+    <!-- Menu ⚙, uguale in ogni pagina: voci della pagina, backup, tema. Lo chiude gate.js. -->
+    <details class="more">
+      <summary class="btn gear" title="Menu" aria-label="Menu"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M6.77 3.05L6.96 1.08h2.08l.19 1.97 1.4.58 1.53-1.26 1.47 1.47-1.26 1.53.58 1.4 1.97.19v2.08l-1.97.19-.58 1.4 1.26 1.53-1.47 1.47-1.53-1.26-1.4.58-.19 1.97H6.96l-.19-1.97-1.4-.58-1.53 1.26-1.47-1.47 1.26-1.53-.58-1.4-1.97-.19V6.96l1.97-.19.58-1.4-1.26-1.53 1.47-1.47 1.53 1.26z"/><circle cx="8" cy="8" r="2"/></svg></summary>
+      <div class="more-menu">
+        <button class="btn" type="button" onclick="toggleTheme()" data-en="Switch light/dark theme">Cambia tema chiaro/scuro</button>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 data-en="Christmas 2026">Natale 2026</h1>
+    <p class="lead" data-en="uaRO event from 15/12/2026, for about a month. The end date has not been announced. The story has a prologue and 12 chapters, one a day, and each one gives Snow Flowers and Ice Cookies to spend on the Christmas sets.">Evento di uaRO dal 15/12/2026, per circa un mese. La data di fine non è stata annunciata. La storia ha un prologo e 12 capitoli, uno al giorno, e ognuno dà Snow Flower e Ice Cookie da spendere nei set di Natale.</p>
+    <ul>
+      <li data-en="Daily limits and the next chapter reset at midnight server time, which is 01:00 (Rome).">I limiti giornalieri e il capitolo successivo ripartono a mezzanotte del server, cioè all'01:00 (Roma).</li>
+      <li data-en="A skipped day loses nothing, but you need at least 12 days, so start early.">Un giorno saltato non fa perdere niente. Servono però almeno 12 giorni, quindi conviene iniziare presto.</li>
+      <li data-en="Snow Flowers and Ice Cookies are bound to the account and move between your characters through your Kafra storage. The guild storage and the cart do not take them.">Snow Flower e Ice Cookie sono legati all'account e si spostano fra i tuoi personaggi con il tuo storage della Kafra. Lo storage di gilda e il carrello non li accettano.</li>
+      <li data-en="Clicking a /navi copies it, then you paste it in the game chat. The ticks are saved only in this browser.">Cliccando un /navi lo copi, poi lo incolli nella chat del gioco. Le spunte restano salvate solo in questo browser.</li>
+    </ul>
+    <div class="cruscotto">
+      <div class="scheda">
+        <span class="etichetta" data-en="Your next chapter">Il tuo prossimo capitolo</span>
+        <a class="grande" id="prossimo" href="#storia"></a>
+        <span id="prossimo-nota"></span>
+        <ul class="pallini" id="pallini" aria-hidden="true"></ul>
+        <span class="tenue" id="pallini-testo"></span>
+      </div>
+      <div class="scheda">
+        <span class="etichetta" data-en="Next invasion in Prontera">Prossima invasione a Prontera</span>
+        <span class="grande" id="invasione"></span>
+        <span data-en="In the fields west, east or south of the city. It lasts about 10 minutes.">Nei campi a ovest, est o sud della città. Dura circa 10 minuti.</span>
+      </div>
+    </div>
+  </section>
+
+  <h2 data-en="Getting started">Per cominciare</h2>
+  <p data-en="You need base level 60. In this order:">Serve il livello base 60. In quest'ordine:</p>
+  <ol>
+    <li><span data-en="In Aldebaran, bring 10 Ice Cubic and 10 Glacial Heart to Winter to get the Costume Snowman Hat and unlock his daily mission. If he then asks for Ice Cookies, that is the optional sale of the buff cookies, 10 each.">Ad Aldebaran, porta a Winter 10 Ice Cubic e 10 Glacial Heart per avere il Costume Snowman Hat e sbloccare la sua missione giornaliera. Se poi ti chiede Ice Cookie, è la vendita facoltativa dei biscotti buff, 10 l'uno.</span>
+      <div class="chips"><span class="coppia"><span class="chip-label">Winter</span><button class="chip" type="button" data-copy="/navi aldebaran 183/159">/navi aldebaran 183/159</button></span></div></li>
+    <li><span data-en="Mr. Claus, also in Aldebaran, takes you to Lutie Field, just south of Lutie.">Mr. Claus, sempre ad Aldebaran, ti porta a Lutie Field, appena a sud di Lutie.</span>
+      <div class="chips"><span class="coppia"><span class="chip-label">Mr. Claus</span><button class="chip" type="button" data-copy="/navi aldebaran 223/222">/navi aldebaran 223/222</button></span></div></li>
+    <li><span data-en="In Lutie, Troubled Cookie starts the prologue. When you finish it, chapter 1 opens.">A Lutie, Troubled Cookie avvia il prologo. Quando lo finisci si apre il capitolo 1.</span>
+      <div class="chips"><span class="coppia"><span class="chip-label">Troubled Cookie</span><button class="chip" type="button" data-copy="/navi xmas 130/232">/navi xmas 130/232</button></span></div></li>
+    <li><span data-en="If you do not know who to talk to next, Santa Claus in Lutie tells you.">Se non sai da chi andare, te lo dice Santa Claus, a Lutie.</span>
+      <div class="chips"><span class="coppia"><span class="chip-label">Santa Claus</span><button class="chip" type="button" data-copy="/navi xmas 145/234">/navi xmas 145/234</button></span></div></li>
+  </ol>
+  <p class="avviso" data-en="Do not sell leftover Christmas Hats, Christmas Socks, Christmas Presents and Raccoon Bats, which are probably needed in chapters 3 and 11.">Non vendere Christmas Hat, Christmas Sock, Christmas Present e Raccoon Bat avanzati, che probabilmente servono ai capitoli 3 e 11.</p>
+
+  <details class="sezione" id="storia" open>
+  <summary><h2 data-en="The story">La storia</h2></summary>
+  <p data-en="The next chapter opens after 01:00 (Rome). The uaRO wiki gives titles, maps and rewards, not the steps, so each chapter has a label that says how far you can trust its steps:">Il capitolo successivo si apre dopo l'01:00 (Roma). La wiki di uaRO dà titoli, mappe e premi, non i passaggi, quindi ogni capitolo ha un'etichetta che dice quanto ci si può fidare dei suoi passaggi:</p>
+  <ul>
+    <li data-en="<span class=&quot;badge verificato&quot;>Verified</span> tried in game;"><span class="badge verificato">Verificato</span> provato in gioco;</li>
+    <li data-en="<span class=&quot;badge indizio&quot;>Hint</span> taken from past events of the official iRO server, which uaRO seems to reuse, so amounts and places may differ and the quest log (Alt+U) is what counts;"><span class="badge indizio">Indizio</span> preso da eventi passati del server ufficiale iRO, che uaRO sembra riusare, con quantità e posizioni che possono cambiare (vale il quest log, Alt+U);</li>
+    <li data-en="<span class=&quot;badge ignoto&quot;>To be found</span> steps not yet in this guide, the quest log is what counts."><span class="badge ignoto">Da scoprire</span> passaggi non ancora scritti in questa guida, vale il quest log.</li>
+  </ul>
+  <div id="capitoli"></div>
+  <p class="tenue" data-en="Rewards, once per account: prologue 62 Snow Flowers and 62 Ice Cookies; chapters 1 to 11, 10 Snow Flowers and 10 Ice Cookies each, plus 5 Blessing and 5 Agil Scroll LV10; chapter 12, 5 buff cookies of each kind.">Premi, una volta per account: prologo 62 Snow Flower e 62 Ice Cookie; capitoli dall'1 all'11, 10 Snow Flower e 10 Ice Cookie ciascuno, più 5 Blessing e 5 Agil Scroll LV10; capitolo 12, 5 biscotti buff per tipo.</p>
+  </details>
+
+  <details class="sezione">
+  <summary><h2 data-en="Every day">Ogni giorno</h2></summary>
+  <p data-en="From the most worthwhile. If you are short on time, stop wherever you like. These ticks clear by themselves at 01:00 (Rome).">In ordine di convenienza. Se hai poco tempo, fermati dove vuoi. Queste spunte si tolgono da sole all'01:00 (Roma).</p>
+  <div id="oggi"></div>
+  </details>
+
+  <details class="sezione">
+  <summary><h2 data-en="Winter's missions">Le missioni di Winter</h2></summary>
+  <p data-en="Winter gives one at random each day, after the Ice Cubics and Glacial Hearts of the start. You cannot change it, and it does not expire.">Winter ne dà una a caso al giorno, dopo gli Ice Cubic e i Glacial Heart dell'inizio. Non si può cambiare, e non scade.</p>
+  <div id="missioni"></div>
+  </details>
+
+  <details class="sezione">
+  <summary><h2 data-en="Strange Santa's passwords">Le password di Strange Santa</h2></summary>
+  <p data-en="Each one gives 3 Snow Flowers, 10 Ice Cookies and 10 scrolls, once per account. The passwords come from the uaRO Discord. Tick the ones you have used.">Ognuna dà 3 Snow Flower, 10 Ice Cookie e 10 scroll, una volta per account. Le password vengono dal Discord di uaRO. Spunta quelle che hai usato.</p>
+  <div class="chips"><span class="coppia"><span class="chip-label">Strange Santa</span><button class="chip" type="button" data-copy="/navi prontera 160/244">/navi prontera 160/244</button></span></div>
+  <div class="password" id="password"></div>
+  </details>
+
+  <details class="sezione">
+  <summary><h2 data-en="Spending the rewards">Come spendere i premi</h2></summary>
+  <p data-en="At the Snow Merchant in Lutie. The whole story gives 172 Snow Flowers and 172 Ice Cookies; the rest comes from the daily activities.">Dallo Snow Merchant, a Lutie. La storia completa dà 172 Snow Flower e 172 Ice Cookie; il resto arriva dalle attività di ogni giorno.</p>
+  <div class="chips"><span class="coppia"><span class="chip-label">Snow Merchant</span><button class="chip" type="button" data-copy="/navi xmas 142/123">/navi xmas 142/123</button></span></div>
+  <p class="avviso" data-en="Each piece of the sets costs 60 Snow Flowers and 80 Ice Cookies. The pieces cannot be traded and do not work in the Pre-Trans WoE. Every set has an upper headgear, so you cannot wear two full sets together.">Ogni pezzo dei set costa 60 Snow Flower e 80 Ice Cookie. I pezzi non si possono scambiare e non valgono nella WoE Pre-Trans. Ogni set ha un pezzo per la testa alta, quindi due set interi non si indossano insieme.</p>
+
+  <h3><span data-en="Santa set">Set Santa</span> <small data-en="4 pieces: 240 Snow Flowers and 320 Ice Cookies">4 pezzi: 240 Snow Flower e 320 Ice Cookie</small></h3>
+  <table class="tabella fitta set">
+    <thead><tr><th data-en="Piece">Pezzo</th><th data-en="Slot">Dove</th><th data-en="Effect">Effetto</th></tr></thead>
+    <tbody>
+      <tr><td>Festive Santa Hat</td><td data-en="Upper headgear">Testa alta</td><td data-en="DEF 3, MDEF +2. When you attack, it sometimes casts Blessing Lv10 or Heal Lv3 on you.">DEF 3, MDEF +2. Quando attacchi, a volte lancia su di te Blessing Lv10 o Heal Lv3.</td></tr>
+      <tr><td>Festive Santa Beard</td><td data-en="Lower headgear">Testa bassa</td><td data-en="Damage from Brute monsters -5%.">Danni dai mostri Brute -5%.</td></tr>
+      <tr><td>Festive Stocking Boots</td><td data-en="Shoes">Scarpe</td><td data-en="DEF 7, LUK +2, MDEF +1, HP and SP recovery +10%. When you are hit, it sometimes casts Quagmire Lv3.">DEF 7, LUK +2, MDEF +1, recupero HP e SP +10%. Quando vieni colpito, a volte lancia Quagmire Lv3.</td></tr>
+      <tr><td>Festive Musicbox</td><td data-en="Accessory">Accessorio</td><td data-en="Enables Christmas Carol Lv1.">Abilita Christmas Carol Lv1.</td></tr>
+    </tbody>
+  </table>
+  <p class="set" data-en="With hat and beard, max HP and SP +3%. With all 4 pieces, another +4%, all stats +1, Blessing Lv3 and Increase AGI Lv3.">Con cappello e barba, HP e SP massimi +3%. Con tutti e 4 i pezzi, altri +4%, tutte le statistiche +1, Blessing Lv3 e Increase AGI Lv3.</p>
+
+  <h3><span data-en="Rudolph set">Set Rudolph</span> <small data-en="3 pieces: 180 Snow Flowers and 240 Ice Cookies">3 pezzi: 180 Snow Flower e 240 Ice Cookie</small></h3>
+  <table class="tabella fitta set">
+    <thead><tr><th data-en="Piece">Pezzo</th><th data-en="Slot">Dove</th><th data-en="Effect">Effetto</th></tr></thead>
+    <tbody>
+      <tr><td>Festive Rudolph Hairband</td><td data-en="Upper headgear">Testa alta</td><td data-en="When you attack, it sometimes casts Increase AGI Lv5 on you.">Quando attacchi, a volte lancia su di te Increase AGI Lv5.</td></tr>
+      <tr><td>Festive Rudolph Nose</td><td data-en="Lower headgear">Testa bassa</td><td data-en="Blind resistance +30%. Monsters may drop a Cookie Bag.">Resistenza a Blind +30%. I mostri possono lasciare una Cookie Bag.</td></tr>
+      <tr><td>Festive Silver Ring</td><td data-en="Accessory">Accessorio</td><td>LUK +1.</td></tr>
+    </tbody>
+  </table>
+  <p class="set" data-en="With all 3: attack speed +3%, CRIT +5, Carrots heal twice as much.">Con tutti e 3: velocità d'attacco +3%, CRIT +5, le Carrot curano il doppio.</p>
+
+  <h3><span data-en="Snowman set">Set Snowman</span> <small data-en="3 pieces: 180 Snow Flowers and 240 Ice Cookies">3 pezzi: 180 Snow Flower e 240 Ice Cookie</small></h3>
+  <table class="tabella fitta set">
+    <thead><tr><th data-en="Piece">Pezzo</th><th data-en="Slot">Dove</th><th data-en="Effect">Effetto</th></tr></thead>
+    <tbody>
+      <tr><td>Festive Snowman Hat</td><td data-en="Upper headgear">Testa alta</td><td data-en="DEF 4, STR +1, INT +1, MDEF +3, Water damage -7%.">DEF 4, STR +1, INT +1, MDEF +3, danni Water -7%.</td></tr>
+      <tr><td>Festive Candy Cane</td><td data-en="Lower headgear">Testa bassa</td><td data-en="Max SP +5.">SP massimi +5.</td></tr>
+      <tr><td>Festive Gold Ring</td><td data-en="Accessory">Accessorio</td><td>LUK +1.</td></tr>
+    </tbody>
+  </table>
+  <p class="set" data-en="With all 3: MATK +3%, Water damage -10%, Freeze resistance +50%.">Con tutti e 3: MATK +3%, danni Water -10%, resistenza a Freeze +50%.</p>
+
+  <h3><span data-en="Frost set">Set Frost</span> <small data-en="3 pieces: 180 Snow Flowers and 240 Ice Cookies">3 pezzi: 180 Snow Flower e 240 Ice Cookie</small></h3>
+  <table class="tabella fitta set">
+    <thead><tr><th data-en="Piece">Pezzo</th><th data-en="Slot">Dove</th><th data-en="Effect">Effetto</th></tr></thead>
+    <tbody>
+      <tr><td>Festive Winter Hat</td><td data-en="Upper headgear">Testa alta</td><td data-en="DEF 3, Freeze resistance +10%.">DEF 3, resistenza a Freeze +10%.</td></tr>
+      <tr><td>Festive Ice Ear Wings</td><td data-en="Middle headgear">Testa centrale</td><td data-en="LUK +1. When you are hit, it sometimes casts Cold Bolt Lv5.">LUK +1. Quando vieni colpito, a volte lancia Cold Bolt Lv5.</td></tr>
+      <tr><td>Snowflake Mantle</td><td data-en="Garment">Mantello</td><td data-en="DEF 3, MDEF +3, Water damage -5%.">DEF 3, MDEF +3, danni Water -5%.</td></tr>
+    </tbody>
+  </table>
+  <p class="set" data-en="With all 3: max HP +5%, DEF +3, Water damage -10%, Freeze resistance +40%.">Con tutti e 3: HP massimi +5%, DEF +3, danni Water -10%, resistenza a Freeze +40%.</p>
+
+  <h3 data-en="Other rewards">Altri premi</h3>
+  <ul>
+    <li data-en="Costume Snow Powder: 800 Snow Flowers and 1,600,000 zeny, one per account. It is the most expensive reward.">Costume Snow Powder: 800 Snow Flower e 1.600.000 zeny, uno per account. È il premio più caro.</li>
+    <li data-en="Little Poring Egg: 450 Snow Flowers and 900,000 zeny.">Little Poring Egg: 450 Snow Flower e 900.000 zeny.</li>
+  </ul>
+  </details>
+
+  <details class="sezione">
+  <summary><h2 data-en="Login gifts">Regali di login</h2></summary>
+  <p data-en="Log in on 25 December and on 1 January after 01:00 (Rome) to get the login gift. If you were already online, log out and back in after a few minutes.">Entra in gioco il 25 dicembre e il 1° gennaio dopo l'01:00 (Roma) per avere il regalo di login. Se eri già collegato, esci e rientra dopo qualche minuto.</p>
+  </details>
+
+  <p class="piede" data-en="Sources, read on 17/12/2026: <a href=&quot;https://wiki.uaro.net/christmas-event-2026/&quot;>uaRO wiki</a>. Hints: <a href=&quot;https://ragnaplace.com/en/wiki/irowiki/Operation_Santa_Claus_(2025_Christmas_Event)&quot;>Operation Santa Claus 2025</a>, <a href=&quot;https://renewal.playragnarok.com/news/eventdetail.aspx?id=1773&quot;>Snow Flower Festival 2024</a>, <a href=&quot;https://renewal.playragnarok.com/news/eventdetail.aspx?id=311&quot;>iRO Christmas 2013</a>.">Fonti, lette il 17/12/2026: <a href="https://wiki.uaro.net/christmas-event-2026/">wiki di uaRO</a>. Indizi: <a href="https://ragnaplace.com/en/wiki/irowiki/Operation_Santa_Claus_(2025_Christmas_Event)">Operation Santa Claus 2025</a>, <a href="https://renewal.playragnarok.com/news/eventdetail.aspx?id=1773">Snow Flower Festival 2024</a>, <a href="https://renewal.playragnarok.com/news/eventdetail.aspx?id=311">Natale iRO 2013</a>.</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+// Dati: ogni testo e' una coppia [italiano, inglese]; navi e' un elenco di [NPC, "mappa x/y"].
+// stato: verificato (provato in gioco), indizio (da eventi passati di iRO), ignoto (da scoprire).
+const CAPITOLI = [
+  { num: "0", nome: ["Prologo", "Prologue"], titolo: "Christmas Recollection", luogo: ["Lutie", "Lutie"], stato: "verificato",
+    inizio: ["Si comincia da Troubled Cookie, a Lutie.", "It starts from Troubled Cookie, in Lutie."],
+    passi: [
+      ["Troubled Cookie ti dà 10 Raccoon Bat e ti chiede 10 Christmas Hat, 5 Christmas Sock e di uccidere 5 Naughty Orc e 5 Naughty Goblin. Gli Hat li lasciano gli orchi e i goblin. Per i Sock usa una Raccoon Bat entro 3 celle da un Naughty Raccoon, che 7 volte su 10 si trasforma in un Christmas Sock.",
+        "Troubled Cookie gives you 10 Raccoon Bats and asks for 10 Christmas Hats, 5 Christmas Socks and to kill 5 Naughty Orcs and 5 Naughty Goblins. The orcs and goblins drop the Hats. For the Socks, use a Raccoon Bat within 3 cells of a Naughty Raccoon, which 7 times out of 10 turns into a Christmas Sock.",
+        [["Troubled Cookie", "xmas 130/232"]]],
+      ["Metti gli Hat e i Sock nella Gift Machine alla destra di Chief e porta a Chief i Christmas Present che escono.",
+        "Put the Hats and Socks into the Gift Machine on Chief's right and bring Chief the Christmas Presents that come out.",
+        [["Chief", "xmas 167/235"]]],
+      ["Santa Claus ti dà sacco, barba e cappello. Indossali tutti, altrimenti i bambini non ti riconoscono. Poi visita 4 dei 7 bambini.",
+        "Santa Claus gives you sack, beard and hat. Wear them all, otherwise the children do not recognise you. Then visit 4 of the 7 children.",
+        [["Santa Claus", "xmas 145/234"], ["Eccentric Girl", "xmas 148/301"], ["Hiding Boy", "xmas 214/160"], ["Reliable Girl", "xmas 113/289"],
+          ["Noble Boy", "xmas 116/289"], ["Cozy Girl", "xmas 138/131"], ["Teddy Boy", "xmas 73/106"], ["Chilly Boy", "xmas 140/55"]]],
+      ["Parla con Foreign Girl, a est della città, poi torna da Santa Claus.",
+        "Talk to Foreign Girl, east of the town, then go back to Santa Claus.",
+        [["Foreign Girl", "xmas 252/118"], ["Santa Claus", "xmas 145/234"]]],
+    ] },
+  { num: "1", titolo: "Christmas Logistic Run", luogo: ["Lutie", "Lutie"], stato: "verificato",
+    passi: [
+      ["Chief ti dà tre casse da consegnare a Whiskers, Merrilyn e Poppy. A ognuno scegli «hand me the crates», poi torna da Chief.",
+        "Chief gives you three crates to deliver to Whiskers, Merrilyn and Poppy. With each of them choose «hand me the crates», then go back to Chief.",
+        [["Chief", "xmas 167/235"], ["Whiskers", "xmas 148/94"], ["Merrilyn", "xmas 204/170"], ["Poppy", "xmas 83/143"]]],
+    ] },
+  { num: "2", titolo: "The Fake Santa", luogo: ["Lutie", "Lutie"], stato: "ignoto",
+    inizio: ["Si comincia da Troubled Cookie, a Lutie.", "It starts from Troubled Cookie, in Lutie."],
+    passi: [["Si comincia da Troubled Cookie.", "It starts from Troubled Cookie.", [["Troubled Cookie", "xmas 130/232"]]]] },
+  { num: "3", titolo: "Pampered Problems", luogo: ["Lutie", "Lutie"], stato: "indizio",
+    passi: [["Porta a Doting Mother, a scelta, 2 Christmas Present, 5 Christmas Sock o 10 Christmas Hat.",
+      "Bring Doting Mother your choice of 2 Christmas Presents, 5 Christmas Socks or 10 Christmas Hats.",
+      [["Doting Mother", "xmas 162/156"]]]] },
+  { num: "4", titolo: "Merry Chain", luogo: ["Lutie", "Lutie"], stato: "ignoto", passi: [] },
+  { num: "5", titolo: "Silent Guardian", luogo: ["Lutie", "Lutie"], stato: "indizio",
+    passi: [["Menacing Adult ti chiede di uccidere 200 mostri adatti al tuo livello. Può essere il capitolo più lungo.",
+      "Menacing Adult asks you to kill 200 monsters suited to your level. It may be the longest chapter.",
+      [["Menacing Adult", "xmas 153/54"]]]] },
+  { num: "6", titolo: "Lost Carol", luogo: ["Lutie", "Lutie"], stato: "ignoto", passi: [] },
+  { num: "7", titolo: "The Music Box", luogo: ["Lutie", "Lutie"], stato: "ignoto", passi: [] },
+  { num: "8", titolo: "Singles Union Army", luogo: ["Lutie", "Lutie"], stato: "indizio",
+    passi: [["Union Commander Cliff ti fa disturbare le coppiette di Lutie e cacciare i procioni che rubano gli snack. Le quantità non si sanno.",
+      "Union Commander Cliff has you disturb the couples of Lutie and chase away the raccoons that steal the snacks. The amounts are not known.",
+      [["Union Commander Cliff", "xmas 150/134"]]]] },
+  { num: "9", titolo: "Jakk's Card Game", luogo: ["Lutie", "Lutie"], stato: "ignoto", passi: [] },
+  { num: "10", titolo: "The Snow Sisters", luogo: ["Prontera", "Prontera"], stato: "ignoto",
+    passi: [["È l'unico capitolo fuori da Lutie.", "It is the only chapter outside Lutie.", []]] },
+  { num: "11", titolo: "Santa is Coming to Town", luogo: ["Lutie", "Lutie"], stato: "indizio",
+    passi: [["Consegna fino a 7 Christmas Present ai bambini di Lutie, con tutto il costume da Santa addosso. Se l'hai perso, Santa Claus te lo ridà.",
+      "Deliver up to 7 Christmas Presents to the children of Lutie, wearing the whole Santa costume. If you lost it, Santa Claus gives it back to you.",
+      [["Santa Claus", "xmas 145/234"]]]] },
+  { num: "12", titolo: "Merry Christmas!", luogo: ["Lutie", "Lutie"], stato: "ignoto", passi: [] },
+];
+
+const OGNI_GIORNO = [
+  { titolo: ["Capitolo della storia", "Story chapter"], premio: ["10 Snow Flower e 10 Ice Cookie", "10 Snow Flowers and 10 Ice Cookies"],
+    testo: ["Quello da fare è nella scheda in cima alla pagina.", "The one to do is in the box at the top of the page."], navi: [] },
+  { titolo: ["Invasione di Antonio", "Antonio's invasion"], premio: ["20 Snow Flower, 20 Ice Cookie e altri regali", "20 Snow Flowers, 20 Ice Cookies and other gifts"],
+    testo: ["Nei giorni dispari alle 14:00, nei pari alle 20:00 (Roma), in uno dei campi a ovest, est o sud di Prontera. Resta attivo, e se usi solo skill a terra cammina un po'. Se Antonio viene sconfitto, il premio arriva a tutti i presenti.",
+      "On odd days at 14:00, on even days at 20:00 (Rome), in one of the fields west, east or south of Prontera. Stay active, and if you only use ground skills walk a bit. If Antonio is defeated, everyone there gets the reward."], navi: [] },
+  { titolo: ["Missione di Winter", "Winter's mission"], premio: ["8 Snow Flower, 8 Ice Cookie e 2 Firecracker Basket", "8 Snow Flowers, 8 Ice Cookies and 2 Firecracker Baskets"],
+    testo: ["Una a caso al giorno, descritte più sotto.", "One at random each day, described further down."], navi: [["Winter", "aldebaran 183/159"]] },
+  { titolo: ["Thief Raccoon, se ti avanza tempo", "Thief Raccoons, if you have time left"], premio: ["Fino a 50 Snow Flower e 50 Ice Cookie", "Up to 50 Snow Flowers and 50 Ice Cookies"],
+    testo: ["Nei campi di Prontera, Payon, Geffen, Einbroch, Juno e in quasi tutti quelli di Morroc. Il premio va a chi dà l'ultimo colpo. Prima di partire, il Warming Bonfire di Lutie dà ATK, MATK e velocità per un'ora.",
+      "In the fields of Prontera, Payon, Geffen, Einbroch, Juno and in almost all those of Morroc. The reward goes to whoever lands the last hit. Before leaving, the Warming Bonfire in Lutie gives ATK, MATK and speed for an hour."],
+    navi: [["Warming Bonfire", "xmas 166/104"]] },
+];
+
+const MISSIONI = [
+  { titolo: ["Gioco di parole", "Word game"], stato: "indizio",
+    testo: ["Componi la parola chiesta con le lettere dei Winter Festival Card Pack. Su iRO i pacchetti li lasciano le Myst Case e gli NPC sono Twinkle e Bling. Tieni chiusi i Card Pack finché una missione non li chiede.",
+      "Spell the word you are asked for with the letters from Winter Festival Card Packs. On iRO the packs drop from Myst Cases and the NPCs are Twinkle and Bling. Keep the Card Packs closed until a mission asks for them."],
+    navi: [["Twinkle, Bling", "aldebaran 217/212"]] },
+  { titolo: ["Gli operai di Sparkle", "Sparkle's workers"], stato: "verificato",
+    testo: ["A est della torre dell'orologio. Dai 3 Potato e 3 Milk a Worker Hans, e a Worker Otto le carte L, O, V ed E per l'insegna LOVE, che secondo altri giocatori lasciano spesso le Myst Case. Poi parla con Sparkle.",
+      "East of the clock tower. Give 3 Potatoes and 3 Milk to Worker Hans, and the cards L, O, V and E for the LOVE sign to Worker Otto, which other players say Myst Cases often drop. Then talk to Sparkle."],
+    navi: [["Worker Hans", "aldebaran 154/124"], ["Sparkle", "aldebaran 161/127"]] },
+  { titolo: ["Guanti per i pupazzi di neve", "Mittens for the snowmen"], stato: "ignoto",
+    testo: ["Passaggi non ancora scritti in questa guida. Segui il quest log (Alt+U).", "Steps not yet in this guide. Follow the quest log (Alt+U)."], navi: [] },
+];
+
+// Dal Discord di uaRO
+const PASSWORD = ["christmas2026", "festivefun", "holidaycheer", "winterwonderland", "happyholidays", "seasonsgreetings"];
+
+const STATI = { verificato: ["Verificato", "Verified"], indizio: ["Indizio", "Hint"], ignoto: ["Da scoprire", "To be found"] };
+const T = (coppia) => tr(coppia[0], coppia[1]);
+const $ = (id) => document.getElementById(id);
+
+// Spunte: capitoli e password con la data del server in cui sono state messe, le attivita' solo per oggi.
+const CHIAVE = "ragnarok-natale/stato";
+let stato = { capitoli: {}, password: {}, giorno: "", oggi: {} };
+try {
+  stato = { ...stato, ...JSON.parse(localStorage.getItem(CHIAVE)) };
+} catch {
+  // Dati illeggibili: si riparte senza spunte.
+}
+const salva = () => {
+  try {
+    localStorage.setItem(CHIAVE, JSON.stringify(stato));
+  } catch {
+    // Senza localStorage le spunte valgono fino alla chiusura della pagina.
+  }
+};
+// Il server sta su UTC: la sua mezzanotte e' l'01:00 di Roma in inverno.
+const dataServer = () => new Date().toISOString().slice(0, 10);
+
+const chips = (navi) => navi.length
+  ? `<div class="chips">${navi.map(([npc, dove]) => `<span class="coppia"><span class="chip-label">${npc}</span><button class="chip" type="button" data-copy="/navi ${dove}">/navi ${dove}</button></span>`).join("")}</div>`
+  : "";
+const badge = (s) => `<span class="badge ${s}">${T(STATI[s])}</span>`;
+const spunta = (attributo, nome) =>
+  `<label class="spunta"><input type="checkbox" ${attributo} aria-label="${tr("Fatto", "Done")}: ${nome}"><span>${tr("Fatto", "Done")}</span></label>`;
+const nomeCapitolo = (c) => `${c.nome ? T(c.nome) : `${tr("Capitolo", "Chapter")} ${c.num}`}: ${c.titolo}`;
+
+function passi(c) {
+  const righe = c.passi.map(([it, en, navi]) => `${tr(it, en).replace(/«[^»]*»/g, '<span class="pick">$&</span>')}${chips(navi)}`);
+  if (c.stato === "ignoto") righe.push(tr("Passaggi non ancora scritti in questa guida. Segui il quest log (Alt+U).", "Steps not yet in this guide. Follow the quest log (Alt+U)."));
+  return righe.length > 1 ? `<ol>${righe.map((r) => `<li>${r}</li>`).join("")}</ol>` : `<p>${righe[0]}</p>`;
+}
+
+$("capitoli").innerHTML = CAPITOLI.map((c, i) => `
+  <div class="stage" id="cap-${i}">
+    <div class="stage-num">${c.num}</div>
+    <div class="corpo">
+      <p class="stage-title">${c.titolo}</p>
+      <span class="stage-sub">${c.nome ? `${T(c.nome)} · ` : ""}${T(c.luogo)} ${badge(c.stato)}<span class="now-label">${tr("il prossimo", "next")}</span></span>
+      ${passi(c)}
+    </div>
+    ${spunta(`data-capitolo="${i}"`, nomeCapitolo(c))}
+  </div>`).join("");
+
+$("oggi").innerHTML = OGNI_GIORNO.map((a, i) => `
+  <div class="stage senza-num">
+    <div class="corpo">
+      <p class="stage-title">${T(a.titolo)}</p>
+      <span class="stage-sub">${T(a.premio)}</span>
+      <p>${T(a.testo)}</p>${chips(a.navi)}
+    </div>
+    ${spunta(`data-oggi="${i}"`, T(a.titolo))}
+  </div>`).join("");
+
+$("missioni").innerHTML = MISSIONI.map((m) => `
+  <div class="stage senza-num">
+    <div class="corpo">
+      <p class="stage-title">${T(m.titolo)}</p>
+      <span class="stage-sub">${badge(m.stato)}</span>
+      <p>${T(m.testo)}</p>${chips(m.navi)}
+    </div>
+  </div>`).join("");
+
+// Un pulsante dentro un'etichetta non spunta la casella: si copia senza segnare la password come usata.
+$("password").innerHTML = PASSWORD.map((p, i) =>
+  `<label><input type="checkbox" data-password="${i}" aria-label="${tr("Usata", "Used")}: ${p}"><button class="chip" type="button" data-copy="${p}">${p}</button></label>`).join("");
+
+// Invasione: giorni dispari del server alle 13:00 UTC, pari alle 19:00 UTC, cioe' 14:00 e 20:00 a Roma.
+// Resta "in corso" per i 10 minuti che dura.
+const DURATA_INVASIONE = 10 * 60 * 1000;
+function prossimaInvasione(adesso) {
+  const oggi = new Date(adesso);
+  for (let k = 0; k < 3; k++) {
+    const giorno = new Date(Date.UTC(oggi.getUTCFullYear(), oggi.getUTCMonth(), oggi.getUTCDate() + k));
+    const inizio = Date.UTC(giorno.getUTCFullYear(), giorno.getUTCMonth(), giorno.getUTCDate(), giorno.getUTCDate() % 2 ? 13 : 19);
+    if (inizio + DURATA_INVASIONE > adesso) return inizio;
+  }
+}
+const ROMA = { timeZone: "Europe/Rome" };
+const LOCALE = tr("it-IT", "en-GB");
+const formatoGiorno = new Intl.DateTimeFormat(LOCALE, { ...ROMA, weekday: "long", day: "numeric", month: "long" });
+const formatoOra = new Intl.DateTimeFormat(LOCALE, { ...ROMA, hour: "2-digit", minute: "2-digit" });
+const ROMA_TESTO = tr("(Roma)", "(Rome)");
+
+function aggiorna() {
+  const oggi = dataServer();
+  if (stato.giorno !== oggi) {
+    stato.giorno = oggi;
+    stato.oggi = {};
+    salva();
+  }
+  for (const el of document.querySelectorAll("input[data-capitolo]")) el.checked = Boolean(stato.capitoli[el.dataset.capitolo]);
+  for (const el of document.querySelectorAll("input[data-oggi]")) el.checked = Boolean(stato.oggi[el.dataset.oggi]);
+  for (const el of document.querySelectorAll("input[data-password]")) el.checked = Boolean(stato.password[el.dataset.password]);
+  for (const el of document.querySelectorAll("#oggi .stage")) el.classList.toggle("fatto", el.querySelector("input").checked);
+
+  const p = CAPITOLI.findIndex((c, i) => !stato.capitoli[i]);
+  CAPITOLI.forEach((c, i) => {
+    const riga = $(`cap-${i}`);
+    riga.classList.toggle("fatto", Boolean(stato.capitoli[i]));
+    riga.classList.toggle("prossimo", i === p);
+  });
+
+  if (p < 0) {
+    $("prossimo").textContent = tr("Storia finita", "Story finished");
+    $("prossimo").href = "#storia";
+    $("prossimo-nota").textContent = tr("Restano le attività di ogni giorno.", "The daily activities are left.");
+  } else {
+    const c = CAPITOLI[p];
+    $("prossimo").textContent = nomeCapitolo(c);
+    $("prossimo").href = `#cap-${p}`;
+    const dove = c.inizio ? T(c.inizio) : `${tr("A", "In")} ${T(c.luogo)}.`;
+    let quando = "";
+    if (p === 1) quando = tr("Si apre appena finisci il prologo.", "It opens as soon as you finish the prologue.");
+    else if (p > 1 && stato.capitoli[p - 1] === oggi) quando = tr("Si apre dopo l'01:00 (Roma).", "It opens after 01:00 (Rome).");
+    $("prossimo-nota").textContent = `${dove} ${quando}`.trim();
+  }
+  $("pallini").innerHTML = CAPITOLI.slice(1).map((c, i) =>
+    `<li class="${stato.capitoli[i + 1] ? "fatto" : i + 1 === p ? "prossimo" : ""}"></li>`).join("");
+  const fatti = CAPITOLI.slice(1).filter((c, i) => stato.capitoli[i + 1]).length;
+  $("pallini-testo").textContent = tr(`Capitoli fatti: ${fatti} di 12`, `Chapters done: ${fatti} of 12`);
+
+  const adesso = Date.now();
+  const inizio = prossimaInvasione(adesso);
+  $("invasione").textContent = inizio <= adesso
+    ? `${tr("In corso, dalle", "Under way, since")} ${formatoOra.format(inizio)} ${ROMA_TESTO}`
+    : `${formatoGiorno.format(inizio)}, ${formatoOra.format(inizio)} ${ROMA_TESTO}`;
+}
+
+document.addEventListener("change", (event) => {
+  const el = event.target;
+  const data = dataServer();
+  if (el.dataset.capitolo) {
+    if (el.checked) stato.capitoli[el.dataset.capitolo] = data;
+    else delete stato.capitoli[el.dataset.capitolo];
+  } else if (el.dataset.oggi) {
+    if (el.checked) stato.oggi[el.dataset.oggi] = true;
+    else delete stato.oggi[el.dataset.oggi];
+  } else if (el.dataset.password) {
+    if (el.checked) stato.password[el.dataset.password] = data;
+    else delete stato.password[el.dataset.password];
+  } else return;
+  salva();
+  aggiorna();
+});
+
+const toast = $("toast");
+let toastTimer;
+async function copia(testo) {
+  try {
+    await navigator.clipboard.writeText(testo);
+    toast.textContent = `${tr("Copiato", "Copied")}: ${testo}`;
+  } catch {
+    toast.textContent = tr("Non riesco a copiare: selezionalo a mano.", "Cannot copy: select it by hand.");
+  }
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 1800);
+}
+document.addEventListener("click", (event) => {
+  const bottone = event.target.closest("[data-copy]");
+  if (bottone) copia(bottone.dataset.copy);
+  // Il link al prossimo capitolo riapre la storia, se qualcuno l'ha chiusa.
+  if (event.target.closest("#prossimo")) $("storia").open = true;
+});
+
+aggiorna();
+// La pagina resta aperta mentre si gioca: invasione, attivita' di oggi e capitolo si aggiornano da soli.
+setInterval(aggiorna, 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) aggiorna(); });
+</script>
+</body>
+</html>

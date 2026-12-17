@@ -24,6 +24,7 @@ const PAGINE = {
   "/ro/guide/new-world/": ["Guida Nuovo Mondo", "New World guide"],
   "/ro/guide/halloween-2026.html": ["Guida Halloween 2026", "Halloween 2026 guide"],
   "/ro/guide/halloween-2026/": ["Guida Halloween 2026", "Halloween 2026 guide"],
+  "/ro/guide/christmas-2026/": ["Guida Natale 2026", "Christmas 2026 guide"],
   "/ro/livelli/": ["Livelli fino all'84", "Levels up to 84"],
   "/ro/levels/": ["Livelli fino all'84", "Levels up to 84"],
   "/ro/party/": ["Party", "Party"],
