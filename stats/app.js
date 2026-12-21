@@ -62,6 +62,7 @@ const AZIONI = {
   "guida-backup": ["Backup della guida", "Guide data backups"],
   "guida-ripristino": ["Guida ripristinata da backup", "Guide restored from backup"],
   "halloween-copia-discord": ["Sezioni di Halloween copiate per Discord", "Halloween sections copied for Discord"],
+  "natale-copia-discord": ["Sezioni di Natale copiate per Discord", "Christmas sections copied for Discord"],
   "party-run-esportate": ["Run del party esportate", "Party runs exported"],
   "party-elenco-esportato": ["Elenchi del party esportati", "Party lists exported"],
   "party-backup": ["Backup del party", "Party data backups"],

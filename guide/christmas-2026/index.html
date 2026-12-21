@@ -124,6 +124,18 @@ a.grande:hover { text-decoration: underline 3px var(--accent); text-underline-of
 .tabella.set td:first-child { white-space: nowrap; font-weight: 700; }
 h3 small { font: .9rem var(--sans); color: var(--muted); margin-left: 6px; }
 
+/* Copia per Discord, come in Halloween 2026: con il mouse compare passando sul titolo, con il dito si vede sempre. */
+.copy-md {
+  border: 1px solid transparent; background: none; border-radius: 6px; padding: 3px 5px; margin-left: 8px;
+  cursor: pointer; color: var(--muted); vertical-align: middle; line-height: 0;
+}
+.copy-md svg { width: 18px; height: 18px; }
+.copy-md:hover { color: var(--ink); border-color: var(--line); background: var(--surface); }
+@media (hover: hover) {
+  .copy-md { opacity: 0; }
+  h1:hover .copy-md, h2:hover .copy-md, .stage:hover .copy-md, .copy-md:focus-visible { opacity: 1; }
+}
+
 .toast { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
 @media (max-width: 640px) {
   .topbar-inner { gap: 10px; padding: 8px 16px; }
@@ -298,24 +310,24 @@ const CAPITOLI = [
   { num: "0", nome: ["Prologo", "Prologue"], titolo: "Christmas Recollection", luogo: ["Lutie", "Lutie"], stato: "verificato",
     inizio: ["Si comincia da Troubled Cookie, a Lutie.", "It starts from Troubled Cookie, in Lutie."],
     passi: [
-      ["Troubled Cookie ti dà 10 Raccoon Bait e ti chiede 10 Christmas Hat, 5 Christmas Sock e di uccidere 5 Naughty Orc e 5 Naughty Goblin. Gli Hat li lasciano proprio i Naughty Orc e i Naughty Goblin. Per i Sock usa una Raccoon Bait entro 3 celle da un Naughty Raccoon, che 7 volte su 10 si trasforma in un Christmas Sock.",
-        "Troubled Cookie gives you 10 Raccoon Bait and asks for 10 Christmas Hats, 5 Christmas Socks and to kill 5 Naughty Orcs and 5 Naughty Goblins. The Naughty Orcs and Naughty Goblins themselves drop the Hats. For the Socks, use a Raccoon Bait within 3 cells of a Naughty Raccoon, which 7 times out of 10 turns into a Christmas Sock.",
+      ["Troubled Cookie chiede 10 Christmas Hat, 5 Christmas Sock e di uccidere 5 Naughty Orc e 5 Naughty Goblin, che lasciano gli Hat. Per i Sock usa le Raccoon Bait che ti dà entro 3 celle da un Naughty Raccoon (70% di riuscita).",
+        "Troubled Cookie asks for 10 Christmas Hats, 5 Christmas Socks and to kill 5 Naughty Orcs and 5 Naughty Goblins, which drop the Hats. For the Socks, use the Raccoon Bait he gives you within 3 cells of a Naughty Raccoon (70% success).",
         [["Troubled Cookie", "xmas 130/232"]]],
       ["Metti gli Hat e i Sock nella Gift Machine alla destra di Chief e porta a Chief i Christmas Present che escono.",
         "Put the Hats and Socks into the Gift Machine on Chief's right and bring Chief the Christmas Presents that come out.",
         [["Chief", "xmas 167/235"]]],
-      ["Santa Claus ti dà sacco, barba e cappello. Indossali tutti, altrimenti i bambini non ti riconoscono. Poi visita 4 dei 7 bambini.",
-        "Santa Claus gives you sack, beard and hat. Wear them all, otherwise the children do not recognise you. Then visit 4 of the 7 children.",
+      ["Indossa sacco, barba e cappello che ti dà Santa Claus, tutti e tre, e visita 4 dei 7 bambini.",
+        "Wear the sack, beard and hat Santa Claus gives you, all three, and visit 4 of the 7 children.",
         [["Santa Claus", "xmas 145/234"], ["Eccentric Girl", "xmas 148/301"], ["Hiding Boy", "xmas 214/160"], ["Reliable Girl", "xmas 113/289"],
           ["Noble Boy", "xmas 116/289"], ["Cozy Girl", "xmas 138/131"], ["Teddy Boy", "xmas 73/106"], ["Chilly Boy", "xmas 140/55"]]],
-      ["Parla con Foreign Girl, a est della città, poi torna da Santa Claus.",
-        "Talk to Foreign Girl, east of the town, then go back to Santa Claus.",
+      ["Parla con Foreign Girl e torna da Santa Claus.",
+        "Talk to Foreign Girl and go back to Santa Claus.",
         [["Foreign Girl", "xmas 252/118"], ["Santa Claus", "xmas 145/234"]]],
     ] },
   { num: "1", titolo: "Christmas Logistic Run", luogo: ["Lutie", "Lutie"], stato: "verificato",
     passi: [
-      ["Chief ti dà tre casse da consegnare a Whiskers, Merrilyn e Poppy. A ognuno scegli «hand me the crates», poi torna da Chief.",
-        "Chief gives you three crates to deliver to Whiskers, Merrilyn and Poppy. With each of them choose «hand me the crates», then go back to Chief.",
+      ["Porta le casse di Chief a Whiskers, Merrilyn e Poppy, scegliendo «hand me the crates», e torna da Chief.",
+        "Take Chief's crates to Whiskers, Merrilyn and Poppy, choosing «hand me the crates», and go back to Chief.",
         [["Chief", "xmas 167/235"], ["Whiskers", "xmas 148/94"], ["Merrilyn", "xmas 204/170"], ["Poppy", "xmas 83/143"]]],
     ] },
   { num: "2", titolo: "The Fake Santa", luogo: ["Lutie", "Lutie"], stato: "verificato",
@@ -324,18 +336,18 @@ const CAPITOLI = [
       ["Parla con Troubled Cookie e scegli «I'll catch the thief.».",
         "Talk to Troubled Cookie and choose «I'll catch the thief.».",
         [["Troubled Cookie", "xmas 130/232"]]],
-      ["Uccidi 5 Altonio nel Lutie Field, il campo a sud di Lutie, poi torna da Troubled Cookie.",
-        "Kill 5 Altonio in Lutie Field, the field south of Lutie, then go back to Troubled Cookie.",
+      ["Uccidi 5 Altonio a sud di Lutie e torna da Troubled Cookie.",
+        "Kill 5 Altonio south of Lutie and go back to Troubled Cookie.",
         [["Troubled Cookie", "xmas 130/232"]]],
     ] },
   { num: "3", titolo: "Pampered Problems", luogo: ["Lutie", "Lutie"], stato: "verificato",
     inizio: ["Si comincia da Doting Mother, a Lutie.", "It starts from Doting Mother, in Lutie."],
     passi: [
-      ["Parla con Doting Mother e scegli «I'll make her wish come true.». Chiede, a scelta, 2 Christmas Present, 5 Christmas Sock o 10 Christmas Hat: i più facili da fare sono i Christmas Hat, che lasciano Naughty Orc e Naughty Goblin. Ti dà anche 5 Raccoon Bait per i Christmas Sock: doppio clic entro 3 celle da un Naughty Raccoon, che 7 volte su 10 ne lascia uno.",
-        "Talk to Doting Mother and choose «I'll make her wish come true.». She asks for your choice of 2 Christmas Presents, 5 Christmas Socks or 10 Christmas Hats: the Christmas Hats are the easiest to make, dropped by Naughty Orcs and Naughty Goblins. She also gives you 5 Raccoon Bait for the Christmas Socks: double-click one within 3 cells of a Naughty Raccoon, which leaves one 7 times out of 10.",
+      ["Parla con Doting Mother e scegli «I'll make her wish come true.». Chiede a scelta 2 Christmas Present, 5 Christmas Sock o 10 Christmas Hat: i più facili sono gli Hat, da Naughty Orc e Naughty Goblin.",
+        "Talk to Doting Mother and choose «I'll make her wish come true.». She asks for your choice of 2 Christmas Presents, 5 Christmas Socks or 10 Christmas Hats: the Hats are the easiest, from Naughty Orcs and Naughty Goblins.",
         [["Doting Mother", "xmas 162/156"]]],
-      ["Porta a Doting Mother quello che hai scelto. Oltre al premio del capitolo ti dà 5 Blessing Scroll e 5 Agi Scroll di livello 10.",
-        "Bring Doting Mother what you chose. Besides the chapter reward she gives you 5 Blessing Scrolls and 5 Agi Scrolls of level 10.",
+      ["Porta a Doting Mother quello che hai scelto.",
+        "Bring Doting Mother what you chose.",
         [["Doting Mother", "xmas 162/156"]]],
     ] },
   { num: "4", titolo: "Merry Chain", luogo: ["Lutie", "Lutie"], stato: "verificato",
@@ -347,18 +359,18 @@ const CAPITOLI = [
       ["Parla con i suoi amici in quest'ordine: Happymerry, Christ, Mas, Event.",
         "Talk to his friends in this order: Happymerry, Christ, Mas, Event.",
         [["Happymerry", "xmas 100/215"], ["Christ", "xmas 95/120"], ["Mas", "xmas 200/120"], ["Event", "xmas 125/56"]]],
-      ["Porta 5 Dead Branch a Enjoy e scegli «Here are the branches.»: accanto a lui compaiono 5 mostri. Uccidili e parla di nuovo con Enjoy. Oltre al premio del capitolo ti dà 5 Blessing Scroll e 5 Agi Scroll di livello 10.",
-        "Bring 5 Dead Branches to Enjoy and choose «Here are the branches.»: 5 monsters appear next to him. Kill them and talk to Enjoy again. Besides the chapter reward he gives you 5 Blessing Scrolls and 5 Agi Scrolls of level 10.",
+      ["Porta 5 Dead Branch a Enjoy e scegli «Here are the branches.»: compaiono 5 mostri. Uccidili e riparla con Enjoy.",
+        "Bring 5 Dead Branches to Enjoy and choose «Here are the branches.»: 5 monsters appear. Kill them and talk to Enjoy again.",
         [["Enjoy", "xmas 180/208"]]],
     ] },
   { num: "5", titolo: "Silent Guardian", luogo: ["Lutie", "Lutie"], stato: "verificato",
     inizio: ["Si comincia da Menacing Adult, a Lutie.", "It starts from Menacing Adult, in Lutie."],
     passi: [
-      ["Parla con Menacing Adult, alla porta sud, e scegli «Leave it to me.».",
-        "Talk to Menacing Adult, by the south gate, and choose «Leave it to me.».",
+      ["Parla con Menacing Adult e scegli «Leave it to me.».",
+        "Talk to Menacing Adult and choose «Leave it to me.».",
         [["Menacing Adult", "xmas 153/54"]]],
-      ["Uccidi 200 mostri qualsiasi e torna da Menacing Adult. A sud di Lutie lasciano Warm Cotton (Marin e Sasquatch) e Christmas Hat (Naughty Orc e Naughty Goblin), che dovrebbero servire più avanti. Premio in più: 5 Blessing Scroll e 5 Agi Scroll di livello 10.",
-        "Kill any 200 monsters and go back to Menacing Adult. South of Lutie they drop Warm Cotton (Marin and Sasquatch) and Christmas Hats (Naughty Orcs and Naughty Goblins), which should be useful later. Extra reward: 5 Blessing Scrolls and 5 Agi Scrolls of level 10.",
+      ["Uccidi 200 mostri qualsiasi e torna da Menacing Adult. A sud di Lutie lasciano anche Warm Cotton (Marin, Sasquatch) e Christmas Hat (Naughty Orc, Naughty Goblin), forse utili più avanti.",
+        "Kill any 200 monsters and go back to Menacing Adult. South of Lutie they also drop Warm Cotton (Marin, Sasquatch) and Christmas Hats (Naughty Orcs, Naughty Goblins), maybe useful later.",
         [["Menacing Adult", "xmas 153/54"]]],
     ] },
   { num: "6", titolo: "Lost Carol", luogo: ["Lutie", "Lutie"], stato: "ignoto",
@@ -366,8 +378,8 @@ const CAPITOLI = [
     passi: [] },
   { num: "7", titolo: "The Music Box", luogo: ["Lutie", "Lutie"], stato: "ignoto", passi: [] },
   { num: "8", titolo: "Singles Union Army", luogo: ["Lutie", "Lutie"], stato: "indizio",
-    passi: [["Union Commander Cliff ti fa disturbare le coppiette di Lutie e cacciare i procioni che rubano gli snack. Le quantità non si sanno.",
-      "Union Commander Cliff has you disturb the couples of Lutie and chase away the raccoons that steal the snacks. The amounts are not known.",
+    passi: [["Union Commander Cliff ti fa disturbare le coppiette di Lutie e cacciare i procioni che rubano gli snack.",
+      "Union Commander Cliff has you disturb the couples of Lutie and chase away the raccoons that steal the snacks.",
       [["Union Commander Cliff", "xmas 150/134"]]]] },
   { num: "9", titolo: "Jakk's Card Game", luogo: ["Lutie", "Lutie"], stato: "ignoto", passi: [] },
   { num: "10", titolo: "The Snow Sisters", luogo: ["Prontera", "Prontera"], stato: "ignoto",
@@ -563,18 +575,110 @@ document.addEventListener("change", (event) => {
 
 const toast = $("toast");
 let toastTimer;
-async function copia(testo) {
+async function copia(testo, conferma = `${tr("Copiato", "Copied")}: ${testo}`, durata = 1800) {
   try {
     await navigator.clipboard.writeText(testo);
-    toast.textContent = `${tr("Copiato", "Copied")}: ${testo}`;
+    toast.textContent = conferma;
   } catch {
     toast.textContent = tr("Non riesco a copiare: selezionalo a mano.", "Cannot copy: select it by hand.");
   }
   toast.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { toast.hidden = true; }, 1800);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, durata);
 }
+
+// Copia di una sezione o di un capitolo in markdown per Discord, letta dalla pagina, quindi nella lingua scelta.
+// Oltre questo Discord non manda il messaggio: propone un file, spesso vietato dove lo sono le immagini.
+const LIMITE_DISCORD = 2000;
+const pulisci = (testo) => testo.replace(/\s+/g, " ").trim();
+// Spunte, "il prossimo" e /navi restano fuori dal testo: i /navi li aggiunge naviMd().
+const FUORI = ".copy-md, .spunta, .now-label, .chips";
+
+function inLinea(nodo) {
+  let testo = "";
+  for (const figlio of nodo.childNodes) {
+    if (figlio.nodeType === Node.TEXT_NODE) testo += figlio.textContent;
+    else if (figlio.nodeType !== Node.ELEMENT_NODE || figlio.matches(FUORI)) continue;
+    else if (figlio.matches("strong, .pick, .badge")) testo += `**${inLinea(figlio)}**`;
+    else if (figlio.matches("small")) testo += ` (${pulisci(inLinea(figlio))})`;
+    else testo += inLinea(figlio);
+  }
+  return testo;
+}
+
+const naviMd = (el) => [...el.querySelectorAll(".coppia")]
+  .map((c) => `${pulisci(c.querySelector(".chip-label").textContent)}: \`${c.querySelector(".chip").dataset.copy}\``).join(" · ");
+const conNavi = (el) => [pulisci(inLinea(el)), naviMd(el)].filter(Boolean).join(" ");
+
+function blocco(el) {
+  if (el.matches(".stage")) return capitolo(el);
+  if (el.matches("#capitoli, #oggi, #missioni")) return [...el.children].map(capitolo).join("\n\n");
+  if (el.matches(".cruscotto")) return "";
+  if (el.matches(".chips")) return naviMd(el);
+  if (el.matches(".password")) return [...el.querySelectorAll(".chip")].map((c) => `\`${c.dataset.copy}\``).join(" ");
+  if (el.matches("ul, ol")) return [...el.children].map((li, i) => `${el.tagName === "OL" ? `${i + 1}.` : "-"} ${conNavi(li)}`).join("\n");
+  if (el.matches("table")) {
+    return [...el.tBodies[0].rows].map((r) => `- **${pulisci(r.cells[0].textContent)}** (${pulisci(r.cells[1].textContent)}): ${pulisci(r.cells[2].textContent)}`).join("\n");
+  }
+  if (el.matches(".avviso")) return `> ${pulisci(inLinea(el))}`;
+  if (el.matches("h1, h2, h3")) return `${"#".repeat(Number(el.tagName[1]))} ${pulisci(inLinea(el))}`;
+  return pulisci(inLinea(el));
+}
+
+function capitolo(stage) {
+  const num = stage.querySelector(".stage-num");
+  const titolo = pulisci(inLinea(stage.querySelector(".stage-title")));
+  // Luogo o premio, poi l'etichetta di affidabilita'
+  const dettagli = pulisci([...stage.querySelector(".stage-sub").childNodes]
+    .map((n) => (n.nodeType === Node.TEXT_NODE ? n.textContent : n.matches(".badge") ? ` · ${n.textContent}` : "")).join(""))
+    .replace(/^· /, "");
+  const righe = [`**${num ? `${num.textContent} · ` : ""}${titolo}**${dettagli ? ` (${dettagli})` : ""}`];
+  for (const el of stage.querySelector(".corpo").children) {
+    if (!el.matches(".stage-title, .stage-sub")) righe.push(blocco(el));
+  }
+  return righe.filter(Boolean).join("\n");
+}
+
+// Una sezione: il titolo e cio' che lo segue, fino al titolo successivo o alla fine della sua sezione chiudibile.
+function sezione(titolo) {
+  let elementi;
+  if (titolo.matches("h1")) elementi = [...titolo.parentElement.children];
+  else if (titolo.parentElement.matches("summary")) elementi = [titolo, ...[...titolo.closest("details").children].slice(1)];
+  else {
+    elementi = [titolo];
+    for (let el = titolo.nextElementSibling; el && !el.matches("h2, details"); el = el.nextElementSibling) elementi.push(el);
+  }
+  return elementi.map(blocco).filter(Boolean).join("\n");
+}
+
+// Dopo DOMContentLoaded, quando gate.js ha gia' messo l'inglese: un titolo con data-en perderebbe il pulsante.
+document.addEventListener("DOMContentLoaded", () => {
+  for (const titolo of document.querySelectorAll("main h1, main h2, .stage-title")) {
+    const bottone = document.createElement("button");
+    bottone.type = "button";
+    bottone.className = "btn copy-md";
+    bottone.title = tr("Copia per Discord", "Copy for Discord");
+    bottone.setAttribute("aria-label", bottone.title);
+    bottone.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
+    titolo.append(bottone);
+  }
+});
+
 document.addEventListener("click", (event) => {
+  const markdown = event.target.closest(".copy-md");
+  if (markdown) {
+    // Il pulsante sta nel titolo di una sezione chiudibile: la copia non la apre ne' la chiude.
+    event.preventDefault();
+    const titolo = markdown.parentElement;
+    const testo = titolo.matches(".stage-title") ? capitolo(titolo.closest(".stage")) : sezione(titolo);
+    window.conta?.("natale-copia-discord");
+    if (testo.length <= LIMITE_DISCORD) copia(testo, tr("Copiato per Discord", "Copied for Discord"));
+    else copia(testo, tr(
+      `Copiato, ma sono ${testo.length} caratteri: Discord ne accetta ${LIMITE_DISCORD} per messaggio, incollalo in due volte.`,
+      `Copied, but it is ${testo.length} characters: Discord takes ${LIMITE_DISCORD} per message, paste it in two parts.`,
+    ), 5000);
+    return;
+  }
   const bottone = event.target.closest("[data-copy]");
   if (bottone) copia(bottone.dataset.copy);
   // Il link al prossimo capitolo riapre la storia, se qualcuno l'ha chiusa.
