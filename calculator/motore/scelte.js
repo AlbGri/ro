@@ -970,6 +970,8 @@ function ClickB_Enemy() {
   if (n_A_JobClass() == 3 && CardNumSearch(452) && (targetData[2] == 1 || targetData[2] == 6))
     t += 5;
   if (targetData[2] == 2 && n_A_JobClass() == 4 && CardNumSearch(453)) t += 5;
+  // uaRO: Book of Soyga con la carta della razza del mostro (screen del gioco e wiki, Dimonka)
+  if (n_A_Equip[2] == BOOK_OF_SOYGA_UARO && CardNumSearch(CARTE_SOYGA_UARO[targetData[2]])) t += 5;
   // manuali di uaRO (wiki, Server Info): 2 Battle Manual, +50% base e job; 3 Field Manual, +50%
   // base; 4 Field Manual 100%, +100% base. 1 (+25%) delle build vecchie non c'e' su uaRO
   if (n_A_Buf8[1] == 2) t += 50;

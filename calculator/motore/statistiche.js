@@ -1170,9 +1170,6 @@ function calcolaMATK() {
   bonus += 50 * SkillSearch(SKILLID.BREAKTHROUGH); // uaRO: Breakthrough, MATK +50 (wiki)
   if (n_A_Equip[5] == 1785 && SU_INT > 97) bonus += 10;
   if (EQUIPID.GEFFENIA_WATER_BOOK == n_A_Equip[5] && SU_INT >= 90) bonus += 30;
-  if (n_A_Equip[2] == 1492 && n_A_Equip[0] == 89) bonus += 10 * n_A_Weapon_refine;
-  if (n_A_Equip[2] == 1492 && n_A_Equip[0] == 936) bonus += 10 * n_A_Weapon_refine;
-  if (n_A_Equip[2] == 1561 && n_A_Equip[3] == 1563) bonus += 30;
   if (n_A_HEAD_REFINE >= 7 && n_A_Equip[2] == 1280) bonus += 15;
   if (n_A_SHOULDER_REFINE >= 7 && SU_INT >= 90 && n_A_Equip[7] == 1472) bonus += 30;
   if (n_A_SHOULDER_REFINE >= 9 && SU_INT >= 90 && n_A_Equip[7] == 1472) bonus += 20;
@@ -1188,6 +1185,9 @@ function calcolaMATK() {
   if (n_A_Weapon_refine >= 10 && EQUIPID.MENTAL_STICK == n_A_Equip[0]) percento += 20;
   if (EquipNumSearch(EQUIPID.SURVIVORS_MANTEAU_SURVIVORS_ROD_SET)) percento += n_A_Weapon_refine;
   if (EquipNumSearch(EQUIPID.GENTLEMAN_SET)) percento += n_A_Weapon_refine;
+  // uaRO: +1% per raffinamento, non +10 (screen del gioco e wiki, Dimonka)
+  if (EquipNumSearch(EQUIPID.SKULL_CAP_EVIL_BONE_WAND_THORN_STAFF_SET))
+    percento += n_A_Weapon_refine;
   if (n_A_JOB == 14 || n_A_JOB == 28) percento += 10 * CardNumSearch(479);
   if (n_A_Equip[0] == 484 && SU_INT >= 70) percento += 5;
   if (n_A_JobClass() == 5 && CardNumSearch(454)) percento += 3;
@@ -2504,6 +2504,10 @@ function JobEquipItemSearch(l, A) {
   // uaRO: Manteau of Magician (Item Changes): High Priest, High Wizard, Champion, Scholar, Soul
   // Linker, Ninja
   if (l == 155) return [23, 25, 29, 32, 43, 44].includes(n_A_JOB) ? 1 : 0;
+  // uaRO: Giant Helm e Giant Boots: Lord Knight e Whitesmith; Manteau of Outlaw: Ninja e
+  // Gunslinger (screen del gioco)
+  if (l == 156) return n_A_JOB == 21 || n_A_JOB == 26 ? 1 : 0;
+  if (l == 157) return n_A_JOB == 44 || n_A_JOB == 45 ? 1 : 0;
   if (l >= 4e3 && l <= 4999) {
     if (((l -= 4e3), n_A_JOB > 40)) return 1;
     if (n_Reborn != 1) return 0;

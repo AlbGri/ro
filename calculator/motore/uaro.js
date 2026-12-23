@@ -15,7 +15,16 @@ var JACK_O_RUSH_UARO = 0;
 var MANTEAU_FIGHTER_UARO = 0;
 var MANTEAU_DEFENDER_UARO = 0;
 var MANTEAU_MAGICIAN_UARO = 0;
+var MANTEAU_OUTLAW_UARO = 0;
+var GIANT_HELM_UARO = 0;
+var GIANT_BOOTS_UARO = 0;
 var SHELL_OF_RESISTANCE_UARO = 1743;
+var BOOK_OF_SOYGA_UARO = 0;
+// Book of Soyga: la carta che da' EXP +5% contro ogni razza, nell'ordine di RACEID (Formless,
+// Undead, Brute, Plant, Insect, Fish, Demon, Demi-Human, Angel, Dragon): Grove, Wraith, Stem Worm,
+// Taoist Hermit (nel gioco Cloud Hermit), Anopheles, Armeyer Dinze, Raydric Archer, Orc Archer,
+// Baroness of Retribution, Dragon Egg
+var CARTE_SOYGA_UARO = [418, 385, 312, 336, 412, 188, 386, 250, 416, 417];
 // carte di Niflheim Dungeon, per nome
 var CARTE_NIFLHEIM_UARO = {};
 
@@ -70,6 +79,17 @@ function applyUaroHeadgearBonuses() {
       bonusValues[BONUSID.RESIST_RANGED_PERCENT] += 10;
     }
     if (n_A_Equip[7] == MANTEAU_MAGICIAN_UARO) bonusValues[BONUSID.ACD_REDUCTION_PERCENT] += 10;
+    if (n_A_Equip[7] == MANTEAU_OUTLAW_UARO) {
+      bonusValues[BONUSID.MELEE_DMG_PERCENT] += 5;
+      bonusValues[BONUSID.RANGED_ATK_PERCENT] += 5;
+    }
+  }
+  // Giant Helm e Giant Boots a +7 (screen del gioco)
+  if (n_A_Equip[2] == GIANT_HELM_UARO && n_A_HEAD_REFINE >= 7) bonusValues[BONUSID.HIT] += 50;
+  if (n_A_Equip[8] == GIANT_BOOTS_UARO && n_A_SHOES_REFINE >= 7) {
+    bonusValues[BONUSID.HP_PERCENT] += 5;
+    bonusValues[BONUSID.SP_PERCENT] += 5;
+    bonusValues[BONUSID.RESIST_DEMI_HUMAN_PERCENT] += 5;
   }
   // 159: resistenza a Stone Curse
   if (n_A_Equip[5] == SHELL_OF_RESISTANCE_UARO)
@@ -186,6 +206,32 @@ function bonusCarteNiflheim() {
   correggi(1851, { slots: 1 }); // Mercury Riser [1] (Item Changes)
   correggi(1426, { bonuses: [] }); // 3D Glasses: nessun bonus (rAthena e Thrice)
 
+  // Dagli screen del gioco di Alberto (23/12/2026)
+  // Witch's Pumpkin Hat: DEF 1, MDEF +5, non per i Novice (jobMask 1). Con la Gozarian Mask, che il
+  // calcolatore non ha, ATK e MATK +5, non +30
+  correggi(1560, {
+    attackOrDefense: 1,
+    jobMask: 1,
+    bonuses: itemData[1560].bonuses.concat([{ id: BONUSID.MDEF, value: 5 }]),
+  });
+  correggi(1568, {
+    description: "MATK +5<BR>Adds a chance to obtain [Pumpkin Pie], [Well-baked Cookie], [Candy], and [Candy Cane] items when killing a monster.",
+    bonuses: [{ id: BONUSID.ATK, value: 5 }],
+  });
+  // il nome del gioco; Black Tail Ribbon e' quello della wiki e di Thrice
+  correggi(1801, { name: "Pitch Black Ribbon", attackOrDefense: 2, requiredLevel: 10, description: "Black Tail Ribbon in the uaRO wiki." });
+  correggi(1822, { jobMask: 72 }); // Curved Sword: Swordman, Merchant e Thief con le loro classi, anche non rinate
+  correggi(1899, { slots: 1, bonuses: senzaBonus(1899, BONUSID.INT) }); // Valkyrie Drop [1], niente INT
+  // Skull Cap con Evil Bone Wand o Thorn Staff of Darkness: MATK +1% per raffinamento dell'arma,
+  // non +10 (anche wiki, Dimonka); il calcolo e' in calcolaMATK
+  correggi(1493, { description: "MATK +(weapon refine)%<br><b>[Weapon Refine Rate 10]</b><br>Casting Time -10%" });
+
+  // Sweet Candy: cure +5% (il costo in SP non si calcola)
+  correggi(1049, { description: "All skills' SP cost -5% (not simulated).", bonuses: [{ id: BONUSID.ALL_HEAL_PERCENT, value: 5 }] });
+  // Blue Night Cap: su uaRO e' un costume senza bonus, quindi fuori dagli elenchi. Il nome resta per
+  // l'elenco dei non caricati di "Importa da esterno"
+  correggi(1312, { equipType: -1, bonuses: [] });
+
   // bonus 100: cure ricevute, da Heal e Sanctuary
   // Love Guard (Benevolent Guardian), tolto da Thrice ma ancora usato dal codice per il +3% a
   // +7: cure ricevute +5%, cure proprie +2% (Item Changes, Dimonka)
@@ -210,11 +256,12 @@ function bonusCarteNiflheim() {
     bonuses: [{ id: BONUSID.MDEF, value: 2 }, { id: BONUSID.DMG_SHADOW_PERCENT, value: 3 }, { id: BONUSID.RESIST_SHADOW_PERCENT, value: 3 }, { id: 193, value: 2 }],
   });
 
-  // Copricapi di Dimonka assenti
+  // Copricapi di Dimonka assenti. Glaris Doll Hat: INT +2 e non raffinabile (193) dallo screen del
+  // gioco del 23/12/2026
   nuovo({
     equipType: 50, attackOrDefense: 0, slots: 1, weight: 50, requiredLevel: 60, name: "Glaris Doll Hat",
     description: "Recover 50 HP when killing a monster with magic.",
-    bonuses: [{ id: BONUSID.RESIST_DEMI_HUMAN_PERCENT, value: 5 }],
+    bonuses: [{ id: BONUSID.INT, value: 2 }, { id: BONUSID.RESIST_DEMI_HUMAN_PERCENT, value: 5 }, { id: 193, value: 1 }],
   });
   nuovo({
     equipType: 52, attackOrDefense: 1, slots: 0, weight: 0, requiredLevel: 1, name: "Umbala Spirit",
@@ -356,8 +403,8 @@ function bonusCarteNiflheim() {
 
   // Niflheim Dungeon, negozio di Casper (Item Changes; pesi da Thrice). Mantelli [0/1]: lo slot lo
   // aggiunge Endora. jobMask 4001: tutte le Trans; 155: High Priest, High Wizard, Champion,
-  // Scholar, Soul Linker, Ninja. I bonus a +7 e +9 sono in applyUaroHeadgearBonuses. Mancano, da
-  // chiarire con uno screen: Manteau of Outlaw, Giant Helm, Giant Boots
+  // Scholar, Soul Linker, Ninja. I bonus a +7 e +9 sono in applyUaroHeadgearBonuses. Manteau of
+  // Outlaw, Giant Helm e Giant Boots sono piu' sotto
   MANTEAU_FIGHTER_UARO = nuovo({
     equipType: 62, attackOrDefense: 5, slots: "0/1", weight: 40, requiredLevel: 90, name: "Manteau of Fighter", jobMask: 4001,
     description: "<b>[Refine Rate 7~10]</b><br>Melee physical damage +5%",
@@ -434,6 +481,39 @@ function bonusCarteNiflheim() {
     { id: BONUSID.HP_PERCENT, value: 5 }, { id: BONUSID.DEF, value: 3 },
     { id: BONUSID.RESIST_WATER_PERCENT, value: 10 }, { id: 152, value: 40 },
   ]);
+
+  // Dagli screen del gioco di Alberto (23/12/2026). In fondo, per non spostare gli id di sopra.
+  // Niflheim Dungeon, negozio di Casper: Manteau of Outlaw (DEF 4, la wiki dice 5) [0/1] come gli
+  // altri mantelli; Giant Helm e Giant Boots, 151: resistenza a Stun. jobMask 156: Lord Knight e
+  // Whitesmith; 157: Ninja e Gunslinger
+  MANTEAU_OUTLAW_UARO = nuovo({
+    equipType: 62, attackOrDefense: 4, slots: "0/1", weight: 40, requiredLevel: 90, name: "Manteau of Outlaw", jobMask: 157,
+    description: "<b>[Refine Rate 7~10]</b><br>Melee and ranged physical damage +5%",
+    bonuses: resistenze(60, 10).concat([{ id: BONUSID.MELEE_DMG_PERCENT, value: 5 }, { id: BONUSID.RANGED_ATK_PERCENT, value: 5 }]),
+  });
+  GIANT_HELM_UARO = nuovo({
+    equipType: 50, attackOrDefense: 6, slots: 1, weight: 50, requiredLevel: 90, name: "Giant Helm", jobMask: 156,
+    description: "<b>[Refine Rate 7~10]</b><br>HIT +50",
+    bonuses: [{ id: BONUSID.HP, value: 500 }, { id: 151, value: 30 }],
+  });
+  GIANT_BOOTS_UARO = nuovo({
+    equipType: 63, attackOrDefense: 5, slots: 1, weight: 50, requiredLevel: 90, name: "Giant Boots", jobMask: 156,
+    description: "<b>[Refine Rate 7~10]</b><br>MaxHP +5%, MaxSP +5%<br>Damage from Demi-Human race -5%",
+    bonuses: [{ id: BONUSID.HP_PERCENT, value: 5 }, { id: BONUSID.SP_PERCENT, value: 5 }, { id: BONUSID.RESIST_DEMI_HUMAN_PERCENT, value: 5 }],
+  });
+  // Giant Axe 1167, Gigantic Lance 1887; nel gioco Cart Termination e Spiral Pierce
+  var cartTermination = { id: 5000 + SKILLID.HIGH_SPEED_CART_RAM, value: 15 };
+  var spiralPierce = { id: 5000 + SKILLID.CLASHING_SPIRAL, value: 15 };
+  combinazione("Giant Helm & Giant Axe", [GIANT_HELM_UARO, 1167], [cartTermination]);
+  combinazione("Giant Helm & Gigantic Lance", [GIANT_HELM_UARO, 1887], [spiralPierce]);
+  combinazione("Giant Helm & Giant Boots", [GIANT_HELM_UARO, GIANT_BOOTS_UARO], [cartTermination, spiralPierce]);
+  // Book of Soyga: nessuno slot dallo screen, il resto dalla wiki (Dimonka); l'EXP e' in scelte.js
+  BOOK_OF_SOYGA_UARO = nuovo({
+    equipType: 50, attackOrDefense: 0, slots: 0, weight: 100, requiredLevel: 20, name: "Book of Soyga",
+    description: "<b>EXP +5% from monsters of the race of the equipped card:</b><br>" + CARTE_SOYGA_UARO.map(function (carta, razza) {
+      return m_Card[carta][2] + " Card: " + v_Race[razza];
+    }).join("<br>"),
+  });
 
   // Carte di Niflheim Dungeon, dal calcolatore di Thrice (23/12/2026). I numeri da 584 a 591 sono
   // gli stessi di Thrice: un suo link non puo' caricare una carta per un'altra. Gan Ceann, da lui

@@ -4,11 +4,18 @@ Le versioni della pagina `calculator/`.
 
 ## [1.33] - 2026-12-23
 
-- Niflheim Dungeon: Manteau of Fighter, Manteau of Defender e Manteau of Magician, con e senza slot, e le carte Gan Ceann, Brutal Murderer, Ghost Cube, Lude Gal, Disguiser, Grote, Pierrotzoist, Blue Moon Loli Ruri e Death Witch. Manteau of Outlaw, Giant Helm e Giant Boots arriveranno quando i loro valori saranno confermati
+- Niflheim Dungeon: Manteau of Fighter, Manteau of Defender, Manteau of Magician e Manteau of Outlaw, con e senza slot, Giant Helm, Giant Boots e le carte Gan Ceann, Brutal Murderer, Ghost Cube, Lude Gal, Disguiser, Grote, Pierrotzoist, Blue Moon Loli Ruri e Death Witch
+- Giant Helm aumenta del 15% il danno di Cart Termination insieme alla Giant Axe e quello di Spiral Pierce insieme alla Gigantic Lance. Con i Giant Boots aumenta tutte e due le skill di un altro 15%
 - Natale 2026: i 13 oggetti Festive del Snow Merchant con i bonus dei set, e un gruppo nuovo in "Cibo, pozioni di velocità e altri oggetti" con i biscotti e gli altri consumabili dell'evento che cambiano statistiche o danni
 - Shell of Resistance è quella rifatta da uaRO, con 1 slot, DEF 4, resistenza del 15% a tutti gli elementi tranne Neutral e resistenza a Stone Curse da +7. Prima c'era la versione vecchia, che dava il 20% e rifletteva i colpi
 - Fortified Dagger segue la patch del 10 novembre. A +7 dà ASPD +5% e a +9 ignora il 10% della MDEF, al posto degli HP
-- Aggiunto Necromancer's Hood
+- Aggiunti Necromancer's Hood e Book of Soyga, che dà il 5% di EXP in più dai mostri della razza legata alla carta indossata. La scheda elenca le dieci carte
+- Skull Cap con Evil Bone Wand o Thorn Staff of Darkness dà MATK +1% per ogni raffinamento dell'arma, come dice la descrizione nel gioco. Prima dava +10, e con l'arma a +10 un High Wizard con INT 119 aveva 57 punti di MATK massima in più
+- Valkyrie Drop ha 1 slot e non dà più INT +1. Glaris Doll Hat dà INT +2 e la scheda dice che non si raffina. Witch's Pumpkin Hat ha DEF 1 e MDEF +5, e Novice e Super Novice non lo indossano
+- Curved Sword si può usare con Swordman, Merchant, Thief e tutte le loro classi. Prima era solo per le classi rinate, comprese quelle che nel gioco non la usano
+- Black Tail Ribbon si chiama Pitch Black Ribbon, il nome che ha nel gioco, con DEF 2 e livello 10
+- Sweet Candy aumenta le cure del 5%. La riduzione del 5% del costo in SP è indicata nella scheda, ma non entra nel calcolo
+- Tolto Blue Night Cap, che nel gioco è un costume senza bonus. Una build salvata che lo indossava si apre senza copricapo alto
 - Mitra ha DEF 3, MDEF +5 e livello 90, e la indossa solo l'High Priest. Purple Cowboy Hat ha DEF 4, Blush of Groom DEF 0 e Mercury Riser 1 slot; 3D Glasses non dà più bonus
 - Fra le resistenze di "Altre informazioni" ci sono anche quella ai colpi corpo a corpo e quella alla magia dei mostri di taglia Small
 

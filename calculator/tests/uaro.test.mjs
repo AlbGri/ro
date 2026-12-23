@@ -619,3 +619,154 @@ test("dati diversi dalla wiki: Purple Cowboy Hat, Blush of Groom, Mercury Riser,
   const di = (nome) => oggetti.find((o) => o.name === nome);
   assert.deepEqual([di("Purple Cowboy Hat").attackOrDefense, di("Blush of Groom").attackOrDefense, di("Mercury Riser (UARO)").slots, di("3D Glasses").bonuses.length], [4, 0, 1, 0]);
 });
+
+// differenza dei bonus letti fra l'oggetto e il posto vuoto, a ogni raffinamento dato
+function effetto(m, campo, oggetto, raffina, livelli, letti) {
+  const leggi = (o, r) => (scegli(m, campo, o), raffina && scegli(m, raffina, r), letti.map((b) => bonus(m, b)));
+  const vuoto = m.c[campo].elenco()[0].value;
+  return livelli.map((r) => { const senza = leggi(vuoto, r); return leggi(oggetto, r).map((v, i) => v - senza[i]); });
+}
+
+test("Manteau of Outlaw: danno fisico da vicino e da lontano +5%, +10% a +7, solo Ninja e Gunslinger", () => {
+  const m = creaMotore();
+  const outlaw = id(m, "Manteau of Outlaw");
+  assert.deepEqual([costante(m, "itemData")[outlaw].attackOrDefense, costante(m, "itemData")[outlaw].slots], [4, "0/1"]);
+  scegli(m, "A_JOB", 45); // Gunslinger
+  scegli(m, "A_BaseLV", 99);
+  assert.deepEqual(effetto(m, "A_shoulder", outlaw, "A_SHOULDER_REFINE", [6, 7], [60, 69, "MELEE_DMG_PERCENT", "RANGED_ATK_PERCENT"]), [[10, 10, 5, 5], [10, 10, 10, 10]]);
+  const chi = [0, 20, 21, 22, 24, 25, 26, 41, 42, 43, 44, 45].filter((job) => (scegli(m, "A_JOB", job), inElenco(m, "A_shoulder", outlaw)));
+  assert.deepEqual(chi, [44, 45]);
+});
+
+test("Giant Helm e Giant Boots: bonus a +7, solo Lord Knight e Whitesmith", () => {
+  const m = creaMotore();
+  const [helm, boots] = [id(m, "Giant Helm"), id(m, "Giant Boots")];
+  scegli(m, "A_JOB", 21); // Lord Knight
+  scegli(m, "A_BaseLV", 99);
+  assert.deepEqual(effetto(m, "A_head1", helm, "A_HEAD_REFINE", [6, 7], ["HP", 151, "HIT"]), [[500, 30, 0], [500, 30, 50]]);
+  assert.deepEqual(effetto(m, "A_shoes", boots, "A_SHOES_REFINE", [6, 7], ["HP_PERCENT", "SP_PERCENT", "RESIST_DEMI_HUMAN_PERCENT"]), [[5, 5, 5], [10, 10, 10]]);
+  const chi = [1, 7, 12, 21, 22, 26, 27, 33].filter((job) => (scegli(m, "A_JOB", job), inElenco(m, "A_head1", helm) && inElenco(m, "A_shoes", boots)));
+  assert.deepEqual(chi, [21, 26]);
+});
+
+test("set del Giant Helm: Cart Termination e Spiral Pierce +15% per set, sommati", () => {
+  const m = creaMotore();
+  const SKILLID = costante(m, "SKILLID");
+  const prova = (job, arma, skill) => {
+    scegli(m, "A_JOB", job);
+    scegli(m, "A_BaseLV", 99);
+    scegli(m, "A_STR", 90);
+    scegli(m, "A_weapon1", id(m, arma));
+    scegli(m, "A_ActiveSkill", skill);
+    scegli(m, "A_ActiveSkillLV", 5);
+    const con = (elmo, scarpe) => {
+      scegli(m, "A_head1", elmo ? id(m, "Giant Helm") : m.c.A_head1.elenco()[0].value);
+      scegli(m, "A_shoes", scarpe ? id(m, "Giant Boots") : m.c.A_shoes.elenco()[0].value);
+      return [costante(m, "StPlusCalc2")(5000 + skill), m.w_DMG[1]];
+    };
+    const [nudo, soloScarpe, soloElmo, tutti] = [con(0, 0), con(0, 1), con(1, 0), con(1, 1)];
+    return { bonus: [soloScarpe, soloElmo, tutti].map((x) => x[0] - nudo[0]), danno: tutti[1] / soloScarpe[1], base: nudo[0] };
+  };
+  // la Giant Axe da' gia' +15% da sola
+  const carro = prova(26, "Giant Axe", SKILLID.HIGH_SPEED_CART_RAM); // Whitesmith
+  assert.deepEqual([carro.base, carro.bonus], [15, [0, 15, 30]]);
+  assert.ok(Math.abs(carro.danno - 1.45 / 1.15) < 0.02, "Cart Termination: " + carro.danno);
+  const spirale = prova(21, "Gigantic Lance (UARO)", SKILLID.CLASHING_SPIRAL); // Lord Knight
+  assert.deepEqual([spirale.base, spirale.bonus], [0, [0, 15, 30]]);
+  assert.ok(Math.abs(spirale.danno - 1.3) < 0.02, "Spiral Pierce: " + spirale.danno);
+  // con un'altra arma resta solo il set con le scarpe
+  assert.deepEqual(prova(21, "Pike", SKILLID.CLASHING_SPIRAL).bonus, [0, 0, 15]);
+});
+
+test("Skull Cap con Evil Bone Wand o Thorn Staff of Darkness: MATK +1% per raffinamento, lancio -10% a +10", () => {
+  for (const bastone of ["Evil Bone Wand", "Thorn Staff of Darkness"]) {
+    const m = creaMotore();
+    scegli(m, "A_JOB", 25); // High Wizard
+    scegli(m, "A_BaseLV", 99);
+    scegli(m, "A_INT", 99);
+    scegli(m, "A_weapon1", id(m, bastone));
+    // MATK massima prima dei bonus: INT + (INT / 5)^2, poi la percentuale
+    const matk = (r) => {
+      scegli(m, "A_Weapon_refine", r);
+      const intel = costante(m, "n_A_INT"), base = intel + Math.floor(intel / 5) ** 2;
+      return { atteso: (p) => Math.floor((base * (100 + bonus(m, "MATK_PERCENT") + p)) / 100), ora: Number(testo(m, "A_MATK").split("~")[1]), lancio: costante(m, "n_A_CAST") };
+    };
+    const senza = Object.fromEntries([9, 10].map((r) => [r, matk(r)]));
+    for (const r of [9, 10]) assert.equal(senza[r].ora, senza[r].atteso(0), `${bastone} +${r} senza Skull Cap`);
+    scegli(m, "A_head1", id(m, "Skull Cap"));
+    for (const r of [0, 9, 10]) { const x = matk(r); assert.equal(x.ora, x.atteso(r), `${bastone} +${r}`); }
+    assert.equal(matk(9).lancio, senza[9].lancio);
+    assert.ok(matk(10).lancio < senza[10].lancio, "tempo di lancio a +10");
+  }
+});
+
+test("Witch's Pumpkin Hat: DEF 1, MDEF +5, non per i Novice", () => {
+  const m = creaMotore();
+  const hat = id(m, "Witch's Pumpkin Hat");
+  scegli(m, "A_JOB", 25); // High Wizard
+  scegli(m, "A_BaseLV", 99);
+  assert.equal(costante(m, "itemData")[hat].attackOrDefense, 1);
+  assert.deepEqual(effetto(m, "A_head1", hat, null, [0], ["MDEF", "STR", "INT", 171, 176]), [[5, 2, 2, 15, 15]]);
+  assert.match(m.descrizioneOggetto(hat), /ATK \+5<BR>MATK \+5<BR>/); // con la Gozarian Mask
+  for (const job of [0, 20]) assert.ok(!(scegli(m, "A_JOB", job), inElenco(m, "A_head1", hat)), "classe " + job);
+});
+
+test("Glaris Doll Hat INT +2, Valkyrie Drop [1] senza INT, Pitch Black Ribbon DEF 2", () => {
+  const m = creaMotore();
+  const oggetti = costante(m, "itemData");
+  scegli(m, "A_JOB", 23); // High Priest
+  scegli(m, "A_BaseLV", 99);
+  assert.deepEqual(effetto(m, "A_head1", id(m, "Glaris Doll Hat"), null, [0], ["INT", "RESIST_DEMI_HUMAN_PERCENT"]), [[2, 5]]);
+  assert.match(m.descrizioneOggetto(id(m, "Glaris Doll Hat")), /Unrefinable/);
+  assert.deepEqual(effetto(m, "A_acces1", id(m, "Valkyrie Drop (UARO)"), null, [0], ["INT", "CAST_TIME_PERCENT"]), [[0, -5]]);
+  scegli(m, "A_acces1", id(m, "Valkyrie Drop (UARO)"));
+  scegli(m, "A_acces1_card", 188); // Armeyer Dinze Card: lo slot c'e'
+  const nastro = oggetti[id(m, "Pitch Black Ribbon")];
+  assert.deepEqual([nastro.id, nastro.attackOrDefense, nastro.requiredLevel, nastro.slots], [1801, 2, 10, 1]);
+});
+
+test("Sweet Candy: cure +5%; Blue Night Cap, un costume, non c'e'", () => {
+  const m = creaMotore();
+  scegli(m, "A_JOB", 23); // High Priest
+  scegli(m, "A_BaseLV", 99);
+  assert.deepEqual(effetto(m, "A_head3", id(m, "Sweet Candy"), null, [0], ["ALL_HEAL_PERCENT"]), [[5]]);
+  assert.ok(!inElenco(m, "A_head1", id(m, "Blue Night Cap")));
+});
+
+test("Curved Sword: Swordman, Merchant e Thief con le loro classi, anche non rinate", () => {
+  const m = creaMotore();
+  const spada = id(m, "Curved Sword");
+  const chi = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 21, 22, 23, 26, 44].filter((job) => (scegli(m, "A_JOB", job), inElenco(m, "A_weapon1", spada)));
+  assert.deepEqual(chi, [1, 2, 6, 7, 8, 12, 21, 22, 26]);
+});
+
+test("Book of Soyga: EXP +5% con la carta della razza del mostro, una volta sola", () => {
+  const m = creaMotore();
+  const mostri = costante(m, "m_Monster"), carte = costante(m, "CARTE_SOYGA_UARO"), nomi = costante(m, "m_Card");
+  assert.deepEqual(Array.from(carte, (k) => nomi[k][2]), ["Grove", "Wraith", "Stem Worm", "Taoist Hermit", "Anopheles", "Armeyer Dinze", "Raydric Archer", "Orc Archer", "Baroness of Retribution", "Dragon Egg"]);
+  scegli(m, "A_JOB", 21); // Lord Knight
+  scegli(m, "A_BaseLV", 99);
+  for (const k of [1, 2]) scegli(m, "A_acces" + k, m.c["A_acces" + k].elenco().find((o) => costante(m, "itemData")[o.value]?.slots === 1).value);
+  const libro = id(m, "Book of Soyga"), vuoto = m.c.A_head1.elenco()[0].value;
+  const esp = () => [costante(m, "targetData")[16], costante(m, "targetData")[17]];
+  for (const [razza, carta] of carte.entries()) {
+    const mostro = mostri.findIndex((x) => x[2] == razza && x[16] > 1000 && x[17] > 1000);
+    const altro = mostri.findIndex((x) => x[2] == (razza + 1) % 10 && x[16] > 1000);
+    const piu5 = [16, 17].map((i) => Math.floor((mostri[mostro][i] * 105) / 100));
+    const base = [16, 17].map((i) => mostri[mostro][i]);
+    scegli(m, "B_Enemy", mostro);
+    scegli(m, "A_head1", libro);
+    scegli(m, "A_acces1_card", 0);
+    scegli(m, "A_acces2_card", 0);
+    assert.deepEqual(esp(), base, nomi[carta][2] + ": senza carta");
+    scegli(m, "A_acces1_card", carta);
+    assert.deepEqual(esp(), piu5, nomi[carta][2]);
+    scegli(m, "A_acces2_card", carta);
+    assert.deepEqual(esp(), piu5, nomi[carta][2] + ": due carte uguali");
+    scegli(m, "A_head1", vuoto);
+    assert.deepEqual(esp(), base, nomi[carta][2] + ": senza libro");
+    scegli(m, "A_head1", libro);
+    scegli(m, "B_Enemy", altro);
+    assert.equal(esp()[0], mostri[altro][16], nomi[carta][2] + ": altra razza");
+  }
+});
