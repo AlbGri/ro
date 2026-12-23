@@ -143,7 +143,7 @@ var m_Skill = [
     [94, 10, "Sanctuary", 0, 4, 0],
     [95, 1, "Status Recovery", "Recovery", 0, 0],
     [96, 4, "Slow Poison", 0, 0, 0],
-    [97, 4, "Resurection", 0, -3, 6],
+    [97, 4, "Resurrection", 0, -3, 6],
     [98, 10, "Kyrie Eleison", 0, 0, 0],
     [99, 5, "Magnificat", 0, 0, 0],
     [100, 5, "Gloria", 0, 0, 0],

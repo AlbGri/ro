@@ -50,6 +50,17 @@ test("Bish: lo Sniper dell'esempio, tutto caricato, il mostro con il suo numero 
   });
 });
 
+test("Bish: la skill data da una carta (Magnum Break di Marine Sphere) si carica", () => {
+  const r = creaMotore().importaBuild("https://rocalc-temp.web.app/#liB'niW'Eipi'iMiMi'igiinmdioio4c,9aqiib,iicscMiijpiijCiidrasdo3cij6.3i'..0'3'iii.iisiiv5.iisiiv3333330F5URbiiicr6.iii");
+  assert.deepEqual([...r.nonCaricati], []);
+  assert.deepEqual(campi(apri(r.build), ["A_JOB", "A_acces1_card", "A_ActiveSkill", "A_ActiveSkillLV"]), {
+    A_JOB: "Champion",
+    A_acces1_card: "Marine Sphere",
+    A_ActiveSkill: "Magnum Break (acquired skill)",
+    A_ActiveSkillLV: "Lvl 3",
+  });
+});
+
 test("Thrice: l'Assassin Cross dell'esempio, tutto caricato", () => {
   const r = creaMotore().importaBuild(THRICE);
   assert.equal(r.calcolatore, "uaro-calc (Thrice)");

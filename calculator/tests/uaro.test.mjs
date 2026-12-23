@@ -264,6 +264,49 @@ test("riaprendo una build gli slot delle carte dell'equipaggiamento restano atti
   assert.equal(m2.c.A_head2_card.disabled, true); // (no middle headgear)
 });
 
+// una carta nell'accessorio, che ne ha lo slot
+function conCarta(m, nome) {
+  if (m.c.A_acces1.value !== String(id(m, "Clip"))) scegli(m, "A_acces1", id(m, "Clip"));
+  scegli(m, "A_acces1_card", costante(m, "m_Card").findIndex((k) => k[2] === nome));
+}
+const skillDate = (m) => [...m.c.A_ActiveSkill.elenco().filter((o) => o.value >= 2000).map((o) => o.text)];
+
+test("riaprendo una build la skill data da una carta o da un oggetto resta scelta", () => {
+  const carta = creaMotore();
+  scegli(carta, "A_JOB", 29); // Champion
+  conCarta(carta, "Marine Sphere");
+  scegli(carta, "A_ActiveSkill", 3021); // Magnum Break
+  const oggetto = creaMotore();
+  scegli(oggetto, "A_head1", id(oggetto, "Torch Cap"));
+  scegli(oggetto, "A_ActiveSkill", oggetto.c.A_ActiveSkill.elenco().find((o) => o.value >= 2000).value);
+  for (const [m, attesa] of [[carta, "Magnum Break (acquired skill)"], [oggetto, "Fire Ball (acquired skill)"]]) {
+    const n = creaMotore();
+    n.leggiBuild(m.scriviBuild());
+    const s = n.c.A_ActiveSkill;
+    assert.equal(s.elenco()[s.selectedIndex].text, attesa);
+    assert.equal(n.c.A_ActiveSkillLV.value, m.c.A_ActiveSkillLV.value);
+  }
+});
+
+test("cambiando carta, la stessa skill prende il livello della carta nuova", () => {
+  const m = creaMotore();
+  conCarta(m, "Poison Spore"); // Envenom Lv 3
+  assert.deepEqual(skillDate(m), ["Envenom (acquired skill)"]);
+  conCarta(m, "Poison Toad"); // Envenom Lv 1
+  assert.deepEqual(skillDate(m), ["Envenom (auto-casted skill)"]);
+});
+
+test("con tutte le skill in elenco, quelle delle carte tolte non restano", () => {
+  const m = creaMotore();
+  scegli(m, "all_dmgSkills", true);
+  const voci = m.c.A_ActiveSkill.length;
+  conCarta(m, "Poison Spore");
+  conCarta(m, "Marine Sphere");
+  assert.deepEqual(skillDate(m), ["Magnum Break (acquired skill)"]);
+  scegli(m, "A_acces1_card", 0);
+  assert.equal(m.c.A_ActiveSkill.length, voci);
+});
+
 test("incantamento di una statistica solo sulle armature dell'Apprentice Craftsman", () => {
   const m = creaMotore();
   scegli(m, "A_JOB", 21); // Lord Knight

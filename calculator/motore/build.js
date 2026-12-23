@@ -420,6 +420,9 @@ function leggiBuild(build, esterno) {
   c.A8_Skill14.value = x(p + 3);
   c.A8_Skill15.value = x(p + 4, 2);
   StCalc(1);
+  // le skill date da carte e oggetti entrano nell'elenco solo dopo averli letti
+  leggiPersonaggio();
+  leggiCarte();
   ActiveSkillSetPlus();
   c.A_ActiveSkill.value = traduci("skill", baseSkillId(x(p + 7, 2)), "A_ActiveSkill");
   ClickActiveSkill();

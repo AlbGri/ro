@@ -1347,19 +1347,20 @@ function ActiveSkillSetPlus() {
   w_ASSP9[j] = 1540;
   j++;
   w_ASSPch = 0;
-  for (n = 0; n < 20; n++) if (w_ASSP0bk[n] != w_ASSP0[n]) w_ASSPch = 1;
+  // si confronta la fonte (w_ASSP9) e non la skill: due carte danno la stessa a livelli diversi
+  for (n = 0; n < 20; n++) if (w_ASSP0bk[n] != w_ASSP9[n]) w_ASSPch = 1;
   if (w_ASSPch) {
     // la skill scelta resta, se c'e' ancora: prima una skill di carte o equipaggiamento si perdeva
     // quando l'elenco si rifaceva, per esempio riaprendo una build salvata
     var scelta = c.A_ActiveSkill.value;
-    if (c.all_dmgSkills.checked) k = c.A_ActiveSkill.length;
+    if (c.all_dmgSkills.checked) k = All_DMGskill.length;
     else for (k = 0; m_JobAtkSkill[n_A_JOB][k] != 999; k++);
     for (n = k + 20; n >= k; n--) togliOpzione(c.A_ActiveSkill, n);
     j = 0;
     for (n = k; w_ASSP0[j] != 999; n++, j++) {
       var tipo =
         w_ASSP9[j] >= 3000
-          ? " (adquired skill)"
+          ? " (acquired skill)"
           : w_ASSP9[j] >= 2000
             ? " (auto-casted skill)"
             : w_ASSP9[j] == 1540
@@ -1371,7 +1372,7 @@ function ActiveSkillSetPlus() {
     }
     if (c.A_ActiveSkill.elenco().some((o) => o.value === scelta)) c.A_ActiveSkill.value = scelta;
   }
-  for (n = 0; n < 20; n++) w_ASSP0bk[n] = w_ASSP0[n];
+  for (n = 0; n < 20; n++) w_ASSP0bk[n] = w_ASSP9[n];
   if (1 * c.A_ActiveSkill.value == 0) c.A_ActiveSkillLV.style.visibility = "hidden";
 }
 function SetEquipShort() {
