@@ -12,6 +12,12 @@ var GARLING_CARD_UARO = 0;
 var THE_RIPPER_UARO = 0;
 var WITCHS_BROOM_UARO = 0;
 var JACK_O_RUSH_UARO = 0;
+var MANTEAU_FIGHTER_UARO = 0;
+var MANTEAU_DEFENDER_UARO = 0;
+var MANTEAU_MAGICIAN_UARO = 0;
+var SHELL_OF_RESISTANCE_UARO = 1743;
+// carte di Niflheim Dungeon, per nome
+var CARTE_NIFLHEIM_UARO = {};
 
 // Chiamata da StAllCalc (statistiche.js) dopo la somma dei bonus dell'equipaggiamento; oltre ai
 // copricapi, le carte e le armi i cui bonus dipendono dal raffinamento. I bonus delle skill per
@@ -56,6 +62,66 @@ function applyUaroHeadgearBonuses() {
       bonusValues[BONUSID.DMG_DEMON_PERCENT] += 10;
     }
   }
+  // Niflheim Dungeon (Item Changes): mantelli a +7, Shell of Resistance a +7 e +9
+  if (n_A_SHOULDER_REFINE >= 7) {
+    if (n_A_Equip[7] == MANTEAU_FIGHTER_UARO) bonusValues[BONUSID.MELEE_DMG_PERCENT] += 5;
+    if (n_A_Equip[7] == MANTEAU_DEFENDER_UARO) {
+      bonusValues[BONUSID.RESIST_MELEE_PERCENT] += 10;
+      bonusValues[BONUSID.RESIST_RANGED_PERCENT] += 10;
+    }
+    if (n_A_Equip[7] == MANTEAU_MAGICIAN_UARO) bonusValues[BONUSID.ACD_REDUCTION_PERCENT] += 10;
+  }
+  // 159: resistenza a Stone Curse
+  if (n_A_Equip[5] == SHELL_OF_RESISTANCE_UARO)
+    bonusValues[159] += (n_A_LEFT_REFINE >= 7 ? 40 : 0) + (n_A_LEFT_REFINE >= 9 ? 50 : 0);
+  bonusCarteNiflheim();
+  // consumabili di Natale 2026 (wiki, Christmas Event 2026)
+  if (n_A_Buf7[52]) bonusValues[BONUSID.ATK_PERCENT] += 5;
+  if (n_A_Buf7[53]) bonusValues[BONUSID.MATK_PERCENT] += 5;
+  if (n_A_Buf7[54]) bonusValues[BONUSID.HIT] += 15;
+  if (n_A_Buf7[56]) bonusValues[BONUSID.ASPD] += 5;
+  if (n_A_Buf7[57]) bonusValues[BONUSID.CRIT] += 20;
+  if (n_A_Buf7[58]) bonusValues[BONUSID.CAST_TIME_PERCENT] -= 10;
+  if (n_A_Buf7[59]) bonusValues[BONUSID.DMG_DEMON_PERCENT] += 5;
+  if (n_A_Buf7[60]) {
+    bonusValues[BONUSID.ATK] += 15;
+    bonusValues[BONUSID.MATK] += 15;
+  }
+}
+
+// Carte di Niflheim Dungeon: bonus che dipendono dal raffinamento o dalla classe (Thrice)
+function bonusCarteNiflheim() {
+  var carte = CARTE_NIFLHEIM_UARO;
+  // 0-3 carte dell'arma destra, 4-7 della sinistra
+  for (var i = 0; i <= 7; i++) {
+    if ((i <= 3 ? n_A_Weapon_refine : n_A_Weapon2_refine) < 7) continue;
+    if (n_A_card[i] == carte.ganCeann) bonusValues[BONUSID.LARGE_DMG_PERCENT] += 5;
+    if (n_A_card[i] == carte.brutalMurderer) bonusValues[BONUSID.MEDIUM_DMG_PERCENT] += 5;
+  }
+  // accessori: solo Novice, High Novice e Super Novice
+  if (n_A_JOB == 0 || n_A_JOB == 20)
+    for (i = 14; i <= 15; i++) {
+      if (n_A_card[i] == carte.ghostCube) {
+        bonusValues[BONUSID.ATK_PERCENT] += 5;
+        bonusValues[BONUSID.HP] += 500;
+      }
+      if (n_A_card[i] == carte.ludeGal) {
+        bonusValues[BONUSID.MATK_PERCENT] += 5;
+        bonusValues[BONUSID.SP] += 250;
+      }
+    }
+  // copricapo alto: quello medio non si raffina
+  var alto = n_A_card[8];
+  if ([carte.grote, carte.pierrotzoist, carte.blueMoonLoliRuri].includes(alto))
+    bonusValues[BONUSID.CAST_TIME_PERCENT] -= n_A_HEAD_REFINE;
+  if (n_A_HEAD_REFINE < 7) return;
+  if (alto == carte.disguiser) bonusValues[BONUSID.MELEE_DMG_PERCENT] += 5;
+  if (alto == carte.grote) {
+    bonusValues[BONUSID.MDEF] += 5;
+    bonusValues[BONUSID.RESIST_SMALL_MAGIC_PERCENT] += 5;
+  }
+  if (alto == carte.pierrotzoist) bonusValues[BONUSID.GHOST_MAGIC_DMG_PERCENT] += 10;
+  if (alto == carte.blueMoonLoliRuri) bonusValues[BONUSID.ALL_HEAL_PERCENT] += 5;
 }
 
 (function () {
@@ -106,8 +172,19 @@ function applyUaroHeadgearBonuses() {
     requiredLevel: 65,
     bonuses: itemData[1258].bonuses.concat([{ id: BONUSID.MDEF, value: 5 }]),
   });
-  // Mitra: il MATK +10 con INT base 90 lo applica la modifica al codice
-  correggi(1876, { description: "Base INT at least 90: MATK +10" });
+  // Mitra (Dimonka): DEF 3, MDEF +5, livello 90, solo High Priest (123). Il MATK +10 con INT base 90
+  // lo applica la modifica al codice
+  correggi(1876, {
+    attackOrDefense: 3,
+    requiredLevel: 90,
+    jobMask: 123,
+    description: "Base INT at least 90: MATK +10",
+    bonuses: itemData[1876].bonuses.concat([{ id: BONUSID.MDEF, value: 5 }]),
+  });
+  correggi(1264, { attackOrDefense: 4, weight: 50 }); // Purple Cowboy Hat (Dimonka)
+  correggi(1263, { attackOrDefense: 0, weight: 5 }); // Blush of Groom (Dimonka)
+  correggi(1851, { slots: 1 }); // Mercury Riser [1] (Item Changes)
+  correggi(1426, { bonuses: [] }); // 3D Glasses: nessun bonus (rAthena e Thrice)
 
   // bonus 100: cure ricevute, da Heal e Sanctuary
   // Love Guard (Benevolent Guardian), tolto da Thrice ma ancora usato dal codice per il +3% a
@@ -235,15 +312,10 @@ function applyUaroHeadgearBonuses() {
     equipType: 51, attackOrDefense: 0, slots: 0, weight: 10, requiredLevel: 70, name: "Yin Yang Earrings",
     bonuses: [{ id: 5188, value: 10 }, { id: 5187, value: 5 }, { id: 5189, value: 5 }],
   });
-  // combinazione con l'Hot-Blooded Headband (357), come quelle di w_SE in item.js
-  var yinYangCombo = nuovo({
-    equipType: 100, attackOrDefense: 0, slots: 0, weight: 0, requiredLevel: 0, name: "Yin Yang Earrings & Hot-Blooded Headband",
-    bonuses: [{ id: 5187, value: 5 }, { id: 5189, value: 5 }, { id: 5289, value: 3 }, { id: 5290, value: 3 }],
-  });
-  w_SE.push([yinYangCombo, 357, yinYang, "NULL"]);
-  SE_MAXnum = w_SE.length - 1;
-  itemData[357].bonuses.push({ id: BONUSID.GEAR_SET_ID, value: SE_MAXnum });
-  itemData[yinYang].bonuses.push({ id: BONUSID.GEAR_SET_ID, value: SE_MAXnum });
+  // combinazione con l'Hot-Blooded Headband (357)
+  combinazione("Yin Yang Earrings & Hot-Blooded Headband", [357, yinYang], [
+    { id: 5187, value: 5 }, { id: 5189, value: 5 }, { id: 5289, value: 3 }, { id: 5290, value: 3 },
+  ]);
 
   // Kraken Card (mantello): FLEE +10, resistenza a tutti gli elementi +25%, Hiding livello 1 (220,
   // 22 come la Smokie Card)
@@ -282,6 +354,118 @@ function applyUaroHeadgearBonuses() {
   // 1379 nel motore, 6895 in @mi). Mostro normale, attacco in mischia (Range 1), senza skill note
   aggiungiMostro(["Garling", RACEID.UNDEAD, ELEMENTID.UNDEAD_1, SIZEID.SMALL, 48, 5800, 42, 38, 35, 46, 32, 420, 620, 22, 18, 2300, 1600, 0, 0, 0]);
 
+  // Niflheim Dungeon, negozio di Casper (Item Changes; pesi da Thrice). Mantelli [0/1]: lo slot lo
+  // aggiunge Endora. jobMask 4001: tutte le Trans; 155: High Priest, High Wizard, Champion,
+  // Scholar, Soul Linker, Ninja. I bonus a +7 e +9 sono in applyUaroHeadgearBonuses. Mancano, da
+  // chiarire con uno screen: Manteau of Outlaw, Giant Helm, Giant Boots
+  MANTEAU_FIGHTER_UARO = nuovo({
+    equipType: 62, attackOrDefense: 5, slots: "0/1", weight: 40, requiredLevel: 90, name: "Manteau of Fighter", jobMask: 4001,
+    description: "<b>[Refine Rate 7~10]</b><br>Melee physical damage +5%",
+    bonuses: resistenze(60, 10).concat([{ id: BONUSID.FLEE, value: 20 }]),
+  });
+  MANTEAU_DEFENDER_UARO = nuovo({
+    equipType: 62, attackOrDefense: 6, slots: "0/1", weight: 40, requiredLevel: 90, name: "Manteau of Defender", jobMask: 4001,
+    description: "<b>[Refine Rate 7~10]</b><br>Melee and ranged physical damage taken -10%",
+    bonuses: resistenze(60, 10).concat([{ id: BONUSID.MDEF, value: 5 }]),
+  });
+  MANTEAU_MAGICIAN_UARO = nuovo({
+    equipType: 62, attackOrDefense: 4, slots: "0/1", weight: 40, requiredLevel: 90, name: "Manteau of Magician", jobMask: 155,
+    description: "<b>[Refine Rate 7~10]</b><br>All skills' After-cast Delay -10%",
+    bonuses: resistenze(60, 10).concat([{ id: BONUSID.MATK_PERCENT, value: 5 }]),
+  });
+  // Shell of Resistance: su uaRO e' un altro oggetto, stesso id nel gioco (2132)
+  correggi(SHELL_OF_RESISTANCE_UARO, {
+    attackOrDefense: 4, slots: 1, weight: 150, requiredLevel: 90, name: "Shell of Resistance", jobMask: 4001,
+    description: "<b>[Refine Rate 7~10]</b><br>[Stone Curse] and [Critical Wounds] resistance +40%<br><b>[Refine Rate 9~10]</b><br>[Stone Curse] and [Critical Wounds] resistance +50%",
+    bonuses: resistenze(61, 15),
+  });
+  // Necromancer's Hood (Dimonka). 200: occupa anche il copricapo medio
+  nuovo({
+    equipType: 50, attackOrDefense: 2, slots: 0, weight: 10, requiredLevel: 10, name: "Necromancer's Hood",
+    description: "Occupies upper and middle headgear.<br>When receiving physical damage, 5% chance to cast [Dark Strike] Lvl 5.",
+    bonuses: [{ id: 200, value: 1 }],
+  });
+
+  // Natale 2026, Snow Merchant (wiki, Christmas Event 2026; peso da Thrice). Le skill lanciate da
+  // sole restano nella descrizione. 152 e 154: resistenza a Freeze e Blind
+  function festivo(nome, posto, difesa, bonus, descrizione) {
+    return nuovo({ equipType: posto, attackOrDefense: difesa, slots: 0, weight: 10, requiredLevel: 0, name: nome, description: descrizione || "", bonuses: bonus });
+  }
+  var santa = [
+    festivo("Festive Santa Hat", 50, 3, [{ id: BONUSID.MDEF, value: 2 }], "Small chance to cast [Blessing] Lvl 10 or [Heal] Lvl 3 on yourself when attacking."),
+    festivo("Festive Santa Beard", 52, 0, [{ id: BONUSID.RESIST_BRUTE_PERCENT, value: 5 }]),
+    festivo("Festive Stocking Boots", 63, 7, [
+      { id: BONUSID.LUK, value: 2 }, { id: BONUSID.MDEF, value: 1 },
+      { id: BONUSID.HP_RECOVERY_PERCENT, value: 10 }, { id: BONUSID.SP_RECOVERY_PERCENT, value: 10 },
+    ], "Small chance to cast [Quagmire] Lvl 3 when hit."),
+    festivo("Festive Musicbox", 64, 0, [], "Enables the use of [Christmas Carol] Lvl 1."),
+  ];
+  var rudolph = [
+    festivo("Festive Rudolph Hairband", 50, 0, [], "Small chance to cast [Increase AGI] Lvl 5 on yourself when attacking."),
+    festivo("Festive Rudolph Nose", 52, 0, [{ id: 154, value: 30 }], "Monsters may drop a [Cookie Bag]."),
+    festivo("Festive Silver Ring", 64, 0, [{ id: BONUSID.LUK, value: 1 }]),
+  ];
+  var snowman = [
+    festivo("Festive Snowman Hat", 50, 4, [
+      { id: BONUSID.STR, value: 1 }, { id: BONUSID.INT, value: 1 }, { id: BONUSID.MDEF, value: 3 },
+      { id: BONUSID.RESIST_WATER_PERCENT, value: 7 },
+    ]),
+    festivo("Festive Candy Cane", 52, 0, [{ id: BONUSID.SP, value: 5 }]),
+    festivo("Festive Gold Ring", 64, 0, [{ id: BONUSID.LUK, value: 1 }]),
+  ];
+  var frost = [
+    festivo("Festive Winter Hat", 50, 3, [{ id: 152, value: 10 }]),
+    festivo("Festive Ice Ear Wings", 51, 0, [{ id: BONUSID.LUK, value: 1 }], "Small chance to cast [Cold Bolt] Lvl 5 when hit."),
+    festivo("Snowflake Mantle", 62, 3, [{ id: BONUSID.MDEF, value: 3 }, { id: BONUSID.RESIST_WATER_PERCENT, value: 5 }]),
+  ];
+  combinazione("Festive Santa Hat & Festive Santa Beard", santa.slice(0, 2), [
+    { id: BONUSID.HP_PERCENT, value: 3 }, { id: BONUSID.SP_PERCENT, value: 3 },
+  ]);
+  combinazione("Festive Santa Set", santa, [
+    { id: BONUSID.HP_PERCENT, value: 4 }, { id: BONUSID.SP_PERCENT, value: 4 }, { id: BONUSID.ALL_STATS, value: 1 },
+  ], "[Blessing] Lvl 3 and [Increase AGI] Lvl 3.");
+  combinazione("Festive Rudolph Set", rudolph, [
+    { id: BONUSID.ASPD, value: 3 }, { id: BONUSID.CRIT, value: 5 },
+  ], "Carrots heal twice as much.");
+  combinazione("Festive Snowman Set", snowman, [
+    { id: BONUSID.MATK_PERCENT, value: 3 }, { id: BONUSID.RESIST_WATER_PERCENT, value: 10 }, { id: 152, value: 50 },
+  ]);
+  combinazione("Festive Frost Set", frost, [
+    { id: BONUSID.HP_PERCENT, value: 5 }, { id: BONUSID.DEF, value: 3 },
+    { id: BONUSID.RESIST_WATER_PERCENT, value: 10 }, { id: 152, value: 40 },
+  ]);
+
+  // Carte di Niflheim Dungeon, dal calcolatore di Thrice (23/12/2026). I numeri da 584 a 591 sono
+  // gli stessi di Thrice: un suo link non puo' caricare una carta per un'altra. Gan Ceann, da lui
+  // 583 (qui Garling), sta in fondo. 170 e 176: danno magico su Formless e Demon
+  var raffinata = "<b>[Refine Rate 7~10]</b><br>";
+  var lancio = "<b>For each refine level of the upper headgear:</b><br>Casting Time -1%<br>" + raffinata;
+  CARTE_NIFLHEIM_UARO.brutalMurderer = aggiungiCarta(1, "Brutal Murderer", raffinata + "Deal +5% ATK based damage against [Medium] size monsters.", [BONUSID.ATK, 15, BONUSID.MEDIUM_DMG_PERCENT, 15]);
+  CARTE_NIFLHEIM_UARO.ghostCube = aggiungiCarta(7, "Ghost Cube", "<b>If equipped by a [Novice] class job:</b><br>ATK +5%<br>MaxHP +500<br><b>[Lude Gal Card equipped]</b><br>Physical attacks have a 1% chance to nullify the weapon size penalty for 7 seconds (not simulated).", []);
+  CARTE_NIFLHEIM_UARO.ludeGal = aggiungiCarta(7, "Lude Gal", "<b>If equipped by a [Novice] class job:</b><br>MATK +5%<br>MaxSP +250", []);
+  CARTE_NIFLHEIM_UARO.disguiser = aggiungiCarta(2, "Disguiser", raffinata + "Melee physical damage +5%", [BONUSID.HIT, 10]);
+  CARTE_NIFLHEIM_UARO.grote = aggiungiCarta(2, "Grote", lancio + "MDEF +5<br>MATK based damage taken from [Small] size monsters -5%", [BONUSID.CAST_TIME_PERCENT, 5]);
+  CARTE_NIFLHEIM_UARO.pierrotzoist = aggiungiCarta(2, "Pierrotzoist", lancio + "[Ghost] element magic damage +10%", [BONUSID.CAST_TIME_PERCENT, 5]);
+  CARTE_NIFLHEIM_UARO.blueMoonLoliRuri = aggiungiCarta(2, "Blue Moon Loli Ruri", lancio + "Your healing skills +5%", [BONUSID.CAST_TIME_PERCENT, 5]);
+  CARTE_NIFLHEIM_UARO.deathWitch = aggiungiCarta(6, "Death Witch", "All skills' SP cost +50% (not simulated).", [BONUSID.MATK_PERCENT, 10, 170, 50, 176, 50]);
+  CARTE_NIFLHEIM_UARO.ganCeann = aggiungiCarta(1, "Gan Ceann", raffinata + "Deal +5% ATK based damage against [Large] size monsters.", [BONUSID.ATK, 15, BONUSID.LARGE_DMG_PERCENT, 15]);
+
+  // Resistenza agli elementi da un id di bonus (60 Neutral, 61 Water...) fino a 69, Undead
+  function resistenze(da, valore) {
+    for (var out = [], id = da; id <= 69; id++) out.push({ id: id, value: valore });
+    return out;
+  }
+
+  // Un bonus che vale con tutti gli oggetti dati insieme, come quelli di w_SE in item.js
+  function combinazione(nome, oggetti, bonus, descrizione) {
+    var id = nuovo({ equipType: 100, attackOrDefense: 0, slots: 0, weight: 0, requiredLevel: 0, name: nome, description: descrizione || "", bonuses: bonus });
+    w_SE.push([id].concat(oggetti, ["NULL"]));
+    SE_MAXnum = w_SE.length - 1;
+    oggetti.forEach(function (oggetto) {
+      itemData[oggetto].bonuses.push({ id: BONUSID.GEAR_SET_ID, value: SE_MAXnum });
+    });
+  }
+
   // Un mostro nuovo in fondo a m_Monster, nei campi di monster.js dal nome (1) a quello che dice
   // se attacca a distanza (20); HIT e FLEE (21, 22) come li calcola monster.js, nessuna skill.
   // Rifa' l'ordine alfabetico dell'elenco (v_MonsterSort)
@@ -300,15 +484,18 @@ function applyUaroHeadgearBonuses() {
   }
 
   // Una carta nuova in fondo a m_Card e nell'elenco del suo posto (m_CardSort[posto]) in ordine
-  // alfabetico, dopo la prima voce (nessuna carta). Restituisce il suo id
+  // alfabetico, dopo la prima voce (nessuna carta). Le carte delle armi (1) stanno anche nell'elenco
+  // 0, quello del primo slot, che ha in piu' le Element Stone. Restituisce il suo id
   function aggiungiCarta(posto, nome, descrizione, bonus) {
     var id = m_Card.length;
     m_Card.push([id, posto, nome, descrizione].concat(bonus, [0]));
-    var elenco = m_CardSort[posto];
-    var dove = elenco.findIndex(function (altro, k) {
-      return k > 0 && (altro == "NULL" || m_Card[altro][2].localeCompare(nome) > 0);
+    (posto == 1 ? [0, 1] : [posto]).forEach(function (k) {
+      var elenco = m_CardSort[k];
+      var dove = elenco.findIndex(function (altro, i) {
+        return i > 0 && (altro == "NULL" || m_Card[altro][2].localeCompare(nome) > 0);
+      });
+      elenco.splice(dove, 0, id);
     });
-    elenco.splice(dove, 0, id);
     return id;
   }
 })();

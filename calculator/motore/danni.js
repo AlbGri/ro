@@ -2077,7 +2077,9 @@ function riduzioniSubite(d) {
   if (nemicoDaLontano()) {
     riduci(d, bonusValues[78]);
     if (SkillSearch(SKILLID.GUNSLINGERS_PANIC)) riduci(d, 20);
-  }
+  } else if (n_B_rangedMAtk == 0) riduci(d, bonusValues[BONUSID.RESIST_MELEE_PERCENT]);
+  if (n_B_rangedMAtk != 0 && targetData[4] == SIZEID.SMALL)
+    riduci(d, bonusValues[BONUSID.RESIST_SMALL_MAGIC_PERCENT]);
   if ((targetData[20] || c.B_AtkRange.value == 2) && c.B_AtkRange.value != 1) {
     if (n_A_Buf2[15]) riduci(d, 5 + 15 * n_A_Buf2[15]);
     if (n_A_Buf6[3]) riduci(d, 75);
@@ -2565,7 +2567,9 @@ function getMagicElementDamageBonus() {
           n_A_Equip[5] == EQUIPID.FORBIDDEN_GRIMOIRE &&
           n_A_LEFT_REFINE >= 7
         ? 20
-        : 0;
+        : n_A_Weapon_element == 8
+          ? bonusValues[BONUSID.GHOST_MAGIC_DMG_PERCENT]
+          : 0;
 }
 function canMagnusExorcismusHitTarget(skill) {
   return skill == SKILLID.MAGNUS_EXORCISMUS

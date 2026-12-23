@@ -1437,6 +1437,60 @@ function Buf7SW(e) {
             },
           ],
         },
+        // uaRO: evento Natale 2026 (wiki, Christmas Event 2026)
+        {
+          titolo: "Christmas 2026",
+          voci: [
+            {
+              campo: "A7_Skill52",
+              tipo: "checkbox",
+              etichetta:
+                '<span class="name">Frosty Winter Cookie<span class="nametext">ATK +5%</span></span>',
+            },
+            {
+              campo: "A7_Skill53",
+              tipo: "checkbox",
+              etichetta:
+                '<span class="name">Flora Cookie<span class="nametext">MATK +5%</span></span>',
+            },
+            {
+              campo: "A7_Skill54",
+              tipo: "checkbox",
+              etichetta:
+                '<span class="name">Frosty Snow Cookie<span class="nametext">HIT +15</span></span>',
+            },
+            {
+              campo: "A7_Skill56",
+              tipo: "checkbox",
+              etichetta:
+                '<span class="name">Festi Cookie<span class="nametext">ASPD +5%</span></span>',
+            },
+            {
+              campo: "A7_Skill57",
+              tipo: "checkbox",
+              etichetta:
+                '<span class="name">Peppermint Edge<span class="nametext">CRIT +20</span></span>',
+            },
+            {
+              campo: "A7_Skill58",
+              tipo: "checkbox",
+              etichetta:
+                '<span class="name">Hot Cocoa<span class="nametext">Casting Time -10%</span></span>',
+            },
+            {
+              campo: "A7_Skill59",
+              tipo: "checkbox",
+              etichetta:
+                '<span class="name">Spiced Gingerbread<span class="nametext">ATK based damage against [Demon] race +5%</span></span>',
+            },
+            {
+              campo: "A7_Skill60",
+              tipo: "checkbox",
+              etichetta:
+                '<span class="name">Warming Bonfire<span class="nametext">ATK +15, MATK +15</span></span>',
+            },
+          ],
+        },
         {
           titolo: "Elemental Resist Pot.",
           voci: [
@@ -1560,6 +1614,14 @@ function Buf7SW(e) {
     c.A7_Skill49.checked = n_A_Buf7[49];
     c.A7_Skill50.checked = n_A_Buf7[50];
     c.A7_Skill51.checked = n_A_Buf7[51];
+    c.A7_Skill52.checked = n_A_Buf7[52];
+    c.A7_Skill53.checked = n_A_Buf7[53];
+    c.A7_Skill54.checked = n_A_Buf7[54];
+    c.A7_Skill56.checked = n_A_Buf7[56];
+    c.A7_Skill57.checked = n_A_Buf7[57];
+    c.A7_Skill58.checked = n_A_Buf7[58];
+    c.A7_Skill59.checked = n_A_Buf7[59];
+    c.A7_Skill60.checked = n_A_Buf7[60];
   } else {
     chiudiPannello("SP_SIEN05");
     var _;

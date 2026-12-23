@@ -127,6 +127,7 @@ const ESATTE = {
   "(primary enchant)": "(incantamento principale)",
   "(layer 2: stat)": "(livello 2: statistica)",
   "(layer 3: stat)": "(livello 3: statistica)",
+  "Christmas 2026": "Natale 2026",
   "(no ASPD potion/item)": "(nessuna pozione di ASPD)",
   "(no Mega Resist Potion)": "(nessuna Mega Resist Potion)",
   "(no HP Increase Potion)": "(nessuna HP Increase Potion)",

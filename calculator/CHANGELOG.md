@@ -2,6 +2,16 @@
 
 Le versioni della pagina `calculator/`.
 
+## [1.33] - 2026-12-23
+
+- Niflheim Dungeon: Manteau of Fighter, Manteau of Defender e Manteau of Magician, con e senza slot, e le carte Gan Ceann, Brutal Murderer, Ghost Cube, Lude Gal, Disguiser, Grote, Pierrotzoist, Blue Moon Loli Ruri e Death Witch. Manteau of Outlaw, Giant Helm e Giant Boots arriveranno quando i loro valori saranno confermati
+- Natale 2026: i 13 oggetti Festive del Snow Merchant con i bonus dei set, e un gruppo nuovo in "Cibo, pozioni di velocità e altri oggetti" con i biscotti e gli altri consumabili dell'evento che cambiano statistiche o danni
+- Shell of Resistance è quella rifatta da uaRO, con 1 slot, DEF 4, resistenza del 15% a tutti gli elementi tranne Neutral e resistenza a Stone Curse da +7. Prima c'era la versione vecchia, che dava il 20% e rifletteva i colpi
+- Fortified Dagger segue la patch del 10 novembre. A +7 dà ASPD +5% e a +9 ignora il 10% della MDEF, al posto degli HP
+- Aggiunto Necromancer's Hood
+- Mitra ha DEF 3, MDEF +5 e livello 90, e la indossa solo l'High Priest. Purple Cowboy Hat ha DEF 4, Blush of Groom DEF 0 e Mercury Riser 1 slot; 3D Glasses non dà più bonus
+- Fra le resistenze di "Altre informazioni" ci sono anche quella ai colpi corpo a corpo e quella alla magia dei mostri di taglia Small
+
 ## [1.32] - 2026-12-23
 
 - La skill data da una carta o da un oggetto, per esempio Magnum Break di Marine Sphere, resta scelta riaprendo una build salvata o un link, ricaricando la pagina, importando da un altro calcolatore e nella build A del confronto. Prima tornava l'attacco normale, perché la correzione della 1.18 valeva solo per le pergamene e per le armi

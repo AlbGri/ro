@@ -587,6 +587,14 @@ var ALTRE_INFO = {
         "<td class='right'><b>" +
         bonusValues[78] +
         "</b> % vs</td><td><b>Long-range attacks</b></td></tr>";
+      r +=
+        "<tr><td class='right'><b>" +
+        bonusValues[BONUSID.RESIST_SMALL_MAGIC_PERCENT] +
+        "</b> % vs</td><td class='data'><b>Small size (magic)</b></td>";
+      r +=
+        "<td class='right'><b>" +
+        bonusValues[BONUSID.RESIST_MELEE_PERCENT] +
+        "</b> % vs</td><td><b>Melee attacks</b></td></tr>";
       r += "</table>";
       scrivi("A_KakutyouData", r);
     },

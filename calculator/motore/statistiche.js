@@ -315,7 +315,9 @@ function leggiPannelli() {
         "A_SpeedPOT",
         serieCampi("A7_Skill", 36, 42),
         0,
-        serieCampi("A7_Skill", 44, 51),
+        serieCampi("A7_Skill", 44, 54),
+        0,
+        serieCampi("A7_Skill", 56, 60),
       ),
     );
   }
@@ -355,7 +357,7 @@ function elementoDelCorpo() {
 function sommaBonus() {
   var gruppi = [
     [1, BONUSID.WEAPON_SIZE_PENALTY],
-    [BONUSID.DMG_NEUTRAL_PHYSICAL_MAGIC_PERCENT, BONUSID.MELEE_DMG_PERCENT],
+    [BONUSID.DMG_NEUTRAL_PHYSICAL_MAGIC_PERCENT, BONUSID.RESIST_SMALL_MAGIC_PERCENT],
     [290, 339],
   ];
   for (const [da, a] of gruppi)
@@ -443,11 +445,12 @@ function bonusDaRaffinamento() {
     if (n_A_Weapon_refine >= 7) bonusValues[BONUSID.ATK] += 20;
     if (n_A_Weapon_refine >= 9) bonusValues[BONUSID.RANGED_ATK_PERCENT] += 10;
   }
+  // uaRO: Fortified Dagger: ASPD e MDEF ignorata al posto degli HP (patch del 10/11/2026)
   if (EQUIPID.FORTIFIED_DAGGER == n_A_Equip[0]) {
-    if (n_A_Weapon_refine >= 7) bonusValues[BONUSID.HP_PERCENT] += 5;
+    if (n_A_Weapon_refine >= 7) bonusValues[BONUSID.ASPD] += 5;
     if (n_A_Weapon_refine >= 9) {
       bonusValues[BONUSID.MATK_PERCENT] += 5;
-      bonusValues[BONUSID.HP_PERCENT] += 10;
+      bonusValues[295] += 10;
     }
   }
   if (EQUIPID.ILLUSION_WING_SHURIKEN == n_A_Equip[0] && n_A_Weapon_refine >= 9)
@@ -2498,6 +2501,9 @@ function JobEquipItemSearch(l, A) {
   if (l == 152) return n_A_JOB != 41 && n_A_JOB != 42 && m_JobEquip[n_A_JOB].includes(1) ? 1 : 0;
   if (l == 153) return n_A_JOB == 23 || n_A_JOB == 29 ? 1 : 0;
   if (l == 154) return [24, 28, 30, 31].includes(n_A_JOB) ? 1 : 0;
+  // uaRO: Manteau of Magician (Item Changes): High Priest, High Wizard, Champion, Scholar, Soul
+  // Linker, Ninja
+  if (l == 155) return [23, 25, 29, 32, 43, 44].includes(n_A_JOB) ? 1 : 0;
   if (l >= 4e3 && l <= 4999) {
     if (((l -= 4e3), n_A_JOB > 40)) return 1;
     if (n_Reborn != 1) return 0;

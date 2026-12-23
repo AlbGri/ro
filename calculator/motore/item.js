@@ -30405,7 +30405,7 @@ const itemData = [
     name: "Fortified Dagger (UARO)",
     extraInfo: 0,
     description:
-      "Been discovered before began to emerge.<br><b>[Refine Rate 7~10]</b><br>INT +5<br>Max HP +5%<br><b>[Refine Rate 9~10]</b><br>Additional MATK +5%<br>Max HP +10%",
+      "Been discovered before began to emerge.<br><b>[Refine Rate 7~10]</b><br>INT +5<br>ASPD +5%<br><b>[Refine Rate 9~10]</b><br>Additional MATK +5%<br>On all monsters, ignore 10% MDEF",
     bonuses: [{ id: BONUSID.MATK_PERCENT, value: 20 }],
   },
   {
