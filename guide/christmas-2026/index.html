@@ -174,6 +174,7 @@ h3 small { font: .9rem var(--sans); color: var(--muted); margin-left: 6px; }
       <li data-en="Snow Flowers and Ice Cookies are bound to the account and move between your characters through your Kafra storage. The guild storage and the cart do not take them.">Snow Flower e Ice Cookie sono legati all'account e si spostano fra i tuoi personaggi con il tuo storage della Kafra. Lo storage di gilda e il carrello non li accettano.</li>
       <li data-en="Clicking a /navi copies it, then you paste it in the game chat. The ticks are saved only in this browser.">Cliccando un /navi lo copi, poi lo incolli nella chat del gioco. Le spunte restano salvate solo in questo browser.</li>
     </ul>
+    <p class="avviso" id="regalo" data-en="Log in on 1 January after 01:00 (Rome) to get the login gift. If you were already online, log out and back in after a few minutes.">Entra in gioco il 1° gennaio dopo l'01:00 (Roma) per avere il regalo di login. Se eri già collegato, esci e rientra dopo qualche minuto.</p>
     <div class="cruscotto">
       <div class="scheda">
         <span class="etichetta" data-en="Your next chapter">Il tuo prossimo capitolo</span>
@@ -181,6 +182,7 @@ h3 small { font: .9rem var(--sans); color: var(--muted); margin-left: 6px; }
         <span id="prossimo-nota"></span>
         <ul class="pallini" id="pallini" aria-hidden="true"></ul>
         <span class="tenue" id="pallini-testo"></span>
+        <div class="tenue" id="fine"></div>
       </div>
       <div class="scheda">
         <span class="etichetta" data-en="Next invasion in Prontera">Prossima invasione a Prontera</span>
@@ -489,11 +491,14 @@ const $ = (id) => document.getElementById(id);
 // Spunte: capitoli e password con la data del server in cui sono state messe, le attivita' solo per oggi.
 const CHIAVE = "ragnarok-natale/stato";
 let stato = { capitoli: {}, password: {}, giorno: "", oggi: {} };
-try {
-  stato = { ...stato, ...JSON.parse(localStorage.getItem(CHIAVE)) };
-} catch {
-  // Dati illeggibili: si riparte senza spunte.
-}
+// Si rilegge prima di mostrare e di scrivere: un'altra scheda puo' aver cambiato le spunte.
+const leggi = () => {
+  try {
+    stato = { ...stato, ...JSON.parse(localStorage.getItem(CHIAVE)) };
+  } catch {
+    // Dati illeggibili: restano le spunte che la pagina ha gia'.
+  }
+};
 const salva = () => {
   try {
     localStorage.setItem(CHIAVE, JSON.stringify(stato));
@@ -567,9 +572,12 @@ const ROMA = { timeZone: "Europe/Rome" };
 const LOCALE = tr("it-IT", "en-GB");
 const formatoGiorno = new Intl.DateTimeFormat(LOCALE, { ...ROMA, weekday: "long", day: "numeric", month: "long" });
 const formatoOra = new Intl.DateTimeFormat(LOCALE, { ...ROMA, hour: "2-digit", minute: "2-digit" });
+const formatoData = new Intl.DateTimeFormat(LOCALE, { ...ROMA, day: "numeric", month: "long" });
 const ROMA_TESTO = tr("(Roma)", "(Rome)");
+const conArticolo = (data) => /^(8|11) /.test(data) ? `l'${data}` : `il ${data.replace(/^1 /, "1° ")}`;
 
 function aggiorna() {
+  leggi();
   const oggi = dataServer();
   if (stato.giorno !== oggi) {
     stato.giorno = oggi;
@@ -599,13 +607,21 @@ function aggiorna() {
     const dove = c.inizio ? T(c.inizio) : `${tr("A", "In")} ${T(c.luogo)}.`;
     let quando = "";
     if (p === 1) quando = tr("Si apre appena finisci il prologo.", "It opens as soon as you finish the prologue.");
-    else if (p > 1 && stato.capitoli[p - 1] === oggi) quando = tr("Si apre dopo l'01:00 (Roma).", "It opens after 01:00 (Rome).");
+    else if (p > 1 && stato.capitoli[p - 1] === oggi) quando = tr(`Se hai finito il capitolo ${CAPITOLI[p - 1].num} oggi, si apre dopo l'01:00 (Roma).`, `If you finished chapter ${CAPITOLI[p - 1].num} today, it opens after 01:00 (Rome).`);
     $("prossimo-nota").textContent = `${dove} ${quando}`.trim();
   }
   $("pallini").innerHTML = CAPITOLI.slice(1).map((c, i) =>
     `<li class="${stato.capitoli[i + 1] ? "fatto" : i + 1 === p ? "prossimo" : ""}"></li>`).join("");
   const fatti = CAPITOLI.slice(1).filter((c, i) => stato.capitoli[i + 1]).length;
   $("pallini-testo").textContent = tr(`Capitoli fatti: ${fatti} di 12`, `Chapters done: ${fatti} of 12`);
+  // Il primo che manca si puo' fare oggi, o domani se quello prima e' spuntato oggi. Prologo e capitolo 1 stanno nello stesso giorno.
+  const restano = 12 - fatti;
+  const giorni = restano - (p > 1 && stato.capitoli[p - 1] === oggi ? 0 : 1);
+  const fine = formatoData.format(Date.parse(`${oggi}T12:00Z`) + giorni * 24 * 60 * 60 * 1000);
+  $("fine").textContent = restano > 1 ? tr(`Con un capitolo al giorno finisci entro ${conArticolo(fine)}.`, `At one chapter a day, you finish by ${fine}.`) : "";
+
+  // Tolto e non nascosto: la copia per Discord legge anche gli elementi nascosti.
+  if (oggi > "2027-01-01") $("regalo")?.remove();
 
   const adesso = Date.now();
   const inizio = prossimaInvasione(adesso);
@@ -617,6 +633,7 @@ function aggiorna() {
 document.addEventListener("change", (event) => {
   const el = event.target;
   const data = dataServer();
+  leggi();
   if (el.dataset.capitolo) {
     if (el.checked) stato.capitoli[el.dataset.capitolo] = data;
     else delete stato.capitoli[el.dataset.capitolo];
@@ -747,6 +764,7 @@ aggiorna();
 // La pagina resta aperta mentre si gioca: invasione, attivita' di oggi e capitolo si aggiornano da soli.
 setInterval(aggiorna, 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) aggiorna(); });
+window.addEventListener("storage", aggiorna);
 </script>
 </body>
 </html>
