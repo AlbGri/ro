@@ -397,7 +397,7 @@ dialog textarea { width: 100%; min-height: 260px; padding: 10px; border: 1px sol
 </dialog>
 
 <script>
-const GUIDE_VERSION = "10.6";
+const GUIDE_VERSION = "10.7";
 const STORAGE_KEY = "uaro-nw-guide";
 
 const QUESTS = {
@@ -1130,9 +1130,9 @@ const PHASES = [
         d: "Scorte per tutto il percorso. Le Fly Wing servono soprattutto sui campi di El Dicastes. Le Blue Gemstone servono a chi apre i Warp Portal, una per portale: 20-30 bastano. Se le hai, una Green Butterfly Wing (Lighthalzen) e una Red Butterfly Wing (Rachel) ti risparmiano due viaggi lunghi nella fase 1.",
         en: { h: "Fly Wing, Butterfly Wing, HP and SP potions, Blue Gemstone", d: "Supplies for the whole route. The Fly Wings are needed above all on the El Dicastes fields. The Blue Gemstones are for whoever opens the Warp Portals, one per portal: 20-30 are enough. If you have them, a Green Butterfly Wing (Lighthalzen) and a Red Butterfly Wing (Rachel) save you two long trips in phase 1." } },
       { id: "0.04", q: ["NS"], h: "20 Strong Vine dai giocatori",
-        d: "Per New Surroundings: le porti a Diego (step 5.01). Si trovano facilmente in vendita. Gli Ordinary Branch invece si prendono solo dagli alberi di spl_fild02 (step 3.04).",
+        d: "Per New Surroundings: le porti a Diego (step 5.01). Si trovano facilmente in vendita. Gli Ordinary Branch invece prendili dagli alberi di spl_fild02 (step 3.04), perché dai giocatori costano circa 100.000 zeny l'uno.",
         copy: [{ label: "Cerca chi vende Strong Vine", items: ["@ws 6041"] }],
-        en: { h: "20 Strong Vine from players", d: "For New Surroundings: you bring them to Diego (step 5.01). They are easy to find on sale. The Ordinary Branch instead can only be taken from the trees of spl_fild02 (step 3.04).", copy: ["Find who sells Strong Vine"] } },
+        en: { h: "20 Strong Vine from players", d: "For New Surroundings: you bring them to Diego (step 5.01). They are easy to find on sale. Take the Ordinary Branch from the trees of spl_fild02 (step 3.04) instead, because players sell them for about 100,000 zeny each.", copy: ["Find who sells Strong Vine"] } },
       { id: "0.05", q: ["CAT"], h: "Per il contratto Cat Hand: 200 Fresh Fish, 20 Fish Tail e 550.000 zeny",
         d: "Il contratto, che firmi allo step 2.01 e vale per tutto l'account, dà save al campo, storage e teletrasporti tra campo, Manuk, Splendide, El Dicastes e città di Midgard: fa risparmiare molto tempo.\nI Fresh Fish li vendono i Tool Dealer delle città a 250 zeny l'uno (50.000 in tutto), per esempio quello di Prontera (/navi). Le Fish Tail cercale dai giocatori.",
         navi: ["prt_in 126/76"],
@@ -1326,17 +1326,17 @@ const PHASES = [
         navi: ["mid_camp 264/263","mid_campin 295/128"],
         en: { h: "Diego, then Lucas", d: "Diego gives you 5 Chocolate Pie and takes you into the barracks, on your bed, where the wake-up message appears. If it does not appear, get off the bed and back on: without it, Lucas does not talk to you.\nLucas is next to the bed (second /navi): choose «Dangerous way?», the first entry." } },
       { id: "5.04", q: ["NS"], h: "Lugen, poi Marian",
-        d: "Lugen ti dà una Chocolate Pie e ti manda da Marian, che ti dà 3 Supply Box.",
+        d: "Parla prima con Lugen: ti dà una Chocolate Pie e ti manda da Marian, che ti dà 3 Supply Box. Se Marian non te li dà, libera almeno 100 di peso o torna da Lugen.",
         navi: ["mid_camp 261/284","mid_camp 222/283"],
-        en: { h: "Lugen, then Marian", d: "Lugen gives you a Chocolate Pie and sends you to Marian, who gives you 3 Supply Box." } },
+        en: { h: "Lugen, then Marian", d: "Talk to Lugen first: he gives you a Chocolate Pie and sends you to Marian, who gives you 3 Supply Box. If she does not give them to you, free at least 100 weight or go back to Lugen." } },
       { id: "5.05", q: ["NS"], h: "Lugen, poi il primo box a Jan",
-        d: "Jan ti dà una Chocolate Pie.",
+        d: "Prima torna da Lugen: senza, Jan non prende il box. Jan ti dà una Chocolate Pie.",
         navi: ["mid_camp 261/284","mid_camp 162/298"],
-        en: { h: "Lugen, then the first box to Jan", d: "Jan gives you a Chocolate Pie." } },
+        en: { h: "Lugen, then the first box to Jan", d: "Go back to Lugen first: otherwise Jan does not take the box. Jan gives you a Chocolate Pie." } },
       { id: "5.06", q: ["NS"], h: "Lugen, poi il secondo box a Gerard oltre il ponte ovest",
-        d: "Gerard ti dà una Chocolate Pie.",
+        d: "Dopo Jan torna da Lugen: senza, Gerard non prende il box. Gerard ti dà una Chocolate Pie.",
         navi: ["mid_camp 261/284","mid_camp 30/168"],
-        en: { h: "Lugen, then the second box to Gerard beyond the west bridge", d: "Gerard gives you a Chocolate Pie." } },
+        en: { h: "Lugen, then the second box to Gerard beyond the west bridge", d: "After Jan go back to Lugen: otherwise Gerard does not take the box. Gerard gives you a Chocolate Pie." } },
       { id: "5.07", q: ["NS"], h: "Lugen: il terzo box va ad Alberto",
         d: "Lo consegni nello step 5.08, appena fuori dal campo.",
         navi: ["mid_camp 261/284"],
@@ -1865,18 +1865,18 @@ const PHASES = [
   },
   {
     id: "11", branch: "nest", title: "Report: consegne finali", where: "Prontera, Lighthalzen, Rachel, campo",
-    intro: "Porta una copia dell'Expedition Report a ciascuno dei tre ufficiali e torna da Hibba Agip: il Report completato serve per Guardian of Yggdrasil (fase 12). Nessuno dei tre fa scelte e l'ordine delle consegne è libero.\nGiro più corto, con il save al campo: Prontera con il Warp Portal sul memo, Lighthalzen con il Warpra fino a Juno e l'airship, Rachel con il Warp Portal sul memo di ra_temple, ritorno al campo con una Butterfly Wing. Paghi solo il tratto fino a Lighthalzen.",
-    en: { title: "Report: final turn-ins", where: "Prontera, Lighthalzen, Rachel, camp", intro: "Bring a copy of the Expedition Report to each of the three officers and go back to Hibba Agip: the completed Report is needed for Guardian of Yggdrasil (phase 12). None of the three has choices and the order of the turn-ins is free.\nShortest round, with the save at the camp: Prontera with the Warp Portal to the memo, Lighthalzen with the Warpra to Juno and the airship, Rachel with the Warp Portal to the ra_temple memo, back to the camp with a Butterfly Wing. You only pay the stretch to Lighthalzen." },
+    intro: "Porta una copia dell'Expedition Report a ciascuno dei tre ufficiali e torna da Hibba Agip: il Report completato serve per Guardian of Yggdrasil (fase 12). Nessuno dei tre fa scelte e l'ordine delle consegne è libero.\nGiro più corto, con il save al campo: Prontera con il Warp Portal sul memo, Lighthalzen con una Green Butterfly Wing (le altre strade sono nello step 11.02), Rachel con il Warp Portal sul memo di ra_temple, ritorno al campo con una Butterfly Wing. Paghi solo il tratto fino a Lighthalzen.",
+    en: { title: "Report: final turn-ins", where: "Prontera, Lighthalzen, Rachel, camp", intro: "Bring a copy of the Expedition Report to each of the three officers and go back to Hibba Agip: the completed Report is needed for Guardian of Yggdrasil (phase 12). None of the three has choices and the order of the turn-ins is free.\nShortest round, with the save at the camp: Prontera with the Warp Portal to the memo, Lighthalzen with a Green Butterfly Wing (the other ways are in step 11.02), Rachel with the Warp Portal to the ra_temple memo, back to the camp with a Butterfly Wing. You only pay the stretch to Lighthalzen." },
     steps: [
       { id: "11.01", q: ["REP"], h: "Laur nel castello di Prontera",
         d: "Dal campo vai con il Warp Portal sul memo di Prontera: il castello è a nord della città (primo /navi). Laur, l'aiutante del ministro, prende una copia del report: nessuna scelta.",
         navi: ["prontera 156/360","prt_castle 88/165"],
         en: { h: "Laur in Prontera castle", d: "From the camp go with the Warp Portal to the Prontera memo: the castle is north of the town (first /navi). Laur, the minister's aide, takes a copy of the report: no choices." } },
       { id: "11.02", q: ["REP"], h: "Gerhart al banco del Rekenber HQ a Lighthalzen",
-        d: "Prende una copia del report: nessuna scelta. Il Rekenber HQ è l'edificio dove ti sei registrato nella fase 1 (terzo /navi).",
-        navi: ["prontera 160/191","yuno 53/212","lighthalzen 101/246","lhz_in01 110/174"],
-        tip: "Da Prontera a Lighthalzen: torna al Warpra (primo /navi), fatti portare a Juno e prendi l'airship (secondo /navi). Più veloce con una Green Butterfly Wing, o direttamente con il Warpra se hai sbloccato il Bio Laboratory. A Lighthalzen il /memo non funziona.",
-        en: { h: "Gerhart at the counter of the Rekenber HQ in Lighthalzen", d: "He takes a copy of the report: no choices. The Rekenber HQ is the building where you registered in phase 1 (third /navi).", tip: "From Prontera to Lighthalzen: go back to the Warpra (first /navi), have him take you to Juno and take the airship (second /navi). Faster with a Green Butterfly Wing, or directly with the Warpra if you have unlocked the Bio Laboratory. In Lighthalzen the /memo does not work." } },
+        d: "Prende una copia del report: nessuna scelta. Il Rekenber HQ è l'edificio dove ti sei registrato nella fase 1 (secondo /navi).",
+        navi: ["yuno 53/212","lighthalzen 101/246","lhz_in01 110/174"],
+        tip: "Da Prontera a Lighthalzen il modo più veloce è una Green Butterfly Wing, o il Warpra se hai sbloccato il Bio Laboratory. Altrimenti vai a Juno con le Kafra, passando da Geffen e Aldebaran, e lì prendi l'airship (primo /navi). A Lighthalzen il /memo non funziona.",
+        en: { h: "Gerhart at the counter of the Rekenber HQ in Lighthalzen", d: "He takes a copy of the report: no choices. The Rekenber HQ is the building where you registered in phase 1 (second /navi).", tip: "From Prontera to Lighthalzen the fastest way is a Green Butterfly Wing, or the Warpra if you have unlocked the Bio Laboratory. Otherwise go to Juno with the Kafra, through Geffen and Aldebaran, and take the airship there (first /navi). In Lighthalzen the /memo does not work." } },
       { id: "11.03", q: ["REP"], h: "Nuria davanti all'ingresso del tempio di Rachel",
         d: "Da Lighthalzen apri il Warp Portal sul memo di ra_temple (step 1.10): Nuria è sulla stessa mappa. Prende l'ultima copia: nessuna scelta.",
         navi: ["ra_temple 122/174"],
@@ -1957,8 +1957,8 @@ const PHASES = [
     id: "Q4", branch: "nest", opt: true, page: "altre", title: "Nidhoggur's Nest", where: "Istanza nel dungeon dello Yggdrasil",
     sum: "Premi: l'MVP Nidhoggur's Shadow, 10 Manuk Coin ed EXP",
     when: "Dopo lo step 12.12, con un party di almeno 2 persone collegate, tutte di livello 70 o più. Ogni membro deve aver fatto Guardian of Yggdrasil fino allo step 12.12.",
-    intro: "Dentro avete 4 ore. Su uaRO il Nest si fa una volta a settimana per account: il limite si azzera il lunedì alle 00:00 dell'ora del server, che è due ore indietro rispetto a quella italiana (da noi le 02:00). Sullo stesso PC si può fare fino a 6 volte, con account diversi. Entrate quando siete pronti a finire.\nAlcuni mostri usano Waterball e Frost Driver: meglio resistenza all'acqua e un'armatura che eviti il congelamento.\nAl cancello si arriva come nello step 12.12: Warpra fino al dungeon, portale a est, Strange Device. Non ancora provata su uaRO: se qualcosa non torna, scrivilo nella nota dello step.",
-    en: { title: "Nidhoggur's Nest", where: "Instance in the Yggdrasil dungeon", sum: "Rewards: the MVP Nidhoggur's Shadow, 10 Manuk Coin and EXP", when: "After step 12.12, with a party of at least 2 people online, all level 70 or higher. Each member must have done Guardian of Yggdrasil up to step 12.12.", intro: "Inside you have 4 hours. On uaRO the Nest can be done once a week per account: the limit resets on Monday at 00:00 server time, which is two hours behind Italian time (02:00 in Italy). On the same PC it can be done up to 6 times, with different accounts. Go in when you are ready to finish.\nSome monsters use Waterball and Frost Driver: water resistance and an armor that prevents freezing are better.\nYou get to the gate as in step 12.12: Warpra to the dungeon, portal to the east, Strange Device. Not yet tried on uaRO: if something does not add up, write it in the step's note." },
+    intro: "Dentro avete 4 ore. Su uaRO il Nest si fa una volta a settimana per account: il limite si azzera il lunedì alle 00:00 dell'ora del server, cioè all'01:00 in Italia (alle 02:00 con l'ora legale). Sullo stesso PC si può fare fino a 6 volte, con account diversi. Entrate quando siete pronti a finire.\nAlcuni mostri usano Waterball e Frost Driver: meglio resistenza all'acqua e un'armatura che eviti il congelamento.\nAl cancello si arriva come nello step 12.12: Warpra fino al dungeon, portale a est, Strange Device. Non ancora provata su uaRO: se qualcosa non torna, scrivilo nella nota dello step.",
+    en: { title: "Nidhoggur's Nest", where: "Instance in the Yggdrasil dungeon", sum: "Rewards: the MVP Nidhoggur's Shadow, 10 Manuk Coin and EXP", when: "After step 12.12, with a party of at least 2 people online, all level 70 or higher. Each member must have done Guardian of Yggdrasil up to step 12.12.", intro: "Inside you have 4 hours. On uaRO the Nest can be done once a week per account: the limit resets on Monday at 00:00 server time, that is 01:00 in Italy (02:00 during daylight saving time). On the same PC it can be done up to 6 times, with different accounts. Go in when you are ready to finish.\nSome monsters use Waterball and Frost Driver: water resistance and an armor that prevents freezing are better.\nYou get to the gate as in step 12.12: Warpra to the dungeon, portal to the east, Strange Device. Not yet tried on uaRO: if something does not add up, write it in the step's note." },
     steps: [
       { id: "Q4.01", q: ["NEST"], opt: true, h: "Il party leader parla con lo Yggdrasil Gatekeeper",
         d: "Prima di partire ognuno scrive @instanceinfo in chat: dice se questa settimana può ancora entrare nel Nest.\nCon il party al cancello, il leader sceglie «Please allow me to enter.», la prima voce: il Gatekeeper crea il Nest.\nPoi tutti, leader compreso, riparlano con il Gatekeeper e scelgono «I want to go in.».\nSe invece chiede dove sono gli altri servitori, nel party non ci sono almeno 2 persone collegate, o qualcuno è sotto il livello 70.",

@@ -2,6 +2,12 @@
 
 Le versioni della guida `new-world/index.html`. Il numero è quello scritto in testa a ogni export delle note.
 
+## [10.7] - 2026-12-27
+
+- Fase 11 e step 11.02: per andare a Lighthalzen la guida mandava a Juno con il Warpra, che non ci porta. Ora indica la Green Butterfly Wing, oppure le Kafra e l'airship
+- Step 5.04, 5.05 e 5.06: si torna da Lugen prima di ogni consegna, e la guida dice cosa fare se Marian non dà i Supply Box
+- Nidhoggur's Nest: il limite settimanale si azzera all'01:00 italiana, alle 02:00 con l'ora legale
+
 ## [10.6] - 2026-12-27
 
 - Spunte e note non si perdono più quando la guida è aperta in due schede, né tornando indietro con il browser. Le schede aperte si aggiornano da sole

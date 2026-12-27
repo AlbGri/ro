@@ -127,7 +127,7 @@ const singolare = t => t.toLowerCase().replace(/\^[0-9a-f]{6}/g, "").replace(/['
 const fonti = singolare(fs.readdirSync(FONTI).filter(f => /\.(txt|yml)$/.test(f))
   .map(f => fs.readFileSync(path.join(FONTI, f), "utf8")).concat(Object.values(g.QUESTS).map(q => q.name)).join("\n"));
 // Parole con la maiuscola che non sono nomi del gioco: inizi di frase, giorni, sigle.
-const PAROLE_EN = new Set(("A All Also An Answer Any Are Ask At Back Before Both Bring Buy Can Check Choose Click Close " +
+const PAROLE_EN = new Set(("A After All Also An Answer Any Are Ask At Back Before Both Bring Buy Can Check Choose Click Close " +
   "Come Could Do Don Done Each Either Enter Even Every Exchanges Follow For Fourth From Get Give Go Has Have He Help Here How HP If " +
   "In Is It Italy Just Keep Kill Leave Look Make Many May Monday Most Must Neither Nest No Not Note Now On Once One Only Open " +
   "Optional Phase Pick Portals Put Read Rightmost Same Save Select Sell She Shortest Should Skip Sliding SP Step Steps " +
