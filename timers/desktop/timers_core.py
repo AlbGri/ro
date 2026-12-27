@@ -8,6 +8,7 @@ testabile senza interfaccia grafica.
 from __future__ import annotations
 
 import ctypes
+import hashlib
 import io
 import itertools
 import json
@@ -28,7 +29,7 @@ from functools import lru_cache
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
-__version__ = "1.7.1"
+__version__ = "1.8.0"
 
 log = logging.getLogger(__name__)
 
@@ -44,22 +45,29 @@ CATEGORY_RENAMES = {"Mostro": "MVP", "MvP": "MVP"}
 
 MAX_ARCHIVE = 200
 
-# Tetto alla colonna Bip della versione web: due cifre, e a un bip ogni 15
-# secondi sono gia' 25 minuti.
+# Tetto alla colonna Bip: due cifre, e a un bip ogni 15 secondi sono gia' 25
+# minuti.
 MAX_BEEPS = 99
+# Un anno. Con una durata enorme la fine cade oltre l'anno 9999, che Python non
+# sa rappresentare: un timer cosi' nel file dati bloccherebbe l'apertura.
+MAX_MINUTES = 365 * 24 * 60
 # Come nel sito: chi non ha scelto vede l'italiano.
 LANGUAGES = ("it", "en")
 DEFAULT_LANGUAGE = "it"
 
 # Un HH:MM inserito a mano che cade oltre questo margine nel futuro viene letto
-# come "ieri": serve per le uccisioni a cavallo della mezzanotte.
-FUTURE_TOLERANCE = timedelta(hours=12)
+# come "ieri": si scrive l'ora di un fatto gia' successo, spesso della sera prima.
+FUTURE_TOLERANCE = timedelta(hours=2)
 
 TIME_RE = re.compile(r"^([0-1]?[0-9]|2[0-3])[:.]([0-5][0-9])(?:[:.]([0-5][0-9]))?$")
 DURATION_HM_RE = re.compile(r"(\d+)\s*[h:]\s*(\d{1,2})")
 DURATION_H_RE = re.compile(r"(\d+(?:\.\d+)?)\s*h")
 BEEPS_RE = re.compile(r"[0-9]+")
 GEOMETRY_RE = re.compile(r"^(\d+)x(\d+)(?:\+(-?\d+)\+(-?\d+))?$")
+
+# Valori delle API di Windows.
+ERROR_ALREADY_EXISTS = 183
+SW_RESTORE = 9
 
 # Quanti pixel della finestra devono restare dentro lo schermo perche' la barra
 # del titolo sia ancora afferrabile con il mouse.
@@ -172,8 +180,8 @@ def parse_minutes(text: str) -> float | None:
         text: Testo inserito dall'utente: "190", "90,5", "1h30", "3:10".
 
     Returns:
-        I minuti come float, oppure None se il testo non e' una durata valida
-        o non e' positivo.
+        I minuti come float, oppure None se il testo non e' una durata valida,
+        non e' positivo o supera MAX_MINUTES.
     """
     text = text.strip().lower().replace(",", ".")
     if not text:
@@ -191,7 +199,7 @@ def parse_minutes(text: str) -> float | None:
                 value = float(text)
             except ValueError:
                 return None
-    return value if value > 0 else None
+    return value if 0 < value <= MAX_MINUTES else None
 
 
 def parse_beeps(value: object) -> int:
@@ -390,6 +398,46 @@ def play_beep(volume: int) -> None:
     threading.Thread(target=worker, daemon=True).start()
 
 
+def claim_single_instance(data_file: Path) -> bool:
+    """Prenota il file dati per questo processo, finche' resta aperto.
+
+    Due finestre sullo stesso file si cancellerebbero i timer a vicenda. Copie in
+    cartelle diverse hanno dati diversi e possono stare aperte insieme.
+
+    Args:
+        data_file: File dati dell'applicazione che si sta aprendo.
+
+    Returns:
+        False se il file e' gia' in uso. Fuori da Windows sempre True.
+    """
+    if not sys.platform.startswith("win"):
+        return True
+    digest = hashlib.sha256(str(data_file.resolve()).lower().encode("utf-8")).hexdigest()
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    # Il mutex non si chiude: lo libera Windows alla fine del processo, anche
+    # dopo un arresto forzato.
+    kernel32.CreateMutexW(None, False, f"RagnarokTimers-{digest}")
+    return ctypes.get_last_error() != ERROR_ALREADY_EXISTS
+
+
+def show_window(title: str) -> None:
+    """Porta davanti la finestra con quel titolo, anche se e' ridotta a icona.
+
+    Note:
+        Ha effetto solo su Windows; altrove non fa nulla.
+    """
+    if not sys.platform.startswith("win"):
+        return
+    user32 = ctypes.windll.user32
+    user32.FindWindowW.restype = ctypes.c_void_p
+    hwnd = ctypes.c_void_p(user32.FindWindowW(None, title))
+    if not hwnd:
+        return
+    if user32.IsIconic(hwnd):
+        user32.ShowWindow(hwnd, SW_RESTORE)
+    user32.SetForegroundWindow(hwnd)
+
+
 def flash_taskbar(window_id: int, count: int = 8) -> None:
     """Fa lampeggiare l'icona nella barra delle applicazioni.
 
@@ -454,9 +502,7 @@ class Timer:
         dmin: Durata minima prima dell'apertura della finestra.
         dmax: Durata massima, oltre la quale la finestra e' chiusa.
         sound: False se questo timer non deve emettere allarmi sonori.
-        beeps: Quante volte suona al massimo l'allarme nella versione web. Qui
-            le ripetizioni le decidono le impostazioni: il campo si conserva
-            per non perderlo nel file condiviso.
+        beeps: Quante volte suona al massimo l'allarme.
         acked: True se l'utente ha preso atto dell'allarme.
         alerts_sent: Quanti allarmi sono gia' stati emessi.
         next_alert: Istante del prossimo allarme, None se non programmato.
@@ -618,11 +664,15 @@ class Timer:
         except (TypeError, ValueError):
             log.warning("Voce del file dati scartata, durata non valida: %r", payload)
             return None
-        if dmin <= 0:
-            log.warning("Voce del file dati scartata, durata non positiva: %r", payload)
-            return None
         if dmax < dmin:
             dmin, dmax = dmax, dmin
+        if not 0 < dmin <= dmax <= MAX_MINUTES:
+            log.warning("Voce del file dati scartata, durata fuori misura: %r", payload)
+            return None
+        try:
+            alerts_sent = int(payload.get("alerts_sent", 0))
+        except (TypeError, ValueError):
+            alerts_sent = 0
 
         return cls(
             name=str(payload.get("name", "Timer")),
@@ -634,7 +684,7 @@ class Timer:
             sound=bool(payload.get("sound", True)),
             beeps=parse_beeps(payload.get("beeps")),
             acked=bool(payload.get("acked", payload.get("notified", False))),
-            alerts_sent=int(payload.get("alerts_sent", 0)),
+            alerts_sent=alerts_sent,
         )
 
 
@@ -907,7 +957,7 @@ class TimerStore:
             try:
                 with open(candidate, "r", encoding="utf-8") as handle:
                     data = json.load(handle)
-            except (OSError, json.JSONDecodeError):
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
                 log.warning("File dati illeggibile: %s", candidate, exc_info=True)
                 continue
             if isinstance(data, dict):

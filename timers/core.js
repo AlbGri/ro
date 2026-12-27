@@ -9,7 +9,7 @@
  * epoch, le durate `dmin` e `dmax` sono minuti.
  */
 
-export const VERSION = "1.7.1";
+export const VERSION = "1.8.0";
 export const DATA_VERSION = 5;
 
 export const DEFAULT_CATEGORIES = ["MVP", "Quest"];
@@ -30,8 +30,8 @@ export const MINUTE = 60_000;
 export const HOUR = 60 * MINUTE;
 
 // Un HH:MM inserito a mano che cade oltre questo margine nel futuro viene letto
-// come "ieri": serve per le uccisioni a cavallo della mezzanotte.
-export const FUTURE_TOLERANCE = 12 * HOUR;
+// come "ieri": si scrive l'ora di un fatto gia' successo, spesso della sera prima.
+export const FUTURE_TOLERANCE = 2 * HOUR;
 
 const TIME_RE = /^([0-1]?[0-9]|2[0-3])[:.]([0-5][0-9])(?:[:.]([0-5][0-9]))?$/;
 const DURATION_HM_RE = /^(\d+)\s*[h:]\s*(\d{1,2})$/;

@@ -3,13 +3,18 @@
 from __future__ import annotations
 
 import json
-from datetime import timedelta
+import subprocess
+import sys
+from datetime import datetime, timedelta
+from pathlib import Path
 
 import pytest
 
+import timers_core
 from timers_core import (
     DATA_VERSION,
     MAX_ARCHIVE,
+    MAX_MINUTES,
     Preset,
     Settings,
     Timer,
@@ -74,6 +79,13 @@ def test_parse_minutes_formati_non_validi(text):
     assert parse_minutes(text) is None
 
 
+@pytest.mark.parametrize("text", ["inf", "nan", "1e300", "99999999999", "9999h", "525601"])
+def test_parse_minutes_oltre_un_anno_rifiutati(text):
+    """Con una durata enorme la data esce dal calendario e l'app non si riapre."""
+    assert parse_minutes(text) is None
+    assert parse_minutes("525600") == MAX_MINUTES
+
+
 @pytest.mark.parametrize(
     "text,expected",
     [
@@ -114,21 +126,35 @@ def test_local_at_orario_recente_resta_nel_passato():
     assert local_at(due_ore_fa.hour, due_ore_fa.minute) < now
 
 
-def test_local_at_orario_serale_registrato_dopo_mezzanotte():
-    """Un orario oltre 12 ore nel futuro vale come ieri, non come oggi.
+@pytest.mark.parametrize(
+    "adesso,scritta,giorno",
+    [
+        ("00:05", "23:50", 27),
+        ("08:00", "19:30", 27),
+        ("15:00", "23:30", 27),
+        ("20:00", "23:00", 27),
+        ("20:00", "22:01", 27),
+        ("20:00", "22:00", 28),
+        ("20:00", "21:30", 28),
+        ("20:00", "19:59", 28),
+        ("23:30", "00:30", 28),
+    ],
+)
+def test_local_at_oltre_due_ore_nel_futuro_vale_ieri(monkeypatch, adesso, scritta, giorno):
+    """Orologio fermo al 28/12/2026, stessi casi di core.test.mjs.
 
-    Senza questa regola un'uccisione delle 23:50 registrata alle 00:05
-    partirebbe fra quasi 24 ore invece che 15 minuti fa.
+    Con l'orologio vero l'esito dipenderebbe dall'ora in cui si lanciano i test.
     """
-    now = now_local()
-    lontano = now + timedelta(hours=13)
-    assert local_at(lontano.hour, lontano.minute) < now
+    fermo = datetime(2026, 12, 28, *map(int, adesso.split(":")))
 
+    class Orologio(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return fermo
 
-def test_local_at_permette_programmazione_a_breve():
-    now = now_local()
-    fra_un_ora = now + timedelta(hours=1)
-    assert local_at(fra_un_ora.hour, fra_un_ora.minute) > now
+    monkeypatch.setattr(timers_core, "datetime", Orologio)
+    ora, minuti = map(int, scritta.split(":"))
+    assert local_at(ora, minuti) == datetime(2026, 12, giorno, ora, minuti).astimezone()
 
 
 def test_local_at_conserva_i_secondi():
@@ -515,6 +541,65 @@ def test_ripiego_sul_backup_se_il_file_e_corrotto(store):
     riletto = TimerStore(path=store.path)
     assert riletto.load() is True
     assert len(riletto.timers) == 1
+
+
+def test_ripiego_sul_backup_con_byte_non_utf8(store):
+    store.add(make_timer())
+    store.save()
+    store.save()
+    store.path.write_bytes(store.path.read_bytes().replace(b"Atroce", b"Atro\xff"))
+
+    ricaricato = TimerStore(path=store.path)
+    assert ricaricato.load() is True
+    assert [timer.name for timer in ricaricato.timers.values()] == ["Atroce"]
+
+
+@pytest.mark.parametrize("valore", [None, "molti", [1]])
+def test_contatore_degli_allarmi_rovinato_vale_zero(valore):
+    timer = Timer.from_dict(dict(make_timer().to_dict(), alerts_sent=valore))
+    assert timer is not None and timer.alerts_sent == 0
+
+
+@pytest.mark.parametrize("campo", ["duration_min_minutes", "duration_max_minutes"])
+@pytest.mark.parametrize("valore", [99_999_999_999, float("inf"), float("nan")])
+def test_durata_fuori_misura_nel_file_scartata(campo, valore):
+    assert Timer.from_dict(dict(make_timer().to_dict(), **{campo: valore})) is None
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="il controllo c'e' solo su Windows")
+def test_una_sola_finestra_per_file_dati(tmp_path):
+    """Il file e' occupato finche' vive il processo che lo ha preso, anche se ucciso."""
+    dati = tmp_path / "ragnarok_timers.json"
+    codice = (
+        "import sys; from pathlib import Path; from timers_core import claim_single_instance; "
+        "print(claim_single_instance(Path(sys.argv[1])), flush=True); sys.stdin.read()"
+    )
+
+    def apri(percorso: Path) -> tuple[subprocess.Popen, str]:
+        processo = subprocess.Popen(
+            [sys.executable, "-c", codice, str(percorso)], stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, text=True, cwd=Path(timers_core.__file__).parent,
+        )
+        return processo, processo.stdout.readline().strip()
+
+    aperti = []
+    try:
+        for percorso, atteso in (
+            (dati, "True"), (dati, "False"), (tmp_path / "altra" / dati.name, "True")
+        ):
+            processo, esito = apri(percorso)
+            aperti.append(processo)
+            assert esito == atteso
+        for processo in aperti[:2]:
+            processo.kill()
+            processo.wait()
+        processo, esito = apri(dati)
+        aperti.append(processo)
+        assert esito == "True"
+    finally:
+        for processo in aperti:
+            processo.kill()
+            processo.communicate()
 
 
 def test_file_assente_non_e_un_errore(store):

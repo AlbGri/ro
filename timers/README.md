@@ -18,8 +18,8 @@ Ogni timer ha una durata minima e una massima, che diventano due orari: `Spawn` 
 | Fase | Colore riga | `Manca` |
 |---|---|---|
 | Prima di `Spawn` | colore della categoria | quanto manca a `Spawn` |
-| Fra `Spawn` e `Spawn max` | giallo, puo' gia' essere apparso | quanto manca a `Spawn max` |
-| Dopo `Spawn max` | rosso | da quanto e' passato, poi `-` |
+| Fra `Spawn` e `Spawn max` | giallo, può già essere apparso | quanto manca a `Spawn max` |
+| Dopo `Spawn max` | rosso | da quanto è passato, poi `-` |
 
 Se lasci vuoto il campo `Max` il timer diventa un countdown classico a durata fissa. La colonna `Spawn max` mostra `-` e la riga diventa rossa alla scadenza.
 
@@ -27,15 +27,15 @@ La lista si riordina da sola, con prima le finestre aperte in ordine di chiusura
 
 ## Versione web
 
-I file in questa cartella sono l'applicazione web, in HTML, CSS e JavaScript, senza framework ne' passaggi di build. GitHub Pages li serve cosi' come sono all'indirizzo `ro.albgri.com/timers/`. E' una PWA, installabile sulla schermata iniziale e utilizzabile offline. Il vecchio indirizzo `albgri.github.io/ro/timers/` funziona ancora, ma i timer salvati li' restano li', e per spostarli si usano `Backup dei dati` e `Ripristina da backup`.
+I file in questa cartella sono l'applicazione web, in HTML, CSS e JavaScript, senza framework né passaggi di build. GitHub Pages li serve così come sono all'indirizzo `ro.albgri.com/timers/`. È una PWA, installabile sulla schermata iniziale e utilizzabile offline. Il vecchio indirizzo `albgri.github.io/ro/timers/` funziona ancora, ma i timer salvati lì restano lì, e per spostarli si usano `Backup dei dati` e `Ripristina da backup`.
 
-I dati stanno in `localStorage`, quindi restano nel browser che li ha scritti. Non c'e' sincronizzazione fra dispositivi e cancellare i dati del sito cancella i timer. Il formato e' pero' identico a quello dell'applicazione desktop, e i comandi `Backup dei dati` e `Ripristina da backup` del menu ⚙ in alto a destra spostano i timer da una all'altra.
+I dati stanno in `localStorage`, quindi restano nel browser che li ha scritti. Non c'è sincronizzazione fra dispositivi e cancellare i dati del sito cancella i timer. Il formato è però identico a quello dell'applicazione desktop, e i comandi `Backup dei dati` e `Ripristina da backup` del menu ⚙ in alto a destra spostano i timer da una all'altra.
 
-Il layout e' unico. Su telefono ogni timer e' una scheda, e da 880px in su le stesse celle diventano le colonne della tabella.
+Il layout è unico. Su telefono ogni timer è una scheda, e da 880px in su le stesse celle diventano le colonne della tabella.
 
 Le scritte sono in italiano; il pulsante `EN` in alto, accanto all'⚙, le porta in inglese, e la scelta vale per tutto il sito. In italiano le colonne si chiamano `Suono`, `Bip`, `Nome`, `Mappa`, `Categoria`, `Ora`, `Spawn`, `Spawn max` e `Manca`; in inglese `Sound`, `Beeps`, `Name`, `Map`, `Category`, `Time`, `Spawn`, `Max. Spawn` e `Left`, come nell'applicazione desktop. I termini del gioco, come `Spawn` e `MVP`, restano in inglese.
 
-La colonna `Bip` dice quante volte suona l'allarme di quel timer, una ogni 15 secondi finche' la riga non viene toccata. Si scrive un numero da 1 a 99, e il campo vuoto vale 1. Il numero viaggia nel file dati (campo `beeps` del timer) e vale anche nell'applicazione desktop.
+La colonna `Bip` dice quante volte suona l'allarme di quel timer, una ogni 15 secondi finché la riga non viene toccata. Si scrive un numero da 1 a 99, e il campo vuoto vale 1. Il numero viaggia nel file dati (campo `beeps` del timer) e vale anche nell'applicazione desktop.
 
 Differenze rispetto al desktop, tutte volute:
 
@@ -43,45 +43,45 @@ Differenze rispetto al desktop, tutte volute:
 |---|---|
 | doppio clic su una cella per modificarla | un form unico, dal doppio clic o dal menu `⋮` |
 | conferma prima di rimuovere | rimozione immediata con `Annulla` nel messaggio |
-| `Ctrl+D`, `Ctrl+R` | `d`, `r`, piu' `n` per un timer nuovo. Nel browser quelle combinazioni sono gia' occupate |
+| `Ctrl+D`, `Ctrl+R` | `d`, `r`, più `n` per un timer nuovo. Nel browser quelle combinazioni sono già occupate |
 | colore di categoria per ordine di apparizione | colore derivato dal nome, uguale su ogni dispositivo |
 | allarme sonoro e lampeggio della barra | suono, notifica di sistema e titolo della scheda lampeggiante |
-| fuso orario di Windows | fuso scelto toccando l'orologio, perche' alcuni browser lo dichiarano sbagliato |
+| fuso orario di Windows | fuso scelto toccando l'orologio, perché alcuni browser lo dichiarano sbagliato |
 | lingua salvata nel file dati | lingua del sito, uguale per tutte le pagine |
 
 ### Fuso orario
 
-L'intestazione mostra un orologio con il fuso in uso, perche' Firefox con la protezione anti tracciamento, Tor e alcune VPN dichiarano UTC invece del fuso reale, e in quel caso ogni orario digitato viene collocato con ore di scarto. Il sintomo non e' evidente, perche' anche la rilettura usa il fuso sbagliato e le colonne `Ora` e `Spawn` restano coerenti fra loro. Lo rivela solo il contatore `Manca`.
+L'intestazione mostra un orologio con il fuso in uso, perché Firefox con la protezione anti tracciamento, Tor e alcune VPN dichiarano UTC invece del fuso reale, e in quel caso ogni orario digitato viene collocato con ore di scarto. Il sintomo non è evidente, perché anche la rilettura usa il fuso sbagliato e le colonne `Ora` e `Spawn` restano coerenti fra loro. Lo rivela solo il contatore `Manca`.
 
-Toccando l'orologio si sceglie la propria citta'. La scelta e' salvata su quel dispositivo e non viaggia con i dati esportati, perche' descrive dove ci si trova e non i timer. Cambiare fuso non sposta i timer gia' creati, e quelli inseriti con il fuso sbagliato vanno corretti a mano.
+Toccando l'orologio si sceglie la propria città. La scelta è salvata su quel dispositivo e non viaggia con i dati esportati, perché descrive dove ci si trova e non i timer. Cambiare fuso non sposta i timer già creati, e quelli inseriti con il fuso sbagliato vanno corretti a mano.
 
-Il pulsante `Installa` in alto compare solo quando l'applicazione non e' gia' installata: dove il browser lo permette apre l'installazione automatica, altrove mostra le istruzioni del sistema riconosciuto, perche' Safari non emette `beforeinstallprompt` e la voce resta nascosta nel menu di condivisione.
+Il pulsante `Installa` in alto compare solo quando l'applicazione non è già installata: dove il browser lo permette apre l'installazione automatica, altrove mostra le istruzioni del sistema riconosciuto, perché Safari non emette `beforeinstallprompt` e la voce resta nascosta nel menu di condivisione.
 
 Limiti del browser, da conoscere prima di affidarcisi:
 
-- **gli allarmi suonano solo con la pagina aperta**, perche' una PWA chiusa non puo' svegliarsi da sola senza un server che invii notifiche push
+- **gli allarmi suonano solo con la pagina aperta**, perché una PWA chiusa non può svegliarsi da sola senza un server che invii notifiche push
 - il suono parte solo dopo la prima interazione con la pagina, da cui il pulsante `Attiva avvisi`
-- su iPhone le notifiche funzionano solo se l'applicazione e' stata installata sulla schermata iniziale
+- su iPhone le notifiche funzionano solo se l'applicazione è stata installata sulla schermata iniziale
 
 ### Codice di accesso e pubblicazione
 
-Il codice di accesso e' quello del sito, uguale per tutti i servizi, e la pubblicazione riguarda il repository intero. Li descrive il [README alla radice](../README.md).
+Il codice di accesso è quello del sito, uguale per tutti i servizi, e la pubblicazione riguarda il repository intero. Li descrive il [README alla radice](../README.md).
 
 ## Applicazione desktop
 
-L'interfaccia e' in italiano; il pulsante `EN` in alto a destra la porta in inglese, e `IT` la riporta in italiano. La scelta resta nel file dati. Accanto c'e' l'orologio con i secondi, nel fuso orario di Windows.
+L'interfaccia è in italiano; il pulsante `EN` in alto a destra la porta in inglese, e `IT` la riporta in italiano. La scelta resta nel file dati. Accanto c'è l'orologio con i secondi, nel fuso orario di Windows.
 
 ### Colonne
 
 | Colonna | Contenuto |
 |---|---|
 | `Suono` | casella di spunta, attiva di default. Un clic la inverte: deselezionata, quel timer non emette allarmi |
-| `Bip` | quante volte suona l'allarme, una ogni 15 secondi finche' non selezioni la riga. Da 1 a 99, vuoto vale 1 |
+| `Bip` | quante volte suona l'allarme, una ogni 15 secondi finché non selezioni la riga. Da 1 a 99, vuoto vale 1 |
 | `Nome`, `Mappa`, `Categoria` | dati del timer. La categoria determina il colore della riga |
 | `Ora` | ora dell'uccisione |
-| `Spawn` | `Ora` piu' la durata minima |
-| `Spawn max` | `Ora` piu' la durata massima, `-` per i timer a durata fissa |
-| `Manca` | contatore verso la soglia corrente, negativo quando e' passata, `-` oltre le 24 ore dalla scadenza |
+| `Spawn` | `Ora` più la durata minima |
+| `Spawn max` | `Ora` più la durata massima, `-` per i timer a durata fissa |
+| `Manca` | contatore verso la soglia corrente, negativo quando è passata, `-` oltre le 24 ore dalla scadenza |
 
 ### Setup
 
@@ -98,11 +98,11 @@ L'applicazione usa solo la libreria standard: per eseguirla non serve installare
 
 Compila il form e premi `Aggiungi` o `Invio`:
 
-- **Nome, Mappa, Categoria**: campi con storico e completamento automatico. La categoria determina il colore della riga e per impostazione predefinita e' `MVP`.
-- **Ora**: ora dell'uccisione, `HH:MM` o `HH:MM:SS`. Se la lasci vuota parte da adesso. Un orario che risulterebbe oltre 12 ore nel futuro viene letto come "ieri", cosi' un'uccisione delle 23:50 registrata dopo mezzanotte non parte fra un giorno. Modificando la cella `Ora` il campo mostra anche i secondi; se non lo cambi, il timer resta dov'era.
-- **Min / Max**: durata della finestra in minuti. Accetta `190`, `90,5`, `1h30`, `3:10`. Lasciando `Max` vuoto il timer e' a durata fissa.
+- **Nome, Mappa, Categoria**: campi con storico e completamento automatico. La categoria determina il colore della riga e per impostazione predefinita è `MVP`.
+- **Ora**: ora dell'uccisione, `HH:MM` o `HH:MM:SS`. Se la lasci vuota parte da adesso. Un'ora che cade oltre 2 ore nel futuro viene letta come quella di ieri, così una quest finita alle 19:30 e segnata la mattina dopo parte dalla sera prima. Modificando la cella `Ora` il campo mostra anche i secondi; se non lo cambi, il timer resta dov'era.
+- **Min / Max**: durata della finestra in minuti. Accetta `190`, `90,5`, `1h30`, `3:10`, fino a un anno. Lasciando `Max` vuoto il timer è a durata fissa.
 
-Scrivendo un nome gia' usato, mappa, categoria e durate vengono compilate con i valori dell'ultima volta. I preset si imparano dai timer che crei. Non c'e' una tabella di respawn precaricata, perche' i tempi variano da server a server.
+Scrivendo un nome già usato, mappa, categoria e durate vengono compilate con i valori dell'ultima volta. I preset si imparano dai timer che crei. Non c'è una tabella di respawn precaricata, perché i tempi variano da server a server.
 
 #### Comandi
 
@@ -120,7 +120,7 @@ Scrivendo un nome gia' usato, mappa, categoria e durate vengono compilate con i 
 
 Selezionare una riga vale come "l'ho visto" e ferma la ripetizione dell'allarme senza spegnerlo per le volte successive; togliere la spunta a `Suono` lo disattiva stabilmente per quel timer.
 
-I timer restano nella lista finche' non li togli tu. `Togli gli scaduti` sposta nella sezione `archive` del file dati quelli con la finestra chiusa da almeno un'ora, e anche quello si annulla con `Ctrl+Z`.
+I timer restano nella lista finché non li togli tu. `Togli gli scaduti` sposta nella sezione `archive` del file dati quelli con la finestra chiusa da almeno un'ora, e anche quello si annulla con `Ctrl+Z`.
 
 ### Dati e impostazioni
 
@@ -128,7 +128,9 @@ I timer restano nella lista finche' non li togli tu. `Togli gli scaduti` sposta 
 
 `Ripristina da backup` prende dal file timer, storico, preset, archivio e volume; posizione della finestra, primo piano e lingua restano quelli del computer. Il backup del desktop si chiama `ragnarok_timers_backup.json`, per non sostituire per sbaglio il file dati se lo salvi accanto all'exe.
 
-Il salvataggio e' atomico e mantiene una copia `.bak`. Se il file principale risulta illeggibile, all'avvio i dati vengono recuperati dal backup. Gli errori finiscono in `ragnarok_timers.log`.
+Il salvataggio è atomico e mantiene una copia `.bak`. Se il file principale risulta illeggibile, all'avvio i dati vengono recuperati dal backup. Gli errori finiscono in `ragnarok_timers.log`.
+
+L'applicazione si apre una volta sola per file dati. Avviandola di nuovo torna davanti la finestra già aperta. Due copie in cartelle diverse hanno dati diversi e possono stare aperte insieme.
 
 ## Struttura
 
@@ -165,13 +167,13 @@ cd timers
 node --test tests_web/*.mjs
 ```
 
-Per provare le pagine serve un server locale, perche' i moduli JavaScript e il service worker non funzionano aprendo il file dal disco. Va avviato dalla radice del repository, perche' la pagina carica `gate.js` da li':
+Per provare le pagine serve un server locale, perché i moduli JavaScript e il service worker non funzionano aprendo il file dal disco. Va avviato dalla radice del repository, perché la pagina carica `gate.js` da lì:
 
 ```bash
 python -m http.server 8765
 ```
 
-L'applicazione e' su `http://localhost:8765/timers/`. Service worker e installazione richiedono `localhost` oppure HTTPS. Dall'indirizzo di rete locale in HTTP semplice la pagina si apre ma non si installa.
+L'applicazione è su `http://localhost:8765/timers/`. Service worker e installazione richiedono `localhost` oppure HTTPS. Dall'indirizzo di rete locale in HTTP semplice la pagina si apre ma non si installa.
 
 ## Build eseguibile
 
@@ -180,18 +182,18 @@ cd timers/desktop
 pyinstaller RagnarokTimers.spec --noconfirm
 ```
 
-L'eseguibile viene creato in `dist/RagnarokTimers/`. Il file dati viene scritto nella cartella dell'exe al primo salvataggio, cioe' appena aggiungi un timer o chiudi la finestra. La cartella si puo' quindi spostare o copiare mantenendo i timer.
+L'eseguibile viene creato in `dist/RagnarokTimers/`. Il file dati viene scritto nella cartella dell'exe al primo salvataggio, cioè appena aggiungi un timer o chiudi la finestra. La cartella si può quindi spostare o copiare mantenendo i timer.
 
 La build va lanciata da un environment conda con tkinter. Lo spec copia dalla cartella `Library/bin` dell'environment le DLL native che PyInstaller non rileva da solo (Tcl/Tk e libffi); se non le trova si ferma con un errore invece di produrre un eseguibile che non parte.
 
 Distribuzione:
 
 ```powershell
-Compress-Archive -Path "dist\RagnarokTimers\*" -DestinationPath "RagnarokTimers-v1.6.0-windows.zip"
+Compress-Archive -Path "dist\RagnarokTimers\*" -DestinationPath "RagnarokTimers-v1.8.0-windows.zip"
 ```
 
 Lo zip si pubblica come release del repository, con il tag `timers-v` seguito dalla versione. L'eseguibile pubblicato si scarica dalle [release](https://github.com/AlbGri/ro/releases); la home del sito e le impostazioni dei timer hanno un collegamento diretto allo zip, da aggiornare a ogni nuova release.
 
-## Compatibilita'
+## Compatibilità
 
-Sviluppato e testato su Windows 11. Su Linux l'allarme sonoro richiede `aplay` (pacchetto `alsa-utils`) e il lampeggio della barra delle applicazioni non e' disponibile.
+Sviluppato e testato su Windows 11. Su Linux l'allarme sonoro richiede `aplay` (pacchetto `alsa-utils`) e il lampeggio della barra delle applicazioni non è disponibile.

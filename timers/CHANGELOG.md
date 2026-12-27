@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.8.0] - 2026-12-27
+
+Nuova versione dell'applicazione per Windows, la prima dalla 1.6.0 e anche l'ultima. D'ora in poi correzioni e funzioni nuove arrivano solo nella versione web.
+
+- Un'ora che cade oltre 2 ore nel futuro viene letta come quella di ieri, nel web e nell'applicazione per Windows. Prima il limite era 12 ore, e una quest da un giorno finita alle 19:30 e segnata la mattina dopo suonava con un giorno di ritardo
+
+Solo nell'applicazione per Windows:
+
+- Colori scuri del sito, con il pulsante Aggiungi giallo e lo sfondo colorato per le righe aperte e scadute
+- Toccare la riga di un timer in attesa non spegne più il suo allarme, come nel web dalla 1.7.1
+- `Min` e `Max` accettano al massimo un anno. Prima un numero enorme fermava i conti alla rovescia e impediva all'applicazione di riaprirsi
+- Se il file dei dati ha caratteri rovinati, l'applicazione si apre con la copia di sicurezza
+- Avviandola una seconda volta torna davanti la finestra già aperta. Con due finestre i timer aggiunti in una potevano sparire
+- Le colonne `Spawn` e `Spawn max` sono giuste anche nella notte del cambio dell'ora
+
 ## [1.7.1] - 2026-12-27
 
 - Toccare la riga di un timer ancora in attesa non spegne più il suo allarme. Prima bastava un clic per non sentirlo all'apertura, e la riga non lo mostrava. Un tocco mentre suona lo ferma ancora

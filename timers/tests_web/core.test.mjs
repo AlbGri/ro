@@ -139,19 +139,26 @@ describe("orari HH:MM", () => {
     assert.ok(localAt(dueOreFa.getHours(), dueOreFa.getMinutes()) < now);
   });
 
-  it("legge come ieri un orario serale registrato dopo mezzanotte", () => {
-    // Senza questa regola un'uccisione delle 23:50 registrata alle 00:05
-    // partirebbe fra quasi 24 ore invece che 15 minuti fa.
-    const now = nowLocal();
-    const lontano = new Date(now + 13 * HOUR);
-    assert.ok(localAt(lontano.getHours(), lontano.getMinutes()) < now);
-  });
-
-  it("permette la programmazione a breve", () => {
-    const now = nowLocal();
-    const fraUnOra = new Date(now + HOUR);
-    assert.ok(localAt(fraUnOra.getHours(), fraUnOra.getMinutes()) > now);
-  });
+  // Orologio fermo al 28/12/2026: con quello vero l'esito dipende dall'ora in
+  // cui si lanciano i test. Stessi casi di test_core.py.
+  for (const [adesso, scritta, giorno] of [
+    ["00:05", "23:50", 27],
+    ["08:00", "19:30", 27],
+    ["15:00", "23:30", 27],
+    ["20:00", "23:00", 27],
+    ["20:00", "22:01", 27],
+    ["20:00", "22:00", 28],
+    ["20:00", "21:30", 28],
+    ["20:00", "19:59", 28],
+    ["23:30", "00:30", 28],
+  ]) {
+    it(`alle ${adesso} legge ${scritta} come del giorno ${giorno}`, (t) => {
+      const [ora, minuti] = adesso.split(":").map(Number);
+      t.mock.timers.enable({ apis: ["Date"], now: new Date(2026, 11, 28, ora, minuti) });
+      const { hour, minute } = parseHHMM(scritta);
+      assert.equal(localAt(hour, minute), new Date(2026, 11, giorno, hour, minute).getTime());
+    });
+  }
 });
 
 // ---------------------------------------------------------- fuso orario ----

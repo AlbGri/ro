@@ -21,6 +21,8 @@ from timers_core import (
     TimerState,
     TimerStore,
     __version__,
+    claim_single_instance,
+    default_data_file,
     flash_taskbar,
     format_duration,
     format_minutes,
@@ -32,22 +34,33 @@ from timers_core import (
     parse_minutes,
     play_beep,
     setup_logging,
+    show_window,
     virtual_screen_bounds,
 )
 
 log = logging.getLogger(__name__)
 
 APP_NAME = "RO Timers"
+WINDOW_TITLE = f"{APP_NAME} {__version__}"
 
-BG = "#1e1e1e"
-BG_ALT = "#2b2b2b"
-BG_HEAD = "#3a3a3a"
-BG_HOVER = "#4a4a4a"
-FG = "#e8e8e8"
-FG_MUTED = "#8a8a8a"
-ACCENT = "#4a7fb5"
-COLOR_OPEN = "#e5c07b"
-COLOR_CLOSED = "#cc3333"
+# Stile comune versione 2026-12-05.1, tema scuro. L'applicazione resta scura
+# anche con Windows in chiaro.
+BG = "#19171c"
+BG_ALT = "#232025"
+BG_HEAD = "#2b282e"
+FG = "#e7e7ee"
+FG_MUTED = "#a6a5af"
+LINE = "#3f3b44"
+ACCENT = "#f6eb61"
+ON_ACCENT = "#19171c"
+COLOR_ERROR = "#f2897e"
+
+# Stati delle righe, come nel tema scuro della versione web: i fondi sono il
+# colore dello stato al 16% e al 12% su BG_ALT, perche' Tk non ha trasparenze.
+COLOR_OPEN = "#e8a93c"
+COLOR_CLOSED = "#f08a72"
+BG_OPEN = "#433629"
+BG_CLOSED = "#3c2d2e"
 COLOR_PALETTE = ("#e07b39", "#3b82c4", "#4caf82", "#c9a227", "#a15fcb", "#d1495b")
 
 CAT_TAG_PREFIX = "cat::"
@@ -183,7 +196,7 @@ class TimerApp:
         self._after_id: str | None = None
         self._status_token = 0
 
-        root.title(f"{APP_NAME} {__version__}")
+        root.title(WINDOW_TITLE)
         root.geometry("860x600")
         root.minsize(760, 460)
         root.configure(bg=BG)
@@ -264,34 +277,51 @@ class TimerApp:
         )
         style.map(
             "Treeview",
-            background=[("selected", ACCENT)],
-            foreground=[("selected", "white")],
+            background=[("selected", LINE)],
+            foreground=[("selected", FG)],
         )
-        style.configure("Treeview.Heading", background=BG_HEAD, foreground=FG, borderwidth=0)
-        style.map("Treeview.Heading", background=[("active", BG_HOVER)])
         style.configure(
-            "Dark.TButton", background=BG_HEAD, foreground=FG, borderwidth=0, padding=(8, 4)
+            "Treeview.Heading", background=BG_HEAD, foreground=FG_MUTED, borderwidth=0
+        )
+        style.map("Treeview.Heading", background=[("active", LINE)])
+        # Il tema clam disegna il bordo con tre colori: quello esterno e i due
+        # dello smusso, qui uguali al fondo perche' non si vedano.
+        style.configure(
+            "Dark.TButton", background=BG_ALT, foreground=FG, borderwidth=1, padding=(8, 4),
+            bordercolor=LINE, lightcolor=BG_ALT, darkcolor=BG_ALT,
         )
         style.map(
             "Dark.TButton",
-            background=[("active", BG_HOVER), ("pressed", BG_ALT)],
-            foreground=[("disabled", "#777777")],
+            background=[("pressed", BG_HEAD), ("active", BG_ALT)],
+            bordercolor=[("active", FG_MUTED)],
         )
         style.configure(
-            "TCombobox", fieldbackground=BG_ALT, background=BG_HEAD, foreground=FG,
-            arrowcolor=FG, borderwidth=0,
+            "Primary.TButton", background=ACCENT, foreground=ON_ACCENT, borderwidth=1,
+            padding=(8, 4), bordercolor=ACCENT, lightcolor=ACCENT, darkcolor=ACCENT,
+            font=("Segoe UI", 9, "bold"),
         )
-        style.map("TCombobox", fieldbackground=[("readonly", BG_ALT)])
+        style.map("Primary.TButton", background=[("active", ACCENT)])
         style.configure(
-            "Vertical.TScrollbar", background=BG_HEAD, troughcolor=BG, borderwidth=0,
+            "TCombobox", fieldbackground=BG_ALT, background=BG_ALT, foreground=FG,
+            arrowcolor=FG, borderwidth=1, bordercolor=LINE, lightcolor=BG_ALT,
+            darkcolor=BG_ALT,
+        )
+        style.map(
+            "TCombobox",
+            fieldbackground=[("readonly", BG_ALT)],
+            background=[("active", BG_HEAD)],
+            bordercolor=[("focus", ACCENT)],
+        )
+        style.configure(
+            "Vertical.TScrollbar", background=LINE, troughcolor=BG, borderwidth=0,
             arrowcolor=FG,
         )
 
         for option, value in (
             ("background", BG_ALT),
             ("foreground", FG),
-            ("selectBackground", ACCENT),
-            ("selectForeground", "white"),
+            ("selectBackground", LINE),
+            ("selectForeground", FG),
         ):
             self.root.option_add(f"*TCombobox*Listbox.{option}", value)
 
@@ -309,7 +339,8 @@ class TimerApp:
         self.max_entry = self._form_entry(form, "Max", 5, width=7)
 
         ttk.Button(
-            form, text=self.tr("Aggiungi", "Add"), style="Dark.TButton", command=self.add_timer
+            form, text=self.tr("Aggiungi", "Add"), style="Primary.TButton",
+            command=self.add_timer,
         ).grid(row=1, column=6, padx=(8, 2))
 
         hints = (
@@ -365,8 +396,8 @@ class TimerApp:
         scrollbar.grid(row=0, column=1, sticky="ns")
         self.tree.configure(yscrollcommand=scrollbar.set)
 
-        self.tree.tag_configure(TAG_CLOSED, foreground=COLOR_CLOSED)
-        self.tree.tag_configure(TAG_OPEN, foreground=COLOR_OPEN)
+        self.tree.tag_configure(TAG_CLOSED, foreground=COLOR_CLOSED, background=BG_CLOSED)
+        self.tree.tag_configure(TAG_OPEN, foreground=COLOR_OPEN, background=BG_OPEN)
         self.tree.bind("<Button-1>", self._on_click)
         self.tree.bind("<Double-1>", self._on_double_click)
         self.tree.bind("<<TreeviewSelect>>", self._on_select)
@@ -402,8 +433,8 @@ class TimerApp:
         # basso della scritta e dei pulsanti. Il valore sta nell'etichetta accanto.
         scale = tk.Scale(
             frame, from_=0, to=100, orient="horizontal", variable=self.volume_var,
-            showvalue=False, bg=BG, troughcolor=BG_HEAD, highlightthickness=0,
-            activebackground=ACCENT,
+            showvalue=False, bg=BG, troughcolor=LINE, highlightthickness=0,
+            activebackground=FG_MUTED,
         )
         scale.pack(side="left", fill="x", expand=True, padx=(4, 6))
         scale.bind("<ButtonRelease-1>", lambda _e: self._save())
@@ -438,7 +469,7 @@ class TimerApp:
         tk.Label(parent, text=label, bg=BG, fg=FG).grid(row=0, column=column, sticky="w", padx=2)
         entry = tk.Entry(
             parent, width=width, bg=BG_ALT, fg=FG, insertbackground=FG, relief="flat",
-            highlightthickness=1, highlightbackground=BG_HEAD, highlightcolor=ACCENT,
+            highlightthickness=1, highlightbackground=LINE, highlightcolor=ACCENT,
         )
         if default:
             entry.insert(0, default)
@@ -477,7 +508,7 @@ class TimerApp:
         """
         self._status_token += 1
         token = self._status_token
-        self.status_label.config(text=message, fg=COLOR_CLOSED if error else FG_MUTED)
+        self.status_label.config(text=message, fg=COLOR_ERROR if error else FG_MUTED)
 
         def clear() -> None:
             if token == self._status_token:
@@ -836,9 +867,11 @@ class TimerApp:
             timer.name,
             timer.mappa,
             timer.categoria,
-            timer.start.strftime("%H:%M"),
-            timer.open_at.strftime("%H:%M"),
-            NO_TIME if timer.is_fixed else timer.close_at.strftime("%H:%M"),
+            # astimezone: dopo il cambio dell'ora vale lo scarto di quel momento,
+            # non quello della partenza.
+            timer.start.astimezone().strftime("%H:%M"),
+            timer.open_at.astimezone().strftime("%H:%M"),
+            NO_TIME if timer.is_fixed else timer.close_at.astimezone().strftime("%H:%M"),
             left,
         )
         return (SOUND_ON if timer.sound else SOUND_OFF), values, state
@@ -911,7 +944,7 @@ class TimerApp:
         if field == "name":
             return timer.name
         if field == "orario":
-            return timer.start.strftime(TIME_FORMAT)
+            return timer.start.astimezone().strftime(TIME_FORMAT)
         if field == "dmin":
             return format_minutes(timer.dmin.total_seconds() / 60)
         return "" if timer.is_fixed else format_minutes(timer.dmax.total_seconds() / 60)
@@ -929,7 +962,8 @@ class TimerApp:
         """
         self._destroy_editor()
         entry = tk.Entry(
-            self.tree, bg=BG_ALT, fg=FG, insertbackground=FG, relief="solid", borderwidth=1
+            self.tree, bg=BG_ALT, fg=FG, insertbackground=FG, relief="flat",
+            highlightthickness=1, highlightbackground=LINE, highlightcolor=ACCENT,
         )
         entry.insert(0, self._current_text(self.store.timers[row_id], field))
         entry.select_range(0, "end")
@@ -1035,7 +1069,7 @@ class TimerApp:
         elif field == "orario":
             # Ora non toccata: resta l'istante esatto. Rileggerla dal campo
             # perderebbe i decimali e il giorno, e la differenza riarmerebbe l'allarme.
-            if text == timer.start.strftime(TIME_FORMAT):
+            if text == timer.start.astimezone().strftime(TIME_FORMAT):
                 return
             parsed = parse_hhmm(text)
             if parsed is None:
@@ -1194,6 +1228,10 @@ def main() -> None:
     """Avvia l'applicazione."""
     setup_logging()
     log.info("%s %s", APP_NAME, __version__)
+    if not claim_single_instance(default_data_file()):
+        log.info("Gia' aperta: porto davanti la finestra esistente")
+        show_window(WINDOW_TITLE)
+        return
     root = tk.Tk()
     TimerApp(root)
     root.mainloop()
