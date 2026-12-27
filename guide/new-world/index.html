@@ -397,7 +397,7 @@ dialog textarea { width: 100%; min-height: 260px; padding: 10px; border: 1px sol
 </dialog>
 
 <script>
-const GUIDE_VERSION = "10.5";
+const GUIDE_VERSION = "10.6";
 const STORAGE_KEY = "uaro-nw-guide";
 
 const QUESTS = {
@@ -2147,13 +2147,27 @@ const PHASES = [
     state.open = (idsVersion >= IDS_VERSION && s.open && typeof s.open === "object") ? s.open : {};
     return true;
   }
+  function snapshot() {
+    return JSON.stringify({ guide: "uaro-nw", v: GUIDE_VERSION, ids: IDS_VERSION, done: state.done, notes: state.notes, hide: state.hide, open: state.open });
+  }
   function save() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ guide: "uaro-nw", v: GUIDE_VERSION, ids: IDS_VERSION, done: state.done, notes: state.notes, hide: state.hide, open: state.open }));
+      localStorage.setItem(STORAGE_KEY, snapshot());
     } catch (e) {
       if (storageOk) { storageOk = false; toast(T("Questo browser non salva i progressi: usa Menu > Backup dei dati", "This browser does not save progress: use Menu > Data backup")); }
     }
   }
+
+  // Un'altra scheda ha salvato, oppure si torna qui con "indietro": si rilegge soltanto, senza riscrivere.
+  // Se i dati sono gli stessi non si ridisegna, perché si chiuderebbero i blocchi aperti dai link.
+  function reread() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw !== snapshot() && applySaved(JSON.parse(raw))) syncInputs();
+    } catch (e) {}
+  }
+  window.addEventListener("storage", function (e) { if (e.key === STORAGE_KEY) reread(); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) reread(); });
 
   function el(tag, attrs) {
     const e = document.createElement(tag);
@@ -2325,18 +2339,15 @@ const PHASES = [
       btn.setAttribute("aria-expanded", ta.hidden ? "false" : "true");
       if (!ta.hidden) ta.focus();
     });
-    let saveTimer = null;
     ta.addEventListener("input", function () {
       const v = ta.value;
       if (v.trim()) state.notes[s.id] = v; else delete state.notes[s.id];
       li.classList.toggle("has-note", !!v.trim());
       btn.textContent = v.trim() ? T("Nota", "Note") : T("Aggiungi una nota", "Add a note");
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(save, 300);
+      save();
     });
     const clearBtn = el("button", { class: "note-btn note-clear", type: "button", "aria-label": T("Cancella la nota dello step ", "Delete the note of step ") + s.id }, T("Cancella nota", "Delete note"));
     clearBtn.addEventListener("click", function () {
-      clearTimeout(saveTimer);
       delete state.notes[s.id];
       ta.value = "";
       ta.hidden = true;
