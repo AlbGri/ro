@@ -9,7 +9,7 @@
  * epoch, le durate `dmin` e `dmax` sono minuti.
  */
 
-export const VERSION = "1.7.0";
+export const VERSION = "1.7.1";
 export const DATA_VERSION = 5;
 
 export const DEFAULT_CATEGORIES = ["MVP", "Quest"];
@@ -614,13 +614,14 @@ export class Timer {
   }
 
   /**
-   * Segna l'allarme come visto.
+   * Segna l'allarme come visto. Un timer in attesa non ne ha ancora uno.
    *
-   * @returns {boolean} True se lo stato e' cambiato, False se era gia' stato
-   *   preso atto.
+   * @param {number} [now] Istante corrente.
+   * @returns {boolean} True se lo stato e' cambiato, False se il timer e' in
+   *   attesa o era gia' stato preso atto.
    */
-  acknowledge() {
-    if (this.acked) return false;
+  acknowledge(now = nowLocal()) {
+    if (this.acked || this.state(now) === TimerState.PENDING) return false;
     this.acked = true;
     this.nextAlert = null;
     return true;

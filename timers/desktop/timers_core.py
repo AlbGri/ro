@@ -28,7 +28,7 @@ from functools import lru_cache
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
-__version__ = "1.7.0"
+__version__ = "1.7.1"
 
 log = logging.getLogger(__name__)
 
@@ -561,13 +561,17 @@ class Timer:
         self.alerts_sent += 1
         self.next_alert = now + timedelta(seconds=repeat_seconds)
 
-    def acknowledge(self) -> bool:
-        """Segna l'allarme come visto.
+    def acknowledge(self, now: datetime | None = None) -> bool:
+        """Segna l'allarme come visto. Un timer in attesa non ne ha ancora uno.
+
+        Args:
+            now: Istante corrente, adesso se manca.
 
         Returns:
-            True se lo stato e' cambiato, False se era gia' stato preso atto.
+            True se lo stato e' cambiato, False se il timer e' in attesa o era
+            gia' stato preso atto.
         """
-        if self.acked:
+        if self.acked or self.state(now or now_local()) is TimerState.PENDING:
             return False
         self.acked = True
         self.next_alert = None

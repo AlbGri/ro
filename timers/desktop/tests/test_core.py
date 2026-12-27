@@ -223,6 +223,25 @@ def test_acknowledge_ferma_gli_allarmi():
     assert not timer.alert_due(now, max_alerts=6)
 
 
+def test_tocco_in_attesa_non_spegne_l_allarme():
+    timer = make_timer(dmin=60, dmax=90)
+    apertura = timer.open_at
+    prima = timer.to_dict()
+    assert timer.acknowledge() is False
+    assert timer.to_dict() == prima
+    assert timer.alert_due(apertura, max_alerts=1)
+
+
+def test_tocco_mentre_suona_lo_ferma_anche_se_gia_toccato_in_attesa():
+    timer = make_timer(dmin=60, dmax=90)
+    apertura = timer.open_at
+    timer.acknowledge()
+    assert timer.alert_due(apertura, max_alerts=6)
+    timer.register_alert(apertura, repeat_seconds=15)
+    assert timer.acknowledge(apertura + timedelta(seconds=5)) is True
+    assert not timer.alert_due(apertura + timedelta(seconds=15), max_alerts=6)
+
+
 def test_suono_disattivato_non_produce_allarmi():
     """La casella Sound tolta zittisce il singolo timer, non tutta la lista."""
     now = now_local()

@@ -307,6 +307,25 @@ describe("allarmi", () => {
     assert.equal(timer.alertDue(now, 6), false);
   });
 
+  it("un tocco su un timer in attesa non spegne l'allarme", () => {
+    const timer = makeTimer({ dmin: 60, dmax: 90 });
+    const apertura = timer.openAt;
+    const prima = timer.toDict();
+    assert.equal(timer.acknowledge(), false);
+    assert.deepEqual(timer.toDict(), prima);
+    assert.equal(timer.alertDue(apertura, 1), true);
+  });
+
+  it("un tocco mentre suona lo ferma, anche se era gia' stato toccato in attesa", () => {
+    const timer = makeTimer({ dmin: 60, dmax: 90 });
+    const apertura = timer.openAt;
+    timer.acknowledge();
+    assert.equal(timer.alertDue(apertura, 6), true);
+    timer.registerAlert(apertura, 15);
+    assert.equal(timer.acknowledge(apertura + 5 * 1000), true);
+    assert.equal(timer.alertDue(apertura + 15 * 1000, 6), false);
+  });
+
   it("resta muto se il suono e' disattivato sul timer", () => {
     // La casella Sound tolta zittisce il singolo timer, non tutta la lista.
     const now = nowLocal();
