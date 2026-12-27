@@ -204,7 +204,7 @@ h3 small { font: .9rem var(--sans); color: var(--muted); margin-left: 6px; }
     <li><span data-en="If you do not know who to talk to next, Santa Claus in Lutie tells you.">Se non sai da chi andare, te lo dice Santa Claus, a Lutie.</span>
       <div class="chips"><span class="coppia"><span class="chip-label">Santa Claus</span><button class="chip" type="button" data-copy="/navi xmas 145/234">/navi xmas 145/234</button></span></div></li>
   </ol>
-  <p class="avviso" data-en="Do not sell leftover Christmas Hats, Christmas Socks, Christmas Presents and Raccoon Bait, which are probably needed in chapters 3 and 11.">Non vendere Christmas Hat, Christmas Sock, Christmas Present e Raccoon Bait avanzati, che probabilmente servono ai capitoli 3 e 11.</p>
+  <p class="avviso" data-en="Do not sell leftover Christmas Hats, Christmas Socks, Christmas Presents and Raccoon Bait, which are needed in chapters 3 and 11.">Non vendere Christmas Hat, Christmas Sock, Christmas Present e Raccoon Bait avanzati, che servono ai capitoli 3 e 11.</p>
 
   <details class="sezione" id="storia" open>
   <summary><h2 data-en="The story">La storia</h2></summary>
@@ -315,9 +315,9 @@ const CAPITOLI = [
       ["Troubled Cookie chiede 10 Christmas Hat, 5 Christmas Sock e di uccidere 5 Naughty Orc e 5 Naughty Goblin, che lasciano gli Hat. Per i Sock usa le Raccoon Bait che ti dà entro 3 celle da un Naughty Raccoon (70% di riuscita).",
         "Troubled Cookie asks for 10 Christmas Hats, 5 Christmas Socks and to kill 5 Naughty Orcs and 5 Naughty Goblins, which drop the Hats. For the Socks, use the Raccoon Bait he gives you within 3 cells of a Naughty Raccoon (70% success).",
         [["Troubled Cookie", "xmas 130/232"]]],
-      ["Metti gli Hat e i Sock nella Gift Machine alla destra di Chief e porta a Chief i Christmas Present che escono.",
-        "Put the Hats and Socks into the Gift Machine on Chief's right and bring Chief the Christmas Presents that come out.",
-        [["Chief", "xmas 167/235"]]],
+      ["Metti gli Hat e i Sock nella Gift Machine e porta a Chief i Christmas Present che escono.",
+        "Put the Hats and Socks into the Gift Machine and bring Chief the Christmas Presents that come out.",
+        [["Gift Machine", "xmas 173/235"], ["Chief", "xmas 167/235"]]],
       ["Indossa sacco, barba e cappello che ti dà Santa Claus, tutti e tre, e visita 4 dei 7 bambini.",
         "Wear the sack, beard and hat Santa Claus gives you, all three, and visit 4 of the 7 children.",
         [["Santa Claus", "xmas 145/234"], ["Eccentric Girl", "xmas 148/301"], ["Hiding Boy", "xmas 214/160"], ["Reliable Girl", "xmas 113/289"],
@@ -327,6 +327,7 @@ const CAPITOLI = [
         [["Foreign Girl", "xmas 252/118"], ["Santa Claus", "xmas 145/234"]]],
     ] },
   { num: "1", titolo: "Christmas Logistic Run", luogo: ["Lutie", "Lutie"], stato: "verificato",
+    inizio: ["Si comincia da Chief, a Lutie.", "It starts from Chief, in Lutie."],
     passi: [
       ["Porta le casse di Chief a Whiskers, Merrilyn e Poppy, scegliendo «hand me the crates», e torna da Chief.",
         "Take Chief's crates to Whiskers, Merrilyn and Poppy, choosing «hand me the crates», and go back to Chief.",
@@ -371,8 +372,8 @@ const CAPITOLI = [
       ["Parla con Menacing Adult e scegli «Leave it to me.».",
         "Talk to Menacing Adult and choose «Leave it to me.».",
         [["Menacing Adult", "xmas 153/54"]]],
-      ["Uccidi 200 mostri qualsiasi e torna da Menacing Adult. A sud di Lutie lasciano anche Warm Cotton (Marin, Sasquatch) e Christmas Hat (Naughty Orc, Naughty Goblin), forse utili più avanti.",
-        "Kill any 200 monsters and go back to Menacing Adult. South of Lutie they also drop Warm Cotton (Marin, Sasquatch) and Christmas Hats (Naughty Orcs, Naughty Goblins), maybe useful later.",
+      ["Uccidi 200 mostri qualsiasi e torna da Menacing Adult. A sud di Lutie lasciano anche Christmas Hat (Naughty Orc, Naughty Goblin), che servono al capitolo 11, e Warm Cotton (Marin, Sasquatch): tienili.",
+        "Kill any 200 monsters and go back to Menacing Adult. South of Lutie they also drop Christmas Hats (Naughty Orcs, Naughty Goblins), needed in chapter 11, and Warm Cotton (Marin, Sasquatch): keep them.",
         [["Menacing Adult", "xmas 153/54"]]],
     ] },
   { num: "6", titolo: "Lost Carol", luogo: ["Lutie", "Lutie"], stato: "verificato",
@@ -381,8 +382,8 @@ const CAPITOLI = [
       ["Parla con Oholy e scegli «I'll get the page back.».",
         "Talk to Oholy and choose «I'll get the page back.».",
         [["Oholy", "xmas 110/282"]]],
-      ["Passa accanto a un Deviruchi: ti dà la Torn Carol Page oppure scappa in un punto (forse) casuale, e allora ne cerchi un altro. Prova prima in questi due punti, poi nel resto di Lutie.",
-        "Walk right next to a Deviruchi: it gives you the Torn Carol Page or flees to a (maybe) random spot, and then you look for another one. Try these two spots first, then the rest of Lutie.",
+      ["Passa accanto a un Deviruchi: ti dà la Torn Carol Page oppure scappa, e allora ne cerchi un altro. Prova prima in questi due punti, poi nel resto di Lutie.",
+        "Walk right next to a Deviruchi: it gives you the Torn Carol Page or flees, and then you look for another one. Try these two spots first, then the rest of Lutie.",
         [["Deviruchi", "xmas 210/230"], ["Deviruchi", "xmas 199/270"]]],
       ["Porta la Torn Carol Page a Oholy.",
         "Bring the Torn Carol Page to Oholy.",
@@ -438,17 +439,33 @@ const CAPITOLI = [
         "Go back to Snower.",
         [["Snower", "prontera 146/233"]]],
     ] },
-  { num: "11", titolo: "Santa is Coming to Town", luogo: ["Lutie", "Lutie"], stato: "indizio",
+  { num: "11", titolo: "Santa is Coming to Town", luogo: ["Lutie", "Lutie"], stato: "verificato",
+    inizio: ["Si comincia da Santa Claus, a Lutie.", "It starts from Santa Claus, in Lutie."],
+    passi: [
+      ["Parla con Santa Claus e scegli «Leave it to me!»: ti dà 15 Raccoon Bait, e altre se le finisci. Se hai restituito il costume, te lo presta.",
+        "Talk to Santa Claus and choose «Leave it to me!»: he gives you 15 Raccoon Baits, and more if you run out. If you returned the outfit, he lends it to you.",
+        [["Santa Claus", "xmas 145/234"]]],
+      ["Raccogli circa 24 Christmas Hat e 12 Christmas Sock, come nel prologo.",
+        "Collect about 24 Christmas Hats and 12 Christmas Socks, as in the prologue.",
+        []],
+      ["Alla Gift Machine, 2 Christmas Hat e 1 Christmas Sock diventano un Christmas Present (circa 60%); se fallisce li perdi. Te ne servono 7.",
+        "At the Gift Machine, 2 Christmas Hats and 1 Christmas Sock become a Christmas Present (about 60%); if it fails, you lose them. You need 7.",
+        [["Gift Machine", "xmas 173/235"]]],
+      ["Indossa sacco, barba e cappello e dai un Christmas Present a ognuno dei 7 bambini.",
+        "Wear the sack, beard and hat and give a Christmas Present to each of the 7 children.",
+        [["Eccentric Girl", "xmas 148/301"], ["Reliable Girl", "xmas 113/289"], ["Noble Boy", "xmas 116/289"], ["Hiding Boy", "xmas 214/160"],
+          ["Cozy Girl", "xmas 138/131"], ["Teddy Boy", "xmas 73/106"], ["Chilly Boy", "xmas 140/55"]]],
+      ["Torna da Santa Claus.",
+        "Go back to Santa Claus.",
+        [["Santa Claus", "xmas 145/234"]]],
+    ] },
+  { num: "12", titolo: "Merry Christmas!", luogo: ["Lutie", "Lutie"], stato: "ignoto",
     inizio: ["Si comincia da Santa Claus, a Lutie.", "It starts from Santa Claus, in Lutie."],
     passi: [
       ["Parla con Santa Claus.",
         "Talk to Santa Claus.",
         [["Santa Claus", "xmas 145/234"]]],
-      ["Consegna fino a 7 Christmas Present ai bambini di Lutie, con tutto il costume da Santa addosso. Se l'hai perso, Santa Claus te lo ridà.",
-        "Deliver up to 7 Christmas Presents to the children of Lutie, wearing the whole Santa costume. If you lost it, Santa Claus gives it back to you.",
-        []],
     ] },
-  { num: "12", titolo: "Merry Christmas!", luogo: ["Lutie", "Lutie"], stato: "ignoto", passi: [] },
 ];
 
 const OGNI_GIORNO = [
