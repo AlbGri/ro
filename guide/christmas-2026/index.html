@@ -97,7 +97,6 @@ a.grande:hover { text-decoration: underline 3px var(--accent); text-underline-of
 .badge { font-size: .82rem; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--line); color: var(--ink); }
 .badge.verificato { border-color: var(--ink); }
 .badge.indizio { border-color: var(--s7); }
-.badge.ignoto { border-style: dashed; color: var(--muted); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; }
 .coppia { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
@@ -167,7 +166,7 @@ h3 small { font: .9rem var(--sans); color: var(--muted); margin-left: 6px; }
 <main>
   <section class="hero">
     <h1 data-en="Christmas 2026">Natale 2026</h1>
-    <p class="lead" data-en="uaRO event from 15/12/2026, for about a month. The end date has not been announced. The story has a prologue and 12 chapters, one a day, and each one gives Snow Flowers and Ice Cookies to spend on the Christmas sets.">Evento di uaRO dal 15/12/2026, per circa un mese. La data di fine non è stata annunciata. La storia ha un prologo e 12 capitoli, uno al giorno, e ognuno dà Snow Flower e Ice Cookie da spendere nei set di Natale.</p>
+    <p class="lead" data-en="uaRO event from 15/12/2026, for about a month. The end date has not been announced. The story has a prologue and 12 chapters, one a day, and all but the last give Snow Flowers and Ice Cookies to spend on the Christmas sets.">Evento di uaRO dal 15/12/2026, per circa un mese. La data di fine non è stata annunciata. La storia ha un prologo e 12 capitoli, uno al giorno, e tutti tranne l'ultimo danno Snow Flower e Ice Cookie da spendere nei set di Natale.</p>
     <ul>
       <li data-en="Daily limits and the next chapter reset at midnight server time, which is 01:00 (Rome).">I limiti giornalieri e il capitolo successivo ripartono a mezzanotte del server, cioè all'01:00 (Roma).</li>
       <li data-en="A skipped day loses nothing, but you need at least 12 days, so start early.">Un giorno saltato non fa perdere niente. Servono però almeno 12 giorni, quindi conviene iniziare presto.</li>
@@ -208,14 +207,9 @@ h3 small { font: .9rem var(--sans); color: var(--muted); margin-left: 6px; }
 
   <details class="sezione" id="storia" open>
   <summary><h2 data-en="The story">La storia</h2></summary>
-  <p data-en="The next chapter opens after 01:00 (Rome). The uaRO wiki gives titles, maps and rewards, not the steps, so each chapter has a label that says how far you can trust its steps:">Il capitolo successivo si apre dopo l'01:00 (Roma). La wiki di uaRO dà titoli, mappe e premi, non i passaggi, quindi ogni capitolo ha un'etichetta che dice quanto ci si può fidare dei suoi passaggi:</p>
-  <ul>
-    <li data-en="<span class=&quot;badge verificato&quot;>Verified</span> tried in game;"><span class="badge verificato">Verificato</span> provato in gioco;</li>
-    <li data-en="<span class=&quot;badge indizio&quot;>Hint</span> taken from past events of the official iRO server, which uaRO seems to reuse, so amounts and places may differ and the quest log (Alt+U) is what counts;"><span class="badge indizio">Indizio</span> preso da eventi passati del server ufficiale iRO, che uaRO sembra riusare, con quantità e posizioni che possono cambiare (vale il quest log, Alt+U);</li>
-    <li data-en="<span class=&quot;badge ignoto&quot;>To be found</span> steps not yet in this guide, the quest log is what counts."><span class="badge ignoto">Da scoprire</span> passaggi non ancora scritti in questa guida, vale il quest log.</li>
-  </ul>
+  <p data-en="The next chapter opens after 01:00 (Rome). All the steps have been tried in game.">Il capitolo successivo si apre dopo l'01:00 (Roma). Tutti i passaggi sono stati provati in gioco.</p>
   <div id="capitoli"></div>
-  <p class="tenue" data-en="Rewards, once per account: prologue 62 Snow Flowers and 62 Ice Cookies; chapters 1 to 11, 10 Snow Flowers and 10 Ice Cookies each, plus 5 Blessing and 5 Agil Scroll LV10; chapter 12, 5 buff cookies of each kind.">Premi, una volta per account: prologo 62 Snow Flower e 62 Ice Cookie; capitoli dall'1 all'11, 10 Snow Flower e 10 Ice Cookie ciascuno, più 5 Blessing e 5 Agil Scroll LV10; capitolo 12, 5 biscotti buff per tipo.</p>
+  <p class="tenue" data-en="Rewards, once per account: prologue 62 Snow Flowers, 62 Ice Cookies, 29 Blessing and 29 Agil Scroll LV10; chapters 1 to 11, 10 Snow Flowers and 10 Ice Cookies each, plus 5 Blessing and 5 Agil Scroll LV10; chapter 12, 5 of each of the 4 buff cookies.">Premi, una volta per account: prologo 62 Snow Flower, 62 Ice Cookie, 29 Blessing e 29 Agil Scroll LV10; capitoli dall'1 all'11, 10 Snow Flower e 10 Ice Cookie ciascuno, più 5 Blessing e 5 Agil Scroll LV10; capitolo 12, 5 biscotti buff per ognuno dei 4 tipi.</p>
   </details>
 
   <details class="sezione">
@@ -226,7 +220,7 @@ h3 small { font: .9rem var(--sans); color: var(--muted); margin-left: 6px; }
 
   <details class="sezione">
   <summary><h2 data-en="Winter's missions">Le missioni di Winter</h2></summary>
-  <p data-en="Winter gives one at random each day, after the Ice Cubics and Glacial Hearts of the start. You cannot change it, and it does not expire.">Winter ne dà una a caso al giorno, dopo gli Ice Cubic e i Glacial Heart dell'inizio. Non si può cambiare, e non scade.</p>
+  <p data-en="Winter gives one at random each day, after the Ice Cubics and Glacial Hearts of the start. You cannot change it, and it does not expire. The ones labelled <span class=&quot;badge indizio&quot;>Hint</span> come from past events of the official iRO server, so amounts and places may differ and the quest log (Alt+U) is what counts.">Winter ne dà una a caso al giorno, dopo gli Ice Cubic e i Glacial Heart dell'inizio. Non si può cambiare, e non scade. Quelle con l'etichetta <span class="badge indizio">Indizio</span> vengono da eventi passati del server ufficiale iRO, quindi quantità e posizioni possono cambiare e vale il quest log (Alt+U).</p>
   <div id="missioni"></div>
   </details>
 
@@ -297,17 +291,17 @@ h3 small { font: .9rem var(--sans); color: var(--muted); margin-left: 6px; }
 
   <details class="sezione">
   <summary><h2 data-en="Login gifts">Regali di login</h2></summary>
-  <p data-en="Log in on 25 December and on 1 January after 01:00 (Rome) to get the login gift. If you were already online, log out and back in after a few minutes.">Entra in gioco il 25 dicembre e il 1° gennaio dopo l'01:00 (Roma) per avere il regalo di login. Se eri già collegato, esci e rientra dopo qualche minuto.</p>
+  <p data-en="Once per account: the Costume Cat Santa Hat on 25 December, a second gift on 1 January.">Una volta per account: il 25 dicembre il Costume Cat Santa Hat, il 1° gennaio un secondo regalo.</p>
   </details>
 
-  <p class="piede" data-en="Sources, read on 17/12/2026: <a href=&quot;https://wiki.uaro.net/christmas-event-2026/&quot;>uaRO wiki</a>. Hints: <a href=&quot;https://ragnaplace.com/en/wiki/irowiki/Operation_Santa_Claus_(2025_Christmas_Event)&quot;>Operation Santa Claus 2025</a>, <a href=&quot;https://renewal.playragnarok.com/news/eventdetail.aspx?id=1773&quot;>Snow Flower Festival 2024</a>, <a href=&quot;https://renewal.playragnarok.com/news/eventdetail.aspx?id=311&quot;>iRO Christmas 2013</a>.">Fonti, lette il 17/12/2026: <a href="https://wiki.uaro.net/christmas-event-2026/">wiki di uaRO</a>. Indizi: <a href="https://ragnaplace.com/en/wiki/irowiki/Operation_Santa_Claus_(2025_Christmas_Event)">Operation Santa Claus 2025</a>, <a href="https://renewal.playragnarok.com/news/eventdetail.aspx?id=1773">Snow Flower Festival 2024</a>, <a href="https://renewal.playragnarok.com/news/eventdetail.aspx?id=311">Natale iRO 2013</a>.</p>
+  <p class="piede" data-en="Sources, read on 28/12/2026: <a href=&quot;https://wiki.uaro.net/christmas-event-2026/&quot;>uaRO wiki</a>. Hints: <a href=&quot;https://irowiki.org/wiki/2024_Snow_Festa_Event&quot;>Snow Festa 2024</a> (iRO Wiki).">Fonti, lette il 28/12/2026: <a href="https://wiki.uaro.net/christmas-event-2026/">wiki di uaRO</a>. Indizi: <a href="https://irowiki.org/wiki/2024_Snow_Festa_Event">Snow Festa 2024</a> (iRO Wiki).</p>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
 // Dati: ogni testo e' una coppia [italiano, inglese]; navi e' un elenco di [NPC, "mappa x/y"].
-// stato: verificato (provato in gioco), indizio (da eventi passati di iRO), ignoto (da scoprire).
+// stato: verificato (provato in gioco), indizio (da eventi passati di iRO).
 const CAPITOLI = [
   { num: "0", nome: ["Prologo", "Prologue"], titolo: "Christmas Recollection", luogo: ["Lutie", "Lutie"], stato: "verificato",
     inizio: ["Si comincia da Troubled Cookie, a Lutie.", "It starts from Troubled Cookie, in Lutie."],
@@ -372,8 +366,8 @@ const CAPITOLI = [
       ["Parla con Menacing Adult e scegli «Leave it to me.».",
         "Talk to Menacing Adult and choose «Leave it to me.».",
         [["Menacing Adult", "xmas 153/54"]]],
-      ["Uccidi 200 mostri qualsiasi e torna da Menacing Adult. A sud di Lutie lasciano anche Christmas Hat (Naughty Orc, Naughty Goblin), che servono al capitolo 11, e Warm Cotton (Marin, Sasquatch): tienili.",
-        "Kill any 200 monsters and go back to Menacing Adult. South of Lutie they also drop Christmas Hats (Naughty Orcs, Naughty Goblins), needed in chapter 11, and Warm Cotton (Marin, Sasquatch): keep them.",
+      ["Uccidi 200 mostri qualsiasi e torna da Menacing Adult. A sud di Lutie lasciano anche Christmas Hat (Naughty Orc, Naughty Goblin) per il capitolo 11 e Warm Cotton (Marin, Sasquatch), da tenere per qualche quest ancora da scoprire.",
+        "Kill any 200 monsters and go back to Menacing Adult. South of Lutie they also drop Christmas Hats (Naughty Orcs, Naughty Goblins) for chapter 11 and Warm Cotton (Marin, Sasquatch), to keep for some quest still to be found.",
         [["Menacing Adult", "xmas 153/54"]]],
     ] },
   { num: "6", titolo: "Lost Carol", luogo: ["Lutie", "Lutie"], stato: "verificato",
@@ -459,17 +453,17 @@ const CAPITOLI = [
         "Go back to Santa Claus.",
         [["Santa Claus", "xmas 145/234"]]],
     ] },
-  { num: "12", titolo: "Merry Christmas!", luogo: ["Lutie", "Lutie"], stato: "ignoto",
+  { num: "12", titolo: "Merry Christmas!", luogo: ["Lutie", "Lutie"], stato: "verificato",
     inizio: ["Si comincia da Santa Claus, a Lutie.", "It starts from Santa Claus, in Lutie."],
     passi: [
-      ["Parla con Santa Claus.",
-        "Talk to Santa Claus.",
+      ["Parla con Santa Claus: non chiede niente e ti dà subito il premio.",
+        "Talk to Santa Claus: he asks for nothing and gives you the reward right away.",
         [["Santa Claus", "xmas 145/234"]]],
     ] },
 ];
 
 const OGNI_GIORNO = [
-  { titolo: ["Capitolo della storia", "Story chapter"], premio: ["10 Snow Flower e 10 Ice Cookie", "10 Snow Flowers and 10 Ice Cookies"],
+  { titolo: ["Capitolo della storia", "Story chapter"], premio: ["10 Snow Flower e 10 Ice Cookie, fino al capitolo 11", "10 Snow Flowers and 10 Ice Cookies, up to chapter 11"],
     testo: ["Quello da fare è nella scheda in cima alla pagina.", "The one to do is in the box at the top of the page."], navi: [] },
   { titolo: ["Invasione di Antonio", "Antonio's invasion"], premio: ["20 Snow Flower, 20 Ice Cookie e altri regali", "20 Snow Flowers, 20 Ice Cookies and other gifts"],
     testo: ["Nei giorni dispari alle 14:00, nei pari alle 20:00 (Roma), in uno dei campi a ovest, est o sud di Prontera. Resta attivo, e se usi solo skill a terra cammina un po'. Se Antonio viene sconfitto, il premio arriva a tutti i presenti.",
@@ -494,14 +488,16 @@ const MISSIONI = [
     testo: ["A est della torre dell'orologio. Dai 3 Potato e 3 Milk a Worker Hans, e a Worker Otto le carte L, O, V ed E dei Card Pack per l'insegna LOVE. Poi parla con Sparkle.",
       "East of the clock tower. Give 3 Potatoes and 3 Milk to Worker Hans, and the Card Pack cards L, O, V and E for the LOVE sign to Worker Otto. Then talk to Sparkle."],
     navi: [["Worker Hans", "aldebaran 154/124"], ["Sparkle", "aldebaran 161/127"]] },
-  { titolo: ["Guanti per i pupazzi di neve", "Mittens for the snowmen"], stato: "ignoto",
-    testo: ["Passaggi non ancora scritti in questa guida. Segui il quest log (Alt+U).", "Steps not yet in this guide. Follow the quest log (Alt+U)."], navi: [] },
+  { titolo: ["Guanti per i pupazzi di neve", "Mittens for the snowmen"], stato: "indizio",
+    testo: ["Su iRO Coti chiede 10 Warm Cotton, che lasciano Marin e Sasquatch a sud di Lutie. Prova prima così.",
+      "On iRO, Coti asks for 10 Warm Cotton, which Marin and Sasquatch drop south of Lutie. Try that first."],
+    navi: [["Coti", "aldebaran 124/238"]] },
 ];
 
 // Dal Discord di uaRO
 const PASSWORD = ["christmas2026", "festivefun", "holidaycheer", "winterwonderland", "happyholidays", "seasonsgreetings"];
 
-const STATI = { verificato: ["Verificato", "Verified"], indizio: ["Indizio", "Hint"], ignoto: ["Da scoprire", "To be found"] };
+const STATI = { verificato: ["Verificato", "Verified"], indizio: ["Indizio", "Hint"] };
 const T = (coppia) => tr(coppia[0], coppia[1]);
 const $ = (id) => document.getElementById(id);
 
@@ -536,7 +532,6 @@ const nomeCapitolo = (c) => `${c.nome ? T(c.nome) : `${tr("Capitolo", "Chapter")
 
 function passi(c) {
   const righe = c.passi.map(([it, en, navi]) => `${tr(it, en).replace(/«[^»]*»/g, '<span class="pick">$&</span>')}${chips(navi)}`);
-  if (c.stato === "ignoto") righe.push(tr("Passaggi non ancora scritti in questa guida. Segui il quest log (Alt+U).", "Steps not yet in this guide. Follow the quest log (Alt+U)."));
   return righe.length > 1 ? `<ol>${righe.map((r) => `<li>${r}</li>`).join("")}</ol>` : `<p>${righe[0]}</p>`;
 }
 
@@ -613,6 +608,9 @@ function aggiorna() {
     riga.classList.toggle("prossimo", i === p);
   });
 
+  // A storia finita il capitolo non e' piu' fra le cose da fare ogni giorno.
+  $("oggi").firstElementChild.hidden = p < 0;
+
   if (p < 0) {
     $("prossimo").textContent = tr("Storia finita", "Story finished");
     $("prossimo").href = "#storia";
@@ -621,11 +619,10 @@ function aggiorna() {
     const c = CAPITOLI[p];
     $("prossimo").textContent = nomeCapitolo(c);
     $("prossimo").href = `#cap-${p}`;
-    const dove = c.inizio ? T(c.inizio) : `${tr("A", "In")} ${T(c.luogo)}.`;
     let quando = "";
     if (p === 1) quando = tr("Si apre appena finisci il prologo.", "It opens as soon as you finish the prologue.");
     else if (p > 1 && stato.capitoli[p - 1] === oggi) quando = tr(`Se hai finito il capitolo ${CAPITOLI[p - 1].num} oggi, si apre dopo l'01:00 (Roma).`, `If you finished chapter ${CAPITOLI[p - 1].num} today, it opens after 01:00 (Rome).`);
-    $("prossimo-nota").textContent = `${dove} ${quando}`.trim();
+    $("prossimo-nota").textContent = `${T(c.inizio)} ${quando}`.trim();
   }
   $("pallini").innerHTML = CAPITOLI.slice(1).map((c, i) =>
     `<li class="${stato.capitoli[i + 1] ? "fatto" : i + 1 === p ? "prossimo" : ""}"></li>`).join("");
@@ -704,7 +701,7 @@ const conNavi = (el) => [pulisci(inLinea(el)), naviMd(el)].filter(Boolean).join(
 
 function blocco(el) {
   if (el.matches(".stage")) return capitolo(el);
-  if (el.matches("#capitoli, #oggi, #missioni")) return [...el.children].map(capitolo).join("\n\n");
+  if (el.matches("#capitoli, #oggi, #missioni")) return [...el.children].filter((r) => !r.hidden).map(capitolo).join("\n\n");
   if (el.matches(".cruscotto")) return "";
   if (el.matches(".chips")) return naviMd(el);
   if (el.matches(".password")) return [...el.querySelectorAll(".chip")].map((c) => `\`${c.dataset.copy}\``).join(" ");
